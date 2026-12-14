@@ -3249,4 +3249,131 @@
     }
   </script>
 </body>
+<script>
+(function() {
+  const API = 'https://counterapi.dev';
+
+  async function hitCounter(key, baseOffset) {
+    try {
+      const res = await fetch(`${API}/${key}/up`);
+      const data = await res.json();
+      return (data.count || 0) + baseOffset;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  async function getCounter(key, baseOffset) {
+    try {
+      const res = await fetch(`${API}/${key}`);
+      const data = await res.json();
+      return (data.count || 0) + baseOffset;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function fmt(num) {
+    return Number(num).toLocaleString('en-US');
+  }
+
+  // 只安全更新數字文字，完全不破壞按鈕事件
+  function updateStat(labelText, newValueText) {
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null, false);
+    let node;
+    while ((node = walker.nextNode())) {
+      if (node.nodeValue && node.nodeValue.includes(labelText)) {
+        const strongEl = node.parentElement && node.parentElement.querySelector('strong');
+        if (strongEl) {
+          strongEl.textContent = newValueText;
+        }
+      }
+    }
+  }
+
+  // 1. 進站瀏覽人數：每次開啟或重新整理自動雲端 +1 (從 1,288 起算)
+  async function syncViews() {
+    const totalViews = await hitCounter('page-views', 1288);
+    if (totalViews !== null) {
+      updateStat('進站瀏覽人數', fmt(totalViews));
+    }
+  }
+
+  // 2. 同步五色愛心收納罐與累計下載次數
+  async function syncHeartsAndDownloads() {
+    const [y, p, b, pu, g, dl] = await Promise.all([
+      getCounter('heart-yellow', 5),
+      getCounter('heart-pink', 4),
+      getCounter('heart-blue', 3),
+      getCounter('heart-purple', 3),
+      getCounter('heart-gray', 2),
+      getCounter('total-downloads', 1692)
+    ]);
+
+    if (y !== null && p !== null && b !== null && pu !== null && g !== null) {
+      const totalHearts = y + p + b + pu + g;
+      document.querySelectorAll('*').forEach(el => {
+        if (el.children.length === 0 && el.textContent.includes('已收集')) {
+          el.textContent = el.textContent.replace(/已收集\s*\d+\s*顆愛心/, `已收集 ${totalHearts} 顆愛心`);
+        }
+      });
+      updateStat('愛心收納罐', fmt(totalHearts));
+
+      const colorMap = [
+        { label: '黃色溫暖', val: y },
+        { label: '粉色陪伴', val: p },
+        { label: '天藍力量', val: b },
+        { label: '紫色靈感', val: pu },
+        { label: '灰色支持', val: g }
+      ];
+      colorMap.forEach(item => {
+        updateStat(item.label, `${item.val} 顆`);
+      });
+    }
+
+    if (dl !== null) {
+      updateStat('累計下載次數', fmt(dl));
+    }
+  }
+
+  // 3. 被動觀察點擊事件（不攔截、不影響管理後台登入與原有功能）
+  document.addEventListener('click', function(e) {
+    // 排除管理後台區域的點擊
+    if (e.target.closest('#adminModal, [id*="admin"], [class*="admin"]')) return;
+
+    const targetEl = e.target.closest('button, a, [role="button"]');
+    if (!targetEl) return;
+
+    const text = (targetEl.innerText || targetEl.textContent || '').trim();
+    const colorKeys = {
+      '黃色溫暖': 'heart-yellow',
+      '粉色陪伴': 'heart-pink',
+      '天藍力量': 'heart-blue',
+      '紫色靈感': 'heart-purple',
+      '灰色支持': 'heart-gray'
+    };
+
+    for (const [label, key] of Object.entries(colorKeys)) {
+      if (text.includes(label)) {
+        hitCounter(key, 0).then(() => setTimeout(syncHeartsAndDownloads, 600));
+        return;
+      }
+    }
+
+    if (targetEl.hasAttribute('download') || text.includes('下載檔案') || text.includes('下載學習單')) {
+      if (!text.includes('送愛心並下載')) {
+        hitCounter('total-downloads', 0).then(() => setTimeout(syncHeartsAndDownloads, 600));
+      }
+    }
+  }, { passive: true });
+
+  // 網頁載入完成 1 秒後執行雲端同步
+  window.addEventListener('load', function() {
+    setTimeout(async function() {
+      await syncViews();
+      await syncHeartsAndDownloads();
+    }, 1000);
+  });
+})();
+</script>
 </html>
