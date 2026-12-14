@@ -1,0 +1,3252 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>靖YA樂師｜特教教材設計・正向心理陪伴</title>
+  <link id="dynamic-favicon" rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='85'>✌🏻</text></svg>" />
+
+  <!-- Google Fonts: 芫荽體 (Iansui), Zen Maru Gothic, Noto Sans TC -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Iansui&family=Noto+Sans+TC:wght@400;500;700&family=Zen+Maru+Gothic:wght@500;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    :root {
+      --bg-cream: #FBF8F3;
+      --bg-beige: #F3ECE1;
+      --bg-white: #FFFFFF;
+      --color-terracotta: #D97B4C;
+      --color-butter: #FDF2C5;
+      --color-sage: #7FA389;
+      --text-espresso: #4A3B32;
+      --text-cocoa: #7D6B5D;
+      --border-soft: #E5D9CA;
+      --site-font: 'Iansui', 'Noto Sans TC', sans-serif;
+      --site-font-size: 16px;
+    }
+
+    html {
+      font-size: var(--site-font-size);
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--site-font);
+      background-color: var(--bg-cream);
+      color: var(--text-espresso);
+      background-image:
+        radial-gradient(circle at 10% 15%, rgba(253, 242, 197, 0.55) 0%, transparent 32%),
+        radial-gradient(circle at 90% 25%, rgba(217, 123, 76, 0.08) 0%, transparent 34%),
+        radial-gradient(circle at 50% 88%, rgba(127, 163, 137, 0.1) 0%, transparent 40%);
+      background-attachment: fixed;
+      overflow-x: hidden;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    .warm-surface {
+      background-color: var(--bg-white);
+      border: 1.5px solid var(--border-soft);
+      box-shadow: 0 8px 24px -6px rgba(74, 59, 50, 0.06), 0 2px 6px -1px rgba(74, 59, 50, 0.04);
+      transition: transform 0.34s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.32s ease, border-color 0.25s ease;
+    }
+
+    .warm-surface:hover {
+      transform: translateY(-5px) scale(1.02);
+      border-color: #E2C5A8;
+      box-shadow: 0 18px 36px -8px rgba(217, 123, 76, 0.18), 0 6px 14px -3px rgba(74, 59, 50, 0.08);
+    }
+
+    /* Disable hover lift on modal containers so dialogs stay steady */
+    .modal-card-steady:hover {
+      transform: none !important;
+    }
+
+    .beige-card {
+      background-color: var(--bg-beige);
+      border: 1.5px solid var(--border-soft);
+    }
+
+    .btn-terracotta {
+      background-color: var(--color-terracotta);
+      color: #FFFFFF;
+      box-shadow: 0 4px 12px rgba(217, 123, 76, 0.28);
+      transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.28s ease, filter 0.2s ease;
+    }
+    .btn-terracotta:hover {
+      filter: brightness(1.06);
+      transform: translateY(-2px) scale(1.05);
+      box-shadow: 0 8px 20px rgba(217, 123, 76, 0.4);
+    }
+    .btn-terracotta:active {
+      transform: scale(0.96);
+    }
+
+    /* ===================================================================== */
+    /* KAWAII HOVER ZOOM & WIGGLE MICRO-ANIMATIONS (NATIVE SYSTEM CURSOR)    */
+    /* ===================================================================== */
+    @keyframes kawaiiWiggle {
+      0%, 100% { transform: scale(1.05) rotate(0deg); }
+      25% { transform: scale(1.065) rotate(-3deg); }
+      55% { transform: scale(1.065) rotate(3deg); }
+      80% { transform: scale(1.05) rotate(-1.5deg); }
+    }
+
+    .hover-wiggle-zoom {
+      transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease, background-color 0.2s ease;
+    }
+    .hover-wiggle-zoom:hover {
+      animation: kawaiiWiggle 0.52s ease-in-out;
+      transform: translateY(-2px) scale(1.055);
+    }
+    .hover-wiggle-zoom:active {
+      transform: scale(0.96);
+    }
+
+    .ws-card-cover-zoom {
+      transition: transform 0.42s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .group:hover .ws-card-cover-zoom,
+    article:hover .ws-card-cover-zoom {
+      transform: scale(1.06) rotate(-1deg);
+    }
+
+    #heart-jar-pill-btn {
+      transition: transform 0.32s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;
+    }
+    #heart-jar-pill-btn:hover {
+      transform: scale(1.06) translateY(-2px) rotate(-1deg);
+    }
+    #heart-jar-pill-btn:hover #jar-cork-group {
+      transform: translateY(-6px) rotate(6deg);
+    }
+
+    .jar-five-hearts span {
+      display: inline-block;
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .jar-five-hearts span:hover {
+      transform: translateY(-4px) scale(1.35) rotate(-8deg) !important;
+    }
+    #heart-jar-pill-btn:hover .jar-five-hearts span:nth-child(1) { transform: translateY(-2px) scale(1.2); }
+    #heart-jar-pill-btn:hover .jar-five-hearts span:nth-child(2) { transform: translateY(-3px) scale(1.25); transition-delay: 0.04s; }
+    #heart-jar-pill-btn:hover .jar-five-hearts span:nth-child(3) { transform: translateY(-2px) scale(1.2); transition-delay: 0.08s; }
+    #heart-jar-pill-btn:hover .jar-five-hearts span:nth-child(4) { transform: translateY(-3px) scale(1.25); transition-delay: 0.12s; }
+    #heart-jar-pill-btn:hover .jar-five-hearts span:nth-child(5) { transform: translateY(-2px) scale(1.2); transition-delay: 0.16s; }
+
+    /* ===================================================================== */
+    /* KAWAII ANIMATED JAR KEYFRAMES (軟木塞漂浮、眨眼微笑、吊牌搖擺)        */
+    /* ===================================================================== */
+    @keyframes floatLid {
+      0%, 100% { transform: translateY(0px) rotate(-4deg); }
+      50% { transform: translateY(-4.5px) rotate(3deg); }
+    }
+
+    @keyframes popLidCelebrate {
+      0% { transform: translateY(0px) rotate(0deg); }
+      35% { transform: translateY(-13px) rotate(-14deg); }
+      65% { transform: translateY(-8px) rotate(10deg); }
+      100% { transform: translateY(0px) rotate(-4deg); }
+    }
+
+    @keyframes swingTag {
+      0%, 100% { transform: rotate(-7deg); }
+      50% { transform: rotate(9deg); }
+    }
+
+    @keyframes kawaiiBlink {
+      0%, 44%, 48%, 92%, 96%, 100% { transform: scaleY(1); }
+      46%, 94% { transform: scaleY(0.12); }
+    }
+
+    @keyframes sparkleTwinkle {
+      0%, 100% { opacity: 0.35; transform: scale(0.75); }
+      50% { opacity: 1; transform: scale(1.25); }
+    }
+
+    @keyframes heartFloatInside {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-2.4px); }
+    }
+
+    @keyframes jarExcitedBounce {
+      0% { transform: scale(1) rotate(0deg); }
+      20% { transform: scale(1.1) rotate(-3deg); }
+      45% { transform: scale(1.13) rotate(3deg); }
+      70% { transform: scale(1.06) rotate(-2deg); }
+      100% { transform: scale(1) rotate(0deg); }
+    }
+
+    .jar-cork-lid {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: floatLid 2.8s ease-in-out infinite;
+    }
+
+    .jar-cork-pop {
+      animation: popLidCelebrate 0.85s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
+    }
+
+    .jar-charm-tag {
+      transform-box: fill-box;
+      transform-origin: 50% 0%;
+      animation: swingTag 2.6s ease-in-out infinite;
+    }
+
+    .jar-eye-blink {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: kawaiiBlink 4.6s infinite;
+    }
+
+    .jar-sparkle-1 {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: sparkleTwinkle 2.1s ease-in-out infinite;
+    }
+
+    .jar-sparkle-2 {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: sparkleTwinkle 2.1s ease-in-out 1.05s infinite;
+    }
+
+    .jar-pill-bounce {
+      animation: jarExcitedBounce 0.8s ease-in-out;
+    }
+
+    /* Entrance YA ✌🏻 Mascot Animation */
+    @keyframes yaBounceWave {
+      0%, 100% { transform: rotate(-6deg) translateY(0px) scale(1); }
+      30% { transform: rotate(9deg) translateY(-7px) scale(1.06); }
+      60% { transform: rotate(-4deg) translateY(-2px) scale(1.02); }
+    }
+    .ya-emblem-anim {
+      display: inline-block;
+      animation: yaBounceWave 2.4s ease-in-out infinite;
+      transform-origin: 60% 80%;
+    }
+
+    /* Flying Heart to Top-Right Jar */
+    .flying-heart-particle {
+      position: fixed;
+      z-index: 9999;
+      pointer-events: none;
+      font-size: 2.1rem;
+      filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.16));
+      transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.85s ease;
+    }
+
+    /* Tactile Rotary / Pill Switch for Public vs Private */
+    .pub-knob-switch {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      width: 112px;
+      height: 36px;
+      border-radius: 9999px;
+      padding: 3px;
+      cursor: pointer;
+      user-select: none;
+      border: 1.5px solid #D7C7B7;
+      background-color: #EDE4D8;
+      transition: background-color 0.3s ease, border-color 0.3s ease;
+    }
+    .pub-knob-switch.is-public {
+      background-color: #E3F1E8;
+      border-color: #7FA389;
+    }
+    .pub-knob-dial {
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 700;
+      color: #7D6B5D;
+      transition: transform 0.32s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.3s ease, color 0.3s ease;
+    }
+    .pub-knob-switch.is-public .pub-knob-dial {
+      transform: translateX(76px) rotate(180deg);
+      background-color: #7FA389;
+      color: #FFFFFF;
+    }
+    .pub-knob-text {
+      width: 100%;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-align: center;
+      transition: padding 0.3s ease, color 0.3s ease;
+    }
+    .pub-knob-switch.is-public .pub-knob-text {
+      padding-right: 26px;
+      color: #2E6444;
+    }
+    .pub-knob-switch:not(.is-public) .pub-knob-text {
+      padding-left: 26px;
+      color: #7D6B5D;
+    }
+
+    /* Custom Warm Scrollbar */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: var(--bg-cream); }
+    ::-webkit-scrollbar-thumb { background: #D7C5B3; border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #C2AC96; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- ===================================================================== -->
+  <!-- 1. ENTRANCE RANDOM YA ✌🏻 ENCOURAGEMENT MODAL (NO HEART ICON)          -->
+  <!-- ===================================================================== -->
+  <div
+    id="entrance-ya-modal"
+    class="fixed inset-0 z-[70] flex items-center justify-center p-4 bg-[#4A3B32]/55 backdrop-blur-xs"
+  >
+    <div class="modal-card-steady relative w-full max-w-md warm-surface rounded-3xl p-6 sm:p-8 text-center border-2 border-[#EED98B] bg-gradient-to-b from-[#FFFDF8] to-[#FBF6EC]">
+      <!-- Decorative Corner Dots -->
+      <div class="absolute top-4 left-5 text-xs text-[#E8B86D] font-bold">✦</div>
+      <div class="absolute top-4 right-5 text-xs text-[#E8B86D] font-bold">✦</div>
+
+      <div class="inline-flex items-center justify-center w-20 h-20 rounded-3xl bg-[#FDF2C5] border-2 border-[#EED98B] shadow-sm mb-3">
+        <span class="ya-emblem-anim text-4xl sm:text-5xl select-none" aria-label="YA">✌🏻</span>
+      </div>
+
+      <div class="inline-block px-3 py-0.5 rounded-full text-xs font-bold bg-[#E3F1E8] text-[#2E6444] mb-2">
+        靖YA樂師給你的今日小鼓勵 ✌🏻
+      </div>
+
+      <p
+        id="entrance-quote-display"
+        class="text-lg sm:text-xl font-bold text-[#4A3B32] leading-relaxed my-4 px-2 min-h-[4.5rem] flex items-center justify-center transition-opacity duration-200"
+      >
+        「每一個孩子都有自己的花期，你溫柔的陪伴就是最棒的陽光 ✌🏻」
+      </p>
+
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-2.5 pt-2">
+        <button
+          type="button"
+          onclick="randomizeEntranceQuote()"
+          class="hover-wiggle-zoom w-full sm:w-auto px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold bg-[#F3ECE1] hover:bg-[#E7DDD0] text-[#5C4B3E] border border-[#D8C8B6] cursor-pointer"
+        >
+          🔄 再抽一句鼓勵 ✌🏻
+        </button>
+        <button
+          type="button"
+          onclick="closeEntranceModal()"
+          class="hover-wiggle-zoom w-full sm:w-auto btn-terracotta px-6 py-2.5 rounded-2xl text-xs sm:text-sm font-bold cursor-pointer"
+        >
+          進入靖YA樂師小天地 ✨
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 2. TOP-RIGHT PERSISTENT ANIMATED KAWAII HEART COLLECTION JAR          -->
+  <!-- ===================================================================== -->
+  <div class="fixed top-2.5 right-2.5 sm:top-3.5 sm:right-5 z-50">
+    <button
+      id="heart-jar-pill-btn"
+      type="button"
+      onclick="toggleJarBreakdownPopover()"
+      title="點擊查看五色愛心收集明細"
+      class="flex items-center gap-2.5 sm:gap-3 bg-[#FFFDF9]/95 backdrop-blur-md border-2 border-[#D97B4C] rounded-full pl-2.5 pr-4 sm:pl-3 sm:pr-5 py-1.5 shadow-lg cursor-pointer text-left"
+    >
+      <!-- Animated SVG Glass Jar with Floating Cork, Blinking Face & Mini Hearts -->
+      <div class="relative w-12 h-14 sm:w-14 sm:h-16 shrink-0">
+        <svg viewBox="0 0 96 122" class="w-full h-full overflow-visible">
+          <!-- Sparkles -->
+          <circle cx="14" cy="30" r="3" fill="#F4C44E" class="jar-sparkle-1" />
+          <circle cx="84" cy="24" r="3.5" fill="#F4C44E" class="jar-sparkle-2" />
+
+          <!-- Floating Cork Lid -->
+          <g id="jar-cork-group" class="jar-cork-lid">
+            <rect x="31" y="6" width="34" height="13" rx="5" fill="#B67A4B" stroke="#7A4B28" stroke-width="2.2" />
+            <line x1="36" y1="11" x2="60" y2="11" stroke="#D39A6A" stroke-width="1.5" stroke-linecap="round" />
+          </g>
+
+          <!-- Jar Rim -->
+          <rect x="24" y="24" width="48" height="8" rx="4" fill="#E8D3BA" stroke="#9E7654" stroke-width="2.2" />
+
+          <!-- Glass Jar Body -->
+          <path
+            d="M27 32 H69 C75 32 78 38 78 46 V98 C78 108 70 114 60 114 H36 C26 114 18 108 18 98 V46 C18 38 21 32 27 32 Z"
+            fill="#FFFDF8"
+            stroke="#9E7654"
+            stroke-width="2.5"
+          />
+
+          <!-- Glass Highlight -->
+          <path d="M25 44 V92" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" opacity="0.85" />
+
+          <!-- Mini Hearts Inside Jar (Rendered Dynamically) -->
+          <g id="jar-mini-hearts-layer"></g>
+
+          <!-- Kawaii Blinking Eyes & Smile -->
+          <g transform="translate(0, -3)">
+            <ellipse cx="39" cy="68" rx="2.6" ry="3.2" fill="#4A3B32" class="jar-eye-blink" />
+            <ellipse cx="57" cy="68" rx="2.6" ry="3.2" fill="#4A3B32" class="jar-eye-blink" />
+            <ellipse cx="33" cy="72" rx="3.8" ry="2.1" fill="#F6A6B2" opacity="0.75" />
+            <ellipse cx="63" cy="72" rx="3.8" ry="2.1" fill="#F6A6B2" opacity="0.75" />
+            <path d="M44 72 Q48 76.5 52 72" fill="none" stroke="#4A3B32" stroke-width="2.2" stroke-linecap="round" />
+          </g>
+
+          <!-- Swinging YA Charm Tag -->
+          <g transform="translate(74, 34)" class="jar-charm-tag">
+            <line x1="0" y1="0" x2="4" y2="8" stroke="#D97B4C" stroke-width="2" />
+            <circle cx="5" cy="17" r="10.5" fill="#FDF2C5" stroke="#E5B84B" stroke-width="2" />
+            <text x="5" y="21" text-anchor="middle" font-size="11">✌🏻</text>
+          </g>
+        </svg>
+      </div>
+
+      <!-- Outside Jar Count & 5-Color Hearts -->
+      <div class="leading-tight">
+        <div class="text-[0.72rem] sm:text-xs font-bold text-[#8E562E]">靖Ya愛心收納罐</div>
+        <div class="flex items-center gap-1.5 my-0.5 text-xs sm:text-sm font-bold text-[#4A3B32]">
+          <span>已收集</span>
+          <span
+            id="jar-pill-total-count"
+            class="inline-flex items-center justify-center px-2 py-0.5 rounded-xl bg-[#FDF2C5] border border-[#EED98B] text-[#D97B4C] font-extrabold text-sm sm:text-base"
+          >
+            17
+          </span>
+          <span>顆愛心</span>
+        </div>
+        <div class="jar-five-hearts flex items-center gap-1 text-xs sm:text-sm">
+          <span>💛</span><span>🩷</span><span>🩵</span><span>💜</span><span>🩶</span>
+        </div>
+      </div>
+    </button>
+
+    <!-- Popover: Five-Color Heart Breakdown -->
+    <div
+      id="jar-breakdown-popover"
+      class="hidden absolute right-0 mt-2 w-60 bg-[#FFFDF9] border-2 border-[#E5D9CA] rounded-2xl p-3.5 shadow-xl text-xs space-y-2"
+    >
+      <div class="flex items-center justify-between font-bold text-[#4A3B32] border-b border-[#EFE5D8] pb-1.5">
+        <span>💖 五色愛心收集統計</span>
+        <button type="button" onclick="toggleJarBreakdownPopover(false)" class="text-[#7D6B5D] hover:text-[#4A3B32]">✕</button>
+      </div>
+      <div class="space-y-1.5 text-[#5C4B3E] font-medium">
+        <div class="flex justify-between"><span>💛 黃色溫暖</span><strong id="jar-detail-yellow">0 顆</strong></div>
+        <div class="flex justify-between"><span>🩷 粉色陪伴</span><strong id="jar-detail-pink">0 顆</strong></div>
+        <div class="flex justify-between"><span>🩵 天藍力量</span><strong id="jar-detail-skyblue">0 顆</strong></div>
+        <div class="flex justify-between"><span>💜 紫色靈感</span><strong id="jar-detail-purple">0 顆</strong></div>
+        <div class="flex justify-between"><span>🩶 灰色支持</span><strong id="jar-detail-gray">0 顆</strong></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 3. TOP NAVIGATION BAR                                                 -->
+  <!-- ===================================================================== -->
+  <header class="sticky top-0 z-40 bg-[#FBF8F3]/92 backdrop-blur-md border-b border-[#E5D9CA]">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3 pr-56 sm:pr-64">
+      <!-- Brand Identity -->
+      <a href="#top" class="flex items-center gap-3 group">
+        <div id="nav-brand-avatar" class="w-10 h-10 rounded-2xl bg-white border-2 border-[#E8C872] flex items-center justify-center text-xl shadow-2xs overflow-hidden shrink-0">
+          ✌🏻
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <span id="nav-site-title" class="text-lg sm:text-xl font-bold text-[#4A3B32]">靖YA樂師</span>
+            <span id="nav-ig-badge" class="hidden md:inline-block text-xs px-2 py-0.5 rounded-full bg-[#E3F1E8] text-[#2E6444] font-bold">
+              @ging.ya
+            </span>
+          </div>
+          <p id="nav-site-subtitle" class="text-xs text-[#7D6B5D] line-clamp-1">
+            特教教材設計 · 正向心理陪伴
+          </p>
+        </div>
+      </a>
+
+      <!-- Nav Links & Encouragement Trigger -->
+      <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+        <a href="#worksheets-section" class="hover-wiggle-zoom px-3 py-1.5 rounded-xl text-sm font-bold hover:bg-[#F3ECE1] transition">
+          📝 學習單
+        </a>
+        <a href="#blog-section" class="hover-wiggle-zoom px-3 py-1.5 rounded-xl text-sm font-bold hover:bg-[#F3ECE1] transition">
+          📖 暖心專欄
+        </a>
+        <a href="#copyright-section" class="hover-wiggle-zoom hidden md:inline-block px-3 py-1.5 rounded-xl text-sm font-bold hover:bg-[#F3ECE1] transition">
+          📜 版權宣言
+        </a>
+
+        <!-- Reopen YA Encouragement Modal -->
+        <button
+          type="button"
+          onclick="openEntranceModal()"
+          class="hover-wiggle-zoom px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold bg-[#FDF2C5] hover:bg-[#F9E79F] text-[#7D5A2B] border border-[#EED98B] transition cursor-pointer"
+        >
+          ✌🏻 抽鼓勵
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- 4. HERO SECTION (SINGLE CLEAN COLUMN, EDITABLE HEADER CONTENT)        -->
+  <!-- ===================================================================== -->
+  <section id="top" class="max-w-6xl mx-auto w-full px-4 sm:px-6 pt-7 sm:pt-10 pb-6">
+    <div class="warm-surface rounded-3xl p-6 sm:p-10 relative overflow-hidden bg-gradient-to-br from-[#FFFFFF] via-[#FFFDF9] to-[#F7F1E7]">
+      <div class="absolute -right-12 -top-12 w-52 h-52 rounded-full bg-[#FDF2C5]/50 pointer-events-none"></div>
+      <div class="absolute left-1/3 -bottom-16 w-60 h-60 rounded-full bg-[#7FA389]/10 pointer-events-none"></div>
+
+      <div class="relative z-10 max-w-3xl mx-auto text-center">
+        <div class="inline-flex items-center gap-2 mb-4">
+          <span id="hero-header-tag" class="px-3.5 py-1 rounded-full text-xs font-bold bg-[#FDF2C5] text-[#8E562E] border border-[#EED98B]">
+            🌷 歡迎來到靖YA樂師的創作小窩
+          </span>
+        </div>
+
+        <h1 id="hero-main-title" class="text-2xl sm:text-4xl font-bold text-[#4A3B32] leading-snug mb-4">
+          用溫柔與創意，陪孩子走過每一個學習的小步伐 ✌🏻
+        </h1>
+
+        <p id="hero-intro-text" class="text-base sm:text-lg text-[#7D6B5D] leading-relaxed mx-auto mb-6">
+          這裡收藏了靖YA樂師親手設計的國語、數學、學習策略、社會技巧與融合教育學習單，還有特教與教養現場的暖心專欄。歡迎老師與家長免費下載陪伴孩子，也別忘了點一顆愛心放進右上角的收納罐給靖YA鼓勵喔！
+        </p>
+
+        <div class="flex flex-wrap items-center justify-center gap-3">
+          <a href="#worksheets-section" class="hover-wiggle-zoom btn-terracotta px-6 py-3 rounded-2xl font-bold text-sm sm:text-base inline-flex items-center gap-2">
+            📥 探索學習單
+          </a>
+          <a href="#blog-section" class="hover-wiggle-zoom px-5 py-3 rounded-2xl font-bold text-sm sm:text-base bg-[#F3ECE1] hover:bg-[#E7DDD0] text-[#4A3B32] border border-[#D8C8B6] transition inline-flex items-center gap-2">
+            📖 閱讀暖心文章
+          </a>
+          <a
+            id="hero-ig-anchor"
+            href="https://www.instagram.com/ging.ya/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="hover-wiggle-zoom px-5 py-3 rounded-2xl font-bold text-sm sm:text-base bg-white hover:bg-[#FFF8F2] text-[#D97B4C] border border-[#ECC7B4] transition inline-flex items-center gap-2"
+          >
+            📸 IG：<span id="hero-ig-label">@ging.ya</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 5. TOP 3 DOWNLOADED WORKSHEETS LEADERBOARD                            -->
+  <!-- ===================================================================== -->
+  <section class="max-w-6xl mx-auto w-full px-4 sm:px-6 py-4">
+    <div class="beige-card rounded-3xl p-5 sm:p-7">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+        <div>
+          <span class="text-xs font-bold text-[#B85A2A] tracking-wider uppercase">POPULAR LEADERBOARD</span>
+          <h2 class="text-xl sm:text-2xl font-bold text-[#4A3B32] flex items-center gap-2">
+            🏆 最受歡迎學習單 TOP 3
+          </h2>
+        </div>
+        <p class="text-xs sm:text-sm text-[#7D6B5D]">
+          依照老師與家長實際下載次數即時排行 ✨
+        </p>
+      </div>
+
+      <div id="top3-leaderboard-grid" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <!-- Dynamically rendered TOP 1, TOP 2, TOP 3 cards -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 6. WORKSHEETS LIBRARY SECTION                                         -->
+  <!-- ===================================================================== -->
+  <main id="worksheets-section" class="max-w-6xl mx-auto w-full px-4 sm:px-6 py-8">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+      <div>
+        <span class="text-xs font-bold text-[#2E6444] bg-[#E3F1E8] px-3 py-1 rounded-full">
+          FREE PRINTABLES
+        </span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-[#4A3B32] mt-2">
+          🎨 靖YA樂師學習單資源庫
+        </h2>
+        <p class="text-sm text-[#7D6B5D] mt-1">
+          可依分類、適用年齡或標籤快速篩選，點選「下載學習單」送一顆愛心給靖Ya鼓勵即可下載！
+        </p>
+      </div>
+
+      <!-- Keyword Search -->
+      <div class="w-full md:w-72">
+        <div class="relative">
+          <input
+            id="ws-keyword-input"
+            type="text"
+            oninput="renderWorksheetsGrid()"
+            placeholder="🔍 搜尋學習單名稱或關鍵字..."
+            class="w-full pl-4 pr-9 py-2.5 rounded-2xl bg-white border border-[#D8C8B6] text-sm focus:outline-none focus:border-[#D97B4C]"
+          />
+          <button
+            type="button"
+            onclick="document.getElementById('ws-keyword-input').value=''; renderWorksheetsGrid();"
+            class="absolute right-3 top-1/2 -translate-y-1/2 text-xs text-[#7D6B5D] hover:text-[#4A3B32]"
+            title="清除搜尋"
+          >
+            ✕
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Multi-Filter Controls -->
+    <div class="warm-surface modal-card-steady rounded-3xl p-4 sm:p-5 mb-7 space-y-3.5">
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="text-xs font-bold text-[#7D6B5D] mr-1">📂 學習單分類：</span>
+        <div id="filter-category-pills" class="flex flex-wrap gap-1.5"></div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-[#EFE5D8]">
+        <span class="text-xs font-bold text-[#7D6B5D] mr-1">🧒 適用年齡：</span>
+        <div id="filter-age-pills" class="flex flex-wrap gap-1.5"></div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-[#EFE5D8]">
+        <span class="text-xs font-bold text-[#7D6B5D] mr-1">🏷️ 常用標籤：</span>
+        <div id="filter-tag-pills" class="flex flex-wrap gap-1.5"></div>
+      </div>
+    </div>
+
+    <!-- Public Worksheets Grid -->
+    <div id="worksheets-library-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <!-- Rendered dynamically -->
+    </div>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- 7. EDUCATIONAL BLOG SECTION ('暖心專欄文章')                          -->
+  <!-- ===================================================================== -->
+  <section id="blog-section" class="max-w-6xl mx-auto w-full px-4 sm:px-6 py-8">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+      <div>
+        <span class="text-xs font-bold text-[#8E562E] bg-[#FDF2C5] px-3 py-1 rounded-full">
+          WARM COLUMN
+        </span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-[#4A3B32] mt-2">
+          📖 暖心專欄文章
+        </h2>
+        <p class="text-sm text-[#7D6B5D] mt-1">
+          分享特教現場的溫柔觀察、教材設計理念，以及陪伴孩子慢慢長大的點滴故事。
+        </p>
+      </div>
+
+      <div id="blog-filter-pills" class="flex flex-wrap gap-1.5"></div>
+    </div>
+
+    <div id="blog-articles-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <!-- Rendered dynamically -->
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 8. COPYRIGHT & TEACHING AUTHORIZATION CARD + VERY BOTTOM STATS FOOTER -->
+  <!-- ===================================================================== -->
+  <section id="copyright-section" class="max-w-6xl mx-auto w-full px-4 sm:px-6 pt-6 pb-8">
+    <div class="beige-card rounded-3xl p-6 sm:p-7">
+      <h2 class="text-lg sm:text-xl font-bold text-[#6E4F3A] flex items-center gap-2 mb-3">
+        <span>📜</span>
+        <span>版權與教學授權宣言（Creative Commons 精神）</span>
+      </h2>
+      <div id="copyright-declaration-text" class="text-sm sm:text-base text-[#5C4B3E] leading-relaxed space-y-2 whitespace-pre-line">
+        本網站所有原創學習單、插畫與教學文章之著作權均屬「靖YA樂師 (@ging.ya)」所有。
+        歡迎學校教師、特教夥伴與家長於非營利課堂教學與親子共學中免費下載列印使用（請保留原創作者標示）。
+        ※ 嚴禁任何形式之商業販售、重製營利、塗改去除「靖YA樂師」原創標示，或未經授權二次上傳至其他付費／營利資源平台。
+      </div>
+    </div>
+  </section>
+
+  <!-- VERY BOTTOM STATS & ADMIN ENTRY FOOTER BAR -->
+  <footer class="mt-auto border-t border-[#E5D9CA] bg-[#FBF8F3] py-5 px-4 sm:px-6">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-xs sm:text-sm text-[#7D6B5D]">
+      <!-- Left -->
+      <div class="font-medium text-center sm:text-left">
+        © 2026 <span id="footer-site-name" class="font-bold text-[#4A3B32]">靖YA樂師</span> (<a id="footer-ig-link" href="https://www.instagram.com/ging.ya/" target="_blank" rel="noopener noreferrer" class="underline hover:text-[#D97B4C]"><span id="footer-ig-handle">@ging.ya</span></a>) All Rights Reserved.
+      </div>
+
+      <!-- Right: Visit Count, Total Downloads, Heart Jar Count & Two-Layer Admin Entry -->
+      <div class="flex flex-wrap items-center justify-center gap-2 font-medium text-[#5C4B3E]">
+        <span>進站瀏覽人數：<strong id="footer-visit-count" class="text-[#4A3B32] font-extrabold">1,283</strong> 人次</span>
+        <span class="text-[#C7B6A5]">·</span>
+        <span>累計下載次數：<strong id="footer-download-count" class="text-[#D97B4C] font-extrabold">1,249</strong> 次</span>
+        <span class="text-[#C7B6A5]">·</span>
+        <span>愛心收納罐：<strong id="footer-heart-count" class="text-[#4A3B32] font-extrabold">17</strong> 顆</span>
+        <span class="text-[#C7B6A5]">·</span>
+        <button
+          type="button"
+          id="footer-admin-entry-btn"
+          onclick="openAdminPasswordModal()"
+          class="hover-wiggle-zoom inline-flex items-center gap-1 px-3 py-1 rounded-xl bg-[#F3ECE1] hover:bg-[#E5D9CA] text-[#5C4B3E] font-bold border border-[#D8C8B6] transition cursor-pointer"
+        >
+          🔐 管理後台
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- 9. WORKSHEET DETAIL, HEART-GIVING & COPYRIGHT MODAL                   -->
+  <!-- ===================================================================== -->
+  <div
+    id="worksheet-detail-modal"
+    class="hidden fixed inset-0 z-[65] flex items-center justify-center p-3 sm:p-5 bg-[#4A3B32]/55 backdrop-blur-xs overflow-y-auto"
+  >
+    <div class="modal-card-steady relative w-full max-w-2xl warm-surface rounded-3xl overflow-hidden shadow-2xl border-2 border-[#E5D9CA] my-auto max-h-[92vh] flex flex-col">
+      <!-- Modal Top Header -->
+      <div class="flex items-center justify-between px-5 py-3.5 bg-[#F3ECE1] border-b border-[#E5D9CA]">
+        <div class="flex items-center gap-2">
+          <span id="modal-ws-cat" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-white border border-[#D8C8B6]"></span>
+          <span id="modal-ws-age" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-[#E3F1E8] text-[#2E6444]"></span>
+        </div>
+        <button
+          type="button"
+          onclick="closeWorksheetModal()"
+          class="w-8 h-8 rounded-full bg-white hover:bg-[#E5D9CA] text-[#4A3B32] font-bold flex items-center justify-center transition cursor-pointer"
+        >
+          ✕
+        </button>
+      </div>
+
+      <!-- Modal Scrollable Content -->
+      <div class="p-5 sm:p-6 overflow-y-auto space-y-5">
+        <!-- Cover + Title & Description -->
+        <div class="grid grid-cols-1 sm:grid-cols-5 gap-4 items-center">
+          <div id="modal-ws-cover" class="sm:col-span-2 h-36 sm:h-40 rounded-2xl overflow-hidden border border-[#E5D9CA] bg-[#FFFDF9]"></div>
+          <div class="sm:col-span-3 space-y-2">
+            <h3 id="modal-ws-title" class="text-lg sm:text-xl font-bold text-[#4A3B32] leading-snug"></h3>
+            <div id="modal-ws-tags" class="flex flex-wrap gap-1.5"></div>
+            <p class="text-xs text-[#7D6B5D]">
+              📥 累計已被下載 <strong id="modal-ws-downloads" class="text-[#D97B4C]">0</strong> 次
+            </p>
+          </div>
+        </div>
+
+        <!-- Category & Usage Explanation Box -->
+        <div class="bg-[#FBF8F3] rounded-2xl p-4 border border-[#E5D9CA] space-y-2">
+          <div class="text-xs font-bold text-[#8E562E]">📋 學習單說明與適用對象</div>
+          <p id="modal-ws-desc" class="text-sm text-[#4A3B32] leading-relaxed whitespace-pre-line"></p>
+          <div id="modal-ws-cat-explain" class="text-xs text-[#7D6B5D] pt-2 border-t border-[#EFE5D8]"></div>
+        </div>
+
+        <!-- Step 1: Give 1 Heart to Unlock Download -->
+        <div id="modal-heart-gate-box" class="rounded-2xl p-4 sm:p-5 bg-gradient-to-br from-[#FFFDF7] to-[#FDF2C5]/75 border-2 border-[#EED98B] text-center space-y-3">
+          <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white text-xs font-bold text-[#B85A2A] border border-[#EED98B]">
+            💖 送一顆愛心給靖Ya樂師鼓勵，即可解鎖下載！
+          </div>
+          <p class="text-xs sm:text-sm text-[#5C4B3E]">
+            請點選一顆代表你今天心情的愛心，它會飛進右上角的「靖Ya愛心收納罐」喔 ✌🏻
+          </p>
+
+          <div class="flex flex-wrap items-center justify-center gap-2 sm:gap-3 pt-1">
+            <button type="button" onclick="giftHeartAndDownload('yellow', '💛', this)" class="hover-wiggle-zoom px-3.5 py-2 rounded-2xl bg-white hover:bg-[#FFFBEB] border-2 border-[#F3D266] text-xs sm:text-sm font-bold shadow-2xs flex items-center gap-1.5 cursor-pointer">
+              <span class="text-lg">💛</span> <span>黃色溫暖</span>
+            </button>
+            <button type="button" onclick="giftHeartAndDownload('pink', '🩷', this)" class="hover-wiggle-zoom px-3.5 py-2 rounded-2xl bg-white hover:bg-[#FFF5F8] border-2 border-[#F4A6C1] text-xs sm:text-sm font-bold shadow-2xs flex items-center gap-1.5 cursor-pointer">
+              <span class="text-lg">🩷</span> <span>粉色陪伴</span>
+            </button>
+            <button type="button" onclick="giftHeartAndDownload('skyblue', '🩵', this)" class="hover-wiggle-zoom px-3.5 py-2 rounded-2xl bg-white hover:bg-[#F2F9FF] border-2 border-[#8ECAE6] text-xs sm:text-sm font-bold shadow-2xs flex items-center gap-1.5 cursor-pointer">
+              <span class="text-lg">🩵</span> <span>天藍力量</span>
+            </button>
+            <button type="button" onclick="giftHeartAndDownload('purple', '💜', this)" class="hover-wiggle-zoom px-3.5 py-2 rounded-2xl bg-white hover:bg-[#F8F3FF] border-2 border-[#C3A6FF] text-xs sm:text-sm font-bold shadow-2xs flex items-center gap-1.5 cursor-pointer">
+              <span class="text-lg">💜</span> <span>紫色靈感</span>
+            </button>
+            <button type="button" onclick="giftHeartAndDownload('gray', '🩶', this)" class="hover-wiggle-zoom px-3.5 py-2 rounded-2xl bg-white hover:bg-[#F6F6F8] border-2 border-[#C4C4CC] text-xs sm:text-sm font-bold shadow-2xs flex items-center gap-1.5 cursor-pointer">
+              <span class="text-lg">🩶</span> <span>灰色支持</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Step 2: Files List (Unlocked after gifting a heart) -->
+        <div class="space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-[#4A3B32]">📎 學習單可下載檔案清單</span>
+            <span id="modal-files-status-badge" class="text-xs font-bold text-[#B85A2A]">🔒 請先點選上方愛心解鎖</span>
+          </div>
+          <div id="modal-ws-files-list" class="space-y-2"></div>
+        </div>
+
+        <!-- Copyright Reminder inside Download Modal -->
+        <div class="bg-[#F3ECE1]/80 rounded-2xl p-3.5 border border-[#E5D9CA] text-xs text-[#6E4F3A] leading-relaxed">
+          <div class="font-bold mb-1">📜 教學授權與版權提醒</div>
+          <p id="modal-ws-copyright-note" class="whitespace-pre-line"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 10. BLOG ARTICLE READER MODAL                                         -->
+  <!-- ===================================================================== -->
+  <div
+    id="article-reader-modal"
+    class="hidden fixed inset-0 z-[65] flex items-center justify-center p-3 sm:p-5 bg-[#4A3B32]/55 backdrop-blur-xs overflow-y-auto"
+  >
+    <div class="modal-card-steady relative w-full max-w-2xl warm-surface rounded-3xl overflow-hidden shadow-2xl border-2 border-[#E5D9CA] my-auto max-h-[90vh] flex flex-col">
+      <div class="flex items-center justify-between px-5 py-3.5 bg-[#F3ECE1] border-b border-[#E5D9CA]">
+        <div class="flex items-center gap-2 text-xs">
+          <span id="modal-art-cat" class="px-2.5 py-0.5 rounded-full font-bold bg-[#FDF2C5] text-[#8E562E] border border-[#EED98B]"></span>
+          <span id="modal-art-date" class="text-[#7D6B5D] font-medium"></span>
+        </div>
+        <button
+          type="button"
+          onclick="closeArticleModal()"
+          class="w-8 h-8 rounded-full bg-white hover:bg-[#E5D9CA] text-[#4A3B32] font-bold flex items-center justify-center transition cursor-pointer"
+        >
+          ✕
+        </button>
+      </div>
+
+      <div class="p-6 sm:p-8 overflow-y-auto space-y-4">
+        <h3 id="modal-art-title" class="text-xl sm:text-2xl font-bold text-[#4A3B32] leading-snug"></h3>
+        <div id="modal-art-body" class="text-sm sm:text-base text-[#4A3B32] leading-loose whitespace-pre-line border-t border-[#EFE5D8] pt-4"></div>
+        <div class="pt-4 border-t border-[#EFE5D8] flex items-center justify-between text-xs text-[#7D6B5D]">
+          <span>作者：靖YA樂師 (@ging.ya)</span>
+          <button type="button" onclick="closeArticleModal()" class="btn-terracotta px-4 py-2 rounded-xl font-bold cursor-pointer">
+            閱讀完畢 ✌🏻
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 11. TWO-LAYER ADMIN PASSWORD MODAL (LAYER 1: 0303, LAYER 2: 黃色)     -->
+  <!-- ===================================================================== -->
+  <div
+    id="admin-password-modal"
+    class="hidden fixed inset-0 z-[9999] flex items-center justify-center p-4 bg-[#4A3B32]/60 backdrop-blur-xs"
+  >
+    <div class="modal-card-steady w-full max-w-sm warm-surface rounded-3xl p-6 sm:p-7 text-center border-2 border-[#E5D9CA] relative z-10">
+      <div id="admin-step-icon" class="w-14 h-14 mx-auto rounded-2xl bg-[#FDF2C5] border border-[#EED98B] flex items-center justify-center text-2xl mb-3">
+        🔐
+      </div>
+      <div class="inline-block px-3 py-0.5 rounded-full text-[0.72rem] font-bold bg-[#F3ECE1] text-[#8E562E] border border-[#E5D9CA] mb-2">
+        <span id="admin-step-badge">第一層驗證（1 / 2）</span>
+      </div>
+      <h3 class="text-xl font-bold text-[#4A3B32]">進入靖YA樂師管理後台</h3>
+
+      <!-- Layer 1: Numeric Password (0303) -->
+      <div id="admin-step-1-box" class="mt-2 space-y-3">
+        <p class="text-xs text-[#7D6B5D]">請輸入管理員第一層驗證密碼</p>
+        <input
+          id="admin-pwd-input"
+          type="password"
+          inputmode="numeric"
+          autocomplete="off"
+          maxlength="16"
+          placeholder="請輸入第一層密碼"
+          onkeydown="if(event.key==='Enter'){event.preventDefault(); verifyAdminStep1();}"
+          class="w-full px-4 py-3 rounded-2xl bg-[#FBF8F3] border border-[#D8C8B6] text-center text-lg tracking-widest font-bold focus:outline-none focus:border-[#D97B4C]"
+        />
+        <p id="admin-pwd-error" class="hidden text-xs font-bold text-[#C85A53]">
+          ⚠️ 第一層密碼錯誤，請重新輸入！
+        </p>
+        <div class="flex gap-2 pt-1">
+          <button
+            type="button"
+            onclick="closeAdminPasswordModal(true)"
+            class="flex-1 py-2.5 rounded-2xl font-bold text-sm bg-[#F3ECE1] text-[#7D6B5D] hover:bg-[#E5D9CA] cursor-pointer"
+          >
+            取消
+          </button>
+          <button
+            type="button"
+            onclick="verifyAdminStep1()"
+            class="flex-1 btn-terracotta py-2.5 rounded-2xl font-bold text-sm cursor-pointer"
+          >
+            下一步 →
+          </button>
+        </div>
+      </div>
+
+      <!-- Layer 2: Security Question (最喜歡的顏色 -> 黃色) -->
+      <div id="admin-step-2-box" class="hidden mt-2 space-y-3">
+        <div class="bg-[#FFFDF7] border border-[#EED98B] rounded-2xl px-4 py-2.5">
+          <p class="text-xs text-[#7D6B5D]">安全提問驗證</p>
+          <p class="text-sm sm:text-base font-bold text-[#4A3B32] mt-0.5">最喜歡的顏色是什麼？</p>
+        </div>
+        <input
+          id="admin-color-input"
+          type="text"
+          autocomplete="off"
+          maxlength="16"
+          placeholder="請輸入答案"
+          onkeydown="if(event.key==='Enter'){event.preventDefault(); verifyAdminStep2();}"
+          class="w-full px-4 py-3 rounded-2xl bg-[#FBF8F3] border border-[#D8C8B6] text-center text-base font-bold focus:outline-none focus:border-[#D97B4C]"
+        />
+        <p id="admin-color-error" class="hidden text-xs font-bold text-[#C85A53]">
+          ⚠️ 答案不正確，請再想一想喔！
+        </p>
+        <div class="flex gap-2 pt-1">
+          <button
+            type="button"
+            onclick="resetAdminAuthToStep1()"
+            class="flex-1 py-2.5 rounded-2xl font-bold text-sm bg-[#F3ECE1] text-[#7D6B5D] hover:bg-[#E5D9CA] cursor-pointer"
+          >
+            ← 上一步
+          </button>
+          <button
+            type="button"
+            onclick="verifyAdminStep2()"
+            class="flex-1 btn-terracotta py-2.5 rounded-2xl font-bold text-sm cursor-pointer"
+          >
+            確認進入 ✌🏻
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 12. PASSWORD-PROTECTED ADMIN DASHBOARD (5 TABS + INDEXEDDB)           -->
+  <!-- ===================================================================== -->
+  <div
+    id="admin-dashboard-modal"
+    class="hidden fixed inset-0 z-[9998] bg-[#4A3B32]/60 backdrop-blur-xs flex items-center justify-center p-2 sm:p-5 overflow-y-auto"
+  >
+    <div class="w-full max-w-5xl bg-[#FBF8F3] border-2 border-[#D8C8B6] rounded-3xl shadow-2xl overflow-hidden flex flex-col max-h-[94vh]">
+      <!-- Admin Header -->
+      <div class="bg-[#4A3B32] text-white px-5 py-4 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5">
+          <span class="text-xl">🛠️</span>
+          <div>
+            <h2 class="text-base sm:text-lg font-bold">靖YA樂師・後台管理中心</h2>
+            <p id="admin-storage-status" class="text-[0.72rem] text-[#E5D9CA]">所有學習單附件、分類設定與統計數據皆自動啟用三層持久化儲存</p>
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            onclick="exportStandaloneHtml()"
+            class="px-3.5 py-1.5 rounded-xl bg-[#7FA389] text-white hover:brightness-105 text-xs sm:text-sm font-bold transition cursor-pointer"
+          >
+            💾 匯出永久網頁 (.html)
+          </button>
+          <button
+            type="button"
+            onclick="copySecretAdminUrl()"
+            class="px-3.5 py-1.5 rounded-xl bg-[#FDF2C5] text-[#4A3B32] hover:bg-[#F9E79F] text-xs sm:text-sm font-bold transition cursor-pointer"
+          >
+            🔗 複製專屬後台網址
+          </button>
+          <button
+            type="button"
+            onclick="closeAdminDashboard()"
+            class="px-4 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 text-xs sm:text-sm font-bold transition cursor-pointer"
+          >
+            返回前台小窩 ✕
+          </button>
+        </div>
+      </div>
+
+      <!-- Admin 5 Tabs -->
+      <div class="bg-[#F3ECE1] border-b border-[#E5D9CA] px-4 py-2.5 flex flex-wrap gap-1.5">
+        <button type="button" onclick="switchAdminTab('worksheets')" id="admin-tab-btn-worksheets" class="admin-nav-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer">
+          📝 學習單管理
+        </button>
+        <button type="button" onclick="switchAdminTab('taxonomy')" id="admin-tab-btn-taxonomy" class="admin-nav-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer">
+          🏷️ 分類／年齡／標籤
+        </button>
+        <button type="button" onclick="switchAdminTab('articles')" id="admin-tab-btn-articles" class="admin-nav-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer">
+          📖 文章管理
+        </button>
+        <button type="button" onclick="switchAdminTab('quotes')" id="admin-tab-btn-quotes" class="admin-nav-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer">
+          ✌🏻 加油鼓勵語錄
+        </button>
+        <button type="button" onclick="switchAdminTab('settings')" id="admin-tab-btn-settings" class="admin-nav-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer">
+          🎨 外觀與網站設定
+        </button>
+      </div>
+
+      <!-- Admin Tab Panels -->
+      <div class="p-4 sm:p-6 overflow-y-auto flex-1 space-y-6">
+
+        <!-- TAB 1: 學習單管理 -->
+        <div id="admin-panel-worksheets" class="admin-panel space-y-6">
+          <div class="warm-surface modal-card-steady rounded-2xl p-5">
+            <h3 id="ws-editor-title" class="text-lg font-bold text-[#4A3B32] mb-4">➕ 新增學習單（支援多檔案上傳與封面插圖）</h3>
+            <form id="ws-editor-form" onsubmit="handleSaveWorksheet(event)" class="space-y-4">
+              <input type="hidden" id="ws-form-id" value="" />
+
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-bold mb-1">學習單標題 *</label>
+                  <input id="ws-form-title" type="text" required placeholder="例如：情緒小怪獸溫度計學習單" class="w-full px-3.5 py-2.5 rounded-xl bg-[#FBF8F3] border border-[#D8C8B6] text-sm" />
+                </div>
+
+                <div class="grid grid-cols-2 gap-3">
+                  <div>
+                    <label class="block text-xs font-bold mb-1">學習單分類 *</label>
+                    <select id="ws-form-category" class="w-full px-3 py-2.5 rounded-xl bg-[#FBF8F3] border border-[#D8C8B6] text-sm"></select>
+                  </div>
+                  <div>
+                    <label class="block text-xs font-bold mb-1">適用年齡／年級 *</label>
+                    <select id="ws-form-age" class="w-full px-3 py-2.5 rounded-xl bg-[#FBF8F3] border border-[#D8C8B6] text-sm"></select>
+                  </div>
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold mb-1.5">常用標籤（可複選）</label>
+                <div id="ws-form-tags-box" class="flex flex-wrap gap-2 bg-[#FBF8F3] p-3 rounded-xl border border-[#D8C8B6]"></div>
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold mb-1">學習單內容說明與教學建議 *</label>
+                <textarea id="ws-form-desc" rows="3" required placeholder="請輸入學習單的使用方式、教學目標或給老師與家長的貼心提醒..." class="w-full px-3.5 py-2.5 rounded-xl bg-[#FBF8F3] border border-[#D8C8B6] text-sm"></textarea>
+              </div>
+
+              <!-- Cover Illustration Picker / Custom Upload -->
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4 bg-[#FBF8F3] p-4 rounded-2xl border border-[#E5D9CA]">
+                <div>
+                  <label class="block text-xs font-bold mb-1.5">🖼️ 內建可愛插圖封面</label>
+                  <div id="ws-form-preset-covers" class="grid grid-cols-4 gap-2"></div>
+                </div>
+                <div>
+                  <label class="block text-xs font-bold mb-1.5">📤 或上傳自訂封面圖片</label>
+                  <input id="ws-form-cover-file" type="file" accept="image/*" onchange="onWsCustomCoverUpload(event)" class="text-xs w-full file:mr-3 file:py-2 file:px-3 file:rounded-xl file:border-0 file:bg-[#D97B4C] file:text-white file:font-bold cursor-pointer" />
+                  <div class="mt-2.5 flex items-center gap-3">
+                    <div id="ws-form-cover-preview" class="w-20 h-14 rounded-xl border border-[#D8C8B6] bg-white overflow-hidden flex items-center justify-center"></div>
+                    <button type="button" onclick="clearWsCustomCover()" class="text-xs text-[#7D6B5D] underline cursor-pointer">使用內建插圖</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Multiple Files Upload -->
+              <div class="bg-[#FFF9F2] p-4 rounded-2xl border-2 border-dashed border-[#D97B4C]/50">
+                <label class="block text-xs font-bold text-[#4A3B32] mb-1">
+                  📎 上傳學習單附件（支援一次選取或分批上傳多個檔案）
+                </label>
+                <input
+                  id="ws-form-files"
+                  type="file"
+                  multiple
+                  onchange="onWsMultipleFilesUpload(event)"
+                  class="mt-1 text-xs w-full file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:bg-[#4A3B32] file:text-white file:font-bold cursor-pointer"
+                />
+                <div id="ws-form-files-list" class="mt-3 space-y-1.5"></div>
+              </div>
+
+              <div class="flex flex-wrap items-center justify-between gap-4 pt-2">
+                <div class="flex items-center gap-3">
+                  <span class="text-xs font-bold">顯示狀態：</span>
+                  <div id="ws-form-pub-knob" onclick="toggleFormPubKnob()" class="pub-knob-switch is-public">
+                    <div class="pub-knob-dial">✓</div>
+                    <span class="pub-knob-text">公開</span>
+                  </div>
+                </div>
+
+                <div class="flex gap-2">
+                  <button type="button" onclick="resetWsEditorForm()" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-[#F3ECE1] text-[#7D6B5D] hover:bg-[#E5D9CA] cursor-pointer">
+                    清空重填
+                  </button>
+                  <button type="submit" class="btn-terracotta px-6 py-2.5 rounded-xl text-xs sm:text-sm font-bold cursor-pointer">
+                    💾 儲存學習單
+                  </button>
+                </div>
+              </div>
+            </form>
+          </div>
+
+          <!-- Existing Worksheets List with Per-Item Download Stats & Rotary Switch -->
+          <div class="warm-surface modal-card-steady rounded-2xl p-5">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <h3 class="text-lg font-bold text-[#4A3B32]">📚 已建立學習單與下載統計</h3>
+              <span class="text-xs text-[#7D6B5D]">可隨時切換「公開 / 不公開」旋鈕</span>
+            </div>
+            <div id="admin-ws-list" class="space-y-3"></div>
+          </div>
+        </div>
+
+        <!-- TAB 2: 分類／年齡／標籤 (Three-Column Layout) -->
+        <div id="admin-panel-taxonomy" class="admin-panel hidden space-y-5">
+          <div>
+            <h3 class="text-xl font-bold text-[#4A3B32]">逐項管理分類、適用年齡與標籤</h3>
+            <p class="text-xs sm:text-sm text-[#7D6B5D] mt-1">
+              每一項都可以個別新增、改名或刪除，儲存後會立即套用到新增學習單與前台篩選。
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+            <!-- Column 1: 學習單分類 -->
+            <div class="warm-surface modal-card-steady rounded-2xl p-5">
+              <h4 class="font-bold text-base text-[#4A3B32] mb-3">學習單分類</h4>
+              <div class="flex gap-2 mb-3.5">
+                <input id="tax-add-categories" type="text" placeholder="輸入新分類" class="flex-1 px-3.5 py-2 rounded-xl bg-white border border-[#D8C8B6] text-sm focus:outline-none focus:border-[#D97B4C]" />
+                <button type="button" onclick="addTaxItem('categories', 'tax-add-categories')" class="px-4 py-2 rounded-xl text-xs font-bold bg-[#4A3B32] hover:bg-[#5E4B40] text-white transition shrink-0 cursor-pointer">新增</button>
+              </div>
+              <div id="tax-list-categories" class="space-y-2"></div>
+            </div>
+
+            <!-- Column 2: 適用年齡／年級 -->
+            <div class="warm-surface modal-card-steady rounded-2xl p-5">
+              <h4 class="font-bold text-base text-[#4A3B32] mb-3">適用年齡／年級</h4>
+              <div class="flex gap-2 mb-3.5">
+                <input id="tax-add-ages" type="text" placeholder="輸入年齡或年級" class="flex-1 px-3.5 py-2 rounded-xl bg-white border border-[#D8C8B6] text-sm focus:outline-none focus:border-[#D97B4C]" />
+                <button type="button" onclick="addTaxItem('ages', 'tax-add-ages')" class="px-4 py-2 rounded-xl text-xs font-bold bg-[#4A3B32] hover:bg-[#5E4B40] text-white transition shrink-0 cursor-pointer">新增</button>
+              </div>
+              <div id="tax-list-ages" class="space-y-2"></div>
+            </div>
+
+            <!-- Column 3: 常用標籤 -->
+            <div class="warm-surface modal-card-steady rounded-2xl p-5">
+              <h4 class="font-bold text-base text-[#4A3B32] mb-3">常用標籤</h4>
+              <div class="flex gap-2 mb-3.5">
+                <input id="tax-add-tags" type="text" placeholder="輸入新標籤" class="flex-1 px-3.5 py-2 rounded-xl bg-white border border-[#D8C8B6] text-sm focus:outline-none focus:border-[#D97B4C]" />
+                <button type="button" onclick="addTaxItem('tags', 'tax-add-tags')" class="px-4 py-2 rounded-xl text-xs font-bold bg-[#4A3B32] hover:bg-[#5E4B40] text-white transition shrink-0 cursor-pointer">新增</button>
+              </div>
+              <div id="tax-list-tags" class="space-y-2"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 3: 文章管理 -->
+        <div id="admin-panel-articles" class="admin-panel hidden space-y-6">
+          <div class="warm-surface modal-card-steady rounded-2xl p-5">
+            <h3 class="text-lg font-bold mb-4">✍️ 新增 / 編輯暖心專欄文章</h3>
+            <form onsubmit="handleSaveArticle(event)" class="space-y-4">
+              <input type="hidden" id="art-form-id" value="" />
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div class="md:col-span-2">
+                  <label class="block text-xs font-bold mb-1">文章標題 *</label>
+                  <input id="art-form-title" type="text" required placeholder="例如：當孩子情緒爆炸時，我們可以先當他穩定的錨 ✌🏻" class="w-full px-3.5 py-2.5 rounded-xl bg-[#FBF8F3] border border-[#D8C8B6] text-sm" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold mb-1">專欄標籤</label>
+                  <input id="art-form-category" type="text" value="特教現場筆記" class="w-full px-3.5 py-2.5 rounded-xl bg-[#FBF8F3] border border-[#D8C8B6] text-sm" />
+                </div>
+              </div>
+              <div>
+                <label class="block text-xs font-bold mb-1">文章摘要 *</label>
+                <input id="art-form-summary" type="text" required placeholder="簡短一句話介紹這篇文章..." class="w-full px-3.5 py-2.5 rounded-xl bg-[#FBF8F3] border border-[#D8C8B6] text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold mb-1">文章完整內容 *</label>
+                <textarea id="art-form-content" rows="5" required placeholder="寫下想分享的教學觀察或陪伴心得..." class="w-full px-3.5 py-2.5 rounded-xl bg-[#FBF8F3] border border-[#D8C8B6] text-sm"></textarea>
+              </div>
+              <div class="flex justify-end gap-2">
+                <button type="button" onclick="resetArtEditorForm()" class="px-4 py-2 rounded-xl text-xs font-bold bg-[#F3ECE1] cursor-pointer">清空</button>
+                <button type="submit" class="btn-terracotta px-5 py-2 rounded-xl text-xs sm:text-sm font-bold cursor-pointer">💾 儲存文章</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="warm-surface modal-card-steady rounded-2xl p-5">
+            <h3 class="text-lg font-bold mb-3">📑 已建立文章列表</h3>
+            <div id="admin-art-list" class="space-y-3"></div>
+          </div>
+        </div>
+
+        <!-- TAB 4: 加油鼓勵語錄 -->
+        <div id="admin-panel-quotes" class="admin-panel hidden space-y-5">
+          <div class="warm-surface modal-card-steady rounded-2xl p-5">
+            <h3 class="text-lg font-bold mb-1">✌🏻 進站隨機「加油鼓勵語錄」管理</h3>
+            <p class="text-xs text-[#7D6B5D] mb-4">
+              訪客一打開網站時，會由幸運 YA ✌🏻 隨機播放這裡設定的鼓勵話語。
+            </p>
+            <div class="flex flex-col sm:flex-row gap-2 mb-4">
+              <input
+                id="quote-add-input"
+                type="text"
+                placeholder="輸入新的加油鼓勵語錄（例如：深呼吸，你已經做得很好了 ✌🏻）"
+                class="flex-1 px-3.5 py-2.5 rounded-xl bg-[#FBF8F3] border border-[#D8C8B6] text-sm"
+              />
+              <button type="button" onclick="addQuoteItem()" class="btn-terracotta px-5 py-2.5 rounded-xl text-sm font-bold shrink-0 cursor-pointer">
+                ➕ 新增加油語錄
+              </button>
+            </div>
+            <div id="admin-quotes-list" class="space-y-2"></div>
+          </div>
+        </div>
+
+        <!-- TAB 5: 外觀與網站設定 -->
+        <div id="admin-panel-settings" class="admin-panel hidden space-y-6">
+          <div class="warm-surface modal-card-steady rounded-2xl p-5 space-y-4">
+            <h3 class="text-lg font-bold text-[#4A3B32]">✏️ 表頭文字、網站頭像與版權宣言設定</h3>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-bold mb-1">網站名稱</label>
+                <input id="cfg-brand-title" type="text" class="w-full px-3.5 py-2 rounded-xl bg-[#FBF8F3] border border-[#D8C8B6] text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold mb-1">副標題標語</label>
+                <input id="cfg-brand-subtitle" type="text" class="w-full px-3.5 py-2 rounded-xl bg-[#FBF8F3] border border-[#D8C8B6] text-sm" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-bold mb-1">表頭上方小標籤</label>
+                <input id="cfg-hero-tag" type="text" class="w-full px-3.5 py-2 rounded-xl bg-[#FBF8F3] border border-[#D8C8B6] text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold mb-1">Instagram 帳號文字</label>
+                <input id="cfg-ig-handle" type="text" class="w-full px-3.5 py-2 rounded-xl bg-[#FBF8F3] border border-[#D8C8B6] text-sm" />
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold mb-1">表頭主標題（可自由輸入修改）</label>
+              <input id="cfg-hero-title" type="text" class="w-full px-3.5 py-2 rounded-xl bg-[#FBF8F3] border border-[#D8C8B6] text-sm" />
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold mb-1">Instagram 連結網址</label>
+              <input id="cfg-ig-url" type="url" placeholder="https://www.instagram.com/ging.ya/" class="w-full px-3.5 py-2 rounded-xl bg-[#FBF8F3] border border-[#D8C8B6] text-sm" />
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold mb-1">表頭介紹段落（可自由輸入修改）</label>
+              <textarea id="cfg-hero-intro" rows="3" class="w-full px-3.5 py-2 rounded-xl bg-[#FBF8F3] border border-[#D8C8B6] text-sm"></textarea>
+            </div>
+
+            <!-- Custom Site Avatar Upload / Reset -->
+            <div class="bg-[#FBF8F3] p-4 rounded-2xl border border-[#E5D9CA] flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <div class="text-xs font-bold text-[#4A3B32]">🖼️ 網站專屬圖標</div>
+                <div class="text-[0.72rem] text-[#7D6B5D]">預設為「✌🏻」圖標，亦可上傳自訂圖片</div>
+              </div>
+              <div class="flex items-center gap-2">
+                <label class="px-3.5 py-2 rounded-xl bg-[#4A3B32] text-white text-xs font-bold cursor-pointer hover:bg-[#5E4B40]">
+                  上傳自訂圖標
+                  <input type="file" accept="image/*" class="hidden" onchange="onCustomAvatarUpload(event)" />
+                </label>
+                <button type="button" onclick="resetDefaultAvatar()" class="px-3.5 py-2 rounded-xl bg-white border border-[#D8C8B6] text-xs font-bold text-[#4A3B32] cursor-pointer">
+                  恢復預設圖標
+                </button>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold mb-1">📜 版權與教學授權宣言內容</label>
+              <textarea id="cfg-copyright-text" rows="4" class="w-full px-3.5 py-2 rounded-xl bg-[#FBF8F3] border border-[#D8C8B6] text-sm"></textarea>
+            </div>
+
+            <div class="text-right pt-1">
+              <button type="button" onclick="saveAllSiteSettings()" class="btn-terracotta px-6 py-2.5 rounded-xl text-sm font-bold cursor-pointer">
+                💾 儲存表頭與版權設定
+              </button>
+            </div>
+          </div>
+
+          <!-- Colors & Typography -->
+          <div class="warm-surface modal-card-steady rounded-2xl p-5 space-y-4">
+            <h3 class="text-lg font-bold text-[#4A3B32]">🎨 網站配色、字體與字體大小</h3>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div class="flex items-center justify-between bg-[#FBF8F3] px-3.5 py-2.5 rounded-xl border border-[#D8C8B6]">
+                <span class="text-xs font-bold">網頁奶油底色</span>
+                <input id="cfg-bg-color" type="color" class="w-9 h-9 rounded cursor-pointer border-0" />
+              </div>
+              <div class="flex items-center justify-between bg-[#FBF8F3] px-3.5 py-2.5 rounded-xl border border-[#D8C8B6]">
+                <span class="text-xs font-bold">陶橘主強調色</span>
+                <input id="cfg-primary-color" type="color" class="w-9 h-9 rounded cursor-pointer border-0" />
+              </div>
+              <div class="flex items-center justify-between bg-[#FBF8F3] px-3.5 py-2.5 rounded-xl border border-[#D8C8B6]">
+                <span class="text-xs font-bold">鼠尾草綠點綴色</span>
+                <input id="cfg-accent-color" type="color" class="w-9 h-9 rounded cursor-pointer border-0" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-bold mb-1">全站字體選擇</label>
+                <select id="cfg-font-family" class="w-full px-3.5 py-2.5 rounded-xl bg-[#FBF8F3] border border-[#D8C8B6] text-sm">
+                  <option value="'Iansui', 'Noto Sans TC', sans-serif">芫荽體 Iansui（預設手寫溫暖風）</option>
+                  <option value="'Zen Maru Gothic', 'Noto Sans TC', sans-serif">Zen Maru Gothic（圓潤繪本風）</option>
+                  <option value="'Noto Sans TC', sans-serif">思源黑體 Noto Sans TC（清晰現代風）</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-bold mb-1">
+                  全站字體大小基準：<span id="cfg-font-size-val" class="text-[#D97B4C]">16px</span>
+                </label>
+                <input
+                  id="cfg-font-size-slider"
+                  type="range"
+                  min="14"
+                  max="21"
+                  step="1"
+                  oninput="document.getElementById('cfg-font-size-val').textContent = this.value + 'px'"
+                  class="w-full accent-[#D97B4C] mt-2"
+                />
+              </div>
+            </div>
+
+            <div class="text-right">
+              <button type="button" onclick="saveAllSiteSettings()" class="btn-terracotta px-6 py-2.5 rounded-xl text-sm font-bold cursor-pointer">
+                ✨ 儲存並套用所有外觀設定
+              </button>
+            </div>
+          </div>
+
+          <!-- JSON Backup & Restore -->
+          <div class="warm-surface modal-card-steady rounded-2xl p-5 bg-[#FFF9F2] border-2 border-[#EED98B]">
+            <h3 class="text-lg font-bold text-[#4A3B32] mb-1">💾 完整資料永久保存、匯出備份與還原</h3>
+            <p class="text-xs text-[#7D6B5D] mb-4">
+              在預覽視窗重新整理可自動保留修改；若要將所有學習單附件、配色與文字永久寫入網頁檔，請點擊「下載已套用修改的完整網頁 (.html)」。
+            </p>
+            <div class="flex flex-wrap gap-3">
+              <button type="button" onclick="exportStandaloneHtml()" class="px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-[#7FA389] text-white hover:brightness-105 cursor-pointer">
+                🌐 下載已套用修改的完整網頁 (.html)
+              </button>
+              <button type="button" onclick="exportFullBackup()" class="btn-terracotta px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold cursor-pointer">
+                📤 匯出資料備份檔 (.json)
+              </button>
+              <label class="px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-[#4A3B32] text-white cursor-pointer hover:bg-[#5E4B40]">
+                📥 匯入還原備份檔 (.json)
+                <input type="file" accept=".json" class="hidden" onchange="importFullBackup(event)" />
+              </label>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Banner -->
+  <div
+    id="toast-popup"
+    class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[10000] hidden px-5 py-3 rounded-2xl bg-[#4A3B32] text-white text-sm font-bold shadow-xl border border-white/15"
+  ></div>
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT APPLICATION LOGIC & MULTI-TIER STORAGE                     -->
+  <!-- ===================================================================== -->
+  <script>
+    // =========================================================================
+    // 1. PRESET COVER ILLUSTRATIONS, INITIAL DATA & RUNTIME STATE
+    // =========================================================================
+    const PRESET_COVERS = [
+      {
+        id: 'cover-emotion',
+        label: '情緒小怪獸與心情溫度計',
+        svg: `<svg viewBox="0 0 320 180" class="w-full h-full">
+          <rect width="320" height="180" fill="#FDF2C5" />
+          <circle cx="52" cy="38" r="24" fill="#F9D976" opacity="0.65" />
+          <circle cx="275" cy="145" r="34" fill="#F6B89E" opacity="0.45" />
+          <circle cx="160" cy="92" r="46" fill="#FFFFFF" stroke="#D97B4C" stroke-width="3.5" />
+          <circle cx="145" cy="84" r="4.5" fill="#4A3B32" />
+          <circle cx="175" cy="84" r="4.5" fill="#4A3B32" />
+          <ellipse cx="136" cy="93" rx="6" ry="3.5" fill="#F4A6C1" />
+          <ellipse cx="184" cy="93" rx="6" ry="3.5" fill="#F4A6C1" />
+          <path d="M148 99 Q160 110 172 99" fill="none" stroke="#4A3B32" stroke-width="3.5" stroke-linecap="round" />
+          <text x="160" y="160" text-anchor="middle" font-size="14" font-weight="bold" fill="#8E562E">💛 情緒覺察與表達</text>
+        </svg>`
+      },
+      {
+        id: 'cover-chinese',
+        label: '國語拆字小偵探',
+        svg: `<svg viewBox="0 0 320 180" class="w-full h-full">
+          <rect width="320" height="180" fill="#FCEEE6" />
+          <rect x="68" y="34" width="84" height="84" rx="16" fill="#FFFFFF" stroke="#D97B4C" stroke-width="3" />
+          <rect x="168" y="34" width="84" height="84" rx="16" fill="#FFFFFF" stroke="#7FA389" stroke-width="3" />
+          <line x1="110" y1="34" x2="110" y2="118" stroke="#E5D9CA" stroke-dasharray="4 4" stroke-width="2" />
+          <line x1="68" y1="76" x2="152" y2="76" stroke="#E5D9CA" stroke-dasharray="4 4" stroke-width="2" />
+          <text x="110" y="88" text-anchor="middle" font-size="34" font-weight="bold" fill="#D97B4C">靖</text>
+          <text x="210" y="88" text-anchor="middle" font-size="32" font-weight="bold" fill="#7FA389">YA</text>
+          <text x="160" y="156" text-anchor="middle" font-size="14" font-weight="bold" fill="#6E4F3A">㊙️ 國語識字與閱讀</text>
+        </svg>`
+      },
+      {
+        id: 'cover-math',
+        label: '趣味生活數學任務',
+        svg: `<svg viewBox="0 0 320 180" class="w-full h-full">
+          <rect width="320" height="180" fill="#EAF4EE" />
+          <circle cx="96" cy="82" r="34" fill="#FFFFFF" stroke="#7FA389" stroke-width="3" />
+          <circle cx="160" cy="82" r="34" fill="#FDF2C5" stroke="#E5B84B" stroke-width="3" />
+          <circle cx="224" cy="82" r="34" fill="#FFFFFF" stroke="#D97B4C" stroke-width="3" />
+          <text x="96" y="90" text-anchor="middle" font-size="22" font-weight="bold" fill="#2E6444">+10</text>
+          <text x="160" y="90" text-anchor="middle" font-size="22" font-weight="bold" fill="#8E562E">$50</text>
+          <text x="224" y="90" text-anchor="middle" font-size="22" font-weight="bold" fill="#D97B4C">✌🏻</text>
+          <text x="160" y="156" text-anchor="middle" font-size="14" font-weight="bold" fill="#2E6444">➕ 生活數學與計算</text>
+        </svg>`
+      },
+      {
+        id: 'cover-social',
+        label: '融合教育與學習策略',
+        svg: `<svg viewBox="0 0 320 180" class="w-full h-full">
+          <rect width="320" height="180" fill="#F3ECE1" />
+          <path d="M160 40 L172 68 L202 71 L179 90 L186 119 L160 103 L134 119 L141 90 L118 71 L148 68 Z" fill="#FDF2C5" stroke="#E5B84B" stroke-width="3" />
+          <text x="160" y="156" text-anchor="middle" font-size="14" font-weight="bold" fill="#5C4B3E">🤗 融合教育與學習策略</text>
+        </svg>`
+      }
+    ];
+
+    const INITIAL_STATE = {
+      settings: {
+        brandTitle: '靖YA樂師',
+        brandSubtitle: '特教教材設計 · 正向心理陪伴',
+        heroTag: '🌷 歡迎來到靖YA樂師的創作小窩',
+        heroTitle: '用溫柔與創意，陪孩子走過每一個學習的小步伐 ✌🏻',
+        heroIntro: '這裡收藏了靖YA樂師親手設計的國語、數學、學習策略、社會技巧與融合教育學習單，還有特教與教養現場的暖心專欄。歡迎老師與家長免費下載陪伴孩子，也別忘了點一顆愛心放進右上角的收納罐給靖YA鼓勵喔！',
+        igHandle: '@ging.ya',
+        igUrl: 'https://www.instagram.com/ging.ya/',
+        customAvatarDataUrl: '',
+        copyrightText: '本網站所有原創學習單、插畫與教學文章之著作權均屬「靖YA樂師 (@ging.ya)」所有。\n歡迎學校教師、特教夥伴與家長於非營利課堂教學與親子共學中免費下載列印使用（請保留原創作者標示）。\n※ 嚴禁任何形式之商業販售、重製營利、塗改去除「靖YA樂師」原創標示，或未經授權二次上傳至其他付費／營利資源平台。',
+        bgColor: '#FBF8F3',
+        primaryColor: '#D97B4C',
+        accentColor: '#7FA389',
+        fontFamily: "'Iansui', 'Noto Sans TC', sans-serif",
+        fontSize: 16
+      },
+      taxonomy: {
+        categories: [
+          '㊙️國語㊙️',
+          '➕數學➕',
+          '📖學習策略📖',
+          '👦🏻社會技巧👧🏻',
+          '🚴🏻‍♀️特教宣導🚴🏻‍♀️',
+          '✨期間限定✨',
+          '🤗融合教育🤗'
+        ],
+        ages: [
+          '🔴低年級🔴',
+          '🟠中年級🟠',
+          '🟡高年級🟡',
+          '🟢全齡適用🟢'
+        ],
+        tags: [
+          '教材教材別出心裁',
+          '教甄教甄我最認真',
+          '教甄陪跑計畫',
+          '開學陪跑計畫',
+          '融合教育系列'
+        ]
+      },
+      quotes: [
+        '每一個孩子都有自己的花期，你溫柔的陪伴就是最棒的陽光 ✌🏻',
+        '深呼吸，今天的你已經很努力、做得非常好了 ✌🏻',
+        '特教路上不孤單，靖YA樂師陪你一起散播正能量 ✌🏻',
+        '慢慢來比較快，每一個小進步都值得大大拍手 ✌🏻',
+        '相信自己眼裡的光，你正溫柔地照亮著孩子的世界 ✌🏻'
+      ],
+      stats: {
+        visits: 1282,
+        hearts: {
+          yellow: 5,
+          pink: 4,
+          skyblue: 3,
+          purple: 3,
+          gray: 2
+        }
+      },
+      worksheets: [
+        {
+          id: 'ws-starter-1',
+          title: '情緒小怪獸溫度計・心情覺察學習單',
+          category: '👦🏻社會技巧👧🏻',
+          age: '🟢全齡適用🟢',
+          tags: ['教材教材別出心裁', '開學陪跑計畫'],
+          description: '透過五色情緒溫度計與可愛臉譜提示，協助孩子辨識生氣、緊張、難過與開心的身體訊號，並練習選擇適合自己的冷靜小妙招。',
+          coverPreset: 'cover-emotion',
+          customCover: '',
+          isPublic: true,
+          downloads: 486,
+          files: [
+            { name: '情緒小怪獸溫度計_主學習單.png', size: 'A4 列印版', dataUrl: '' },
+            { name: '冷靜小妙招圖卡_隨身版.png', size: 'A4 列印版', dataUrl: '' }
+          ]
+        },
+        {
+          id: 'ws-starter-2',
+          title: '國字結構小偵探・部件拆拆樂',
+          category: '㊙️國語㊙️',
+          age: '🔴低年級🔴',
+          tags: ['教材教材別出心裁', '教甄教甄我最認真'],
+          description: '運用視覺色塊區分左右結構、上下結構與半包圍國字，搭配趣味拼字任務，讓識字學習變得像玩拼圖一樣有成就感！',
+          coverPreset: 'cover-chinese',
+          customCover: '',
+          isPublic: true,
+          downloads: 412,
+          files: [
+            { name: '國字結構小偵探_第一回.png', size: 'A4 列印版', dataUrl: '' }
+          ]
+        },
+        {
+          id: 'ws-starter-3',
+          title: '生活購物小達人・錢幣換算任務單',
+          category: '➕數學➕',
+          age: '🟠中年級🟠',
+          tags: ['教材教材別出心裁', '融合教育系列'],
+          description: '結合超商點心與文具情境，引導孩子練習 1 元、5 元、10 元與 50 元硬幣組合，建立實用的生活數學概念。',
+          coverPreset: 'cover-math',
+          customCover: '',
+          isPublic: true,
+          downloads: 351,
+          files: [
+            { name: '購物小達人_錢幣練習單.png', size: 'A4 列印版', dataUrl: '' },
+            { name: '模擬小商店_價目表圖卡.png', size: 'A4 列印版', dataUrl: '' }
+          ]
+        },
+        {
+          id: 'ws-starter-4',
+          title: '專注力小超人・課堂自我檢核表',
+          category: '📖學習策略📖',
+          age: '🟡高年級🟡',
+          tags: ['開學陪跑計畫', '教甄陪跑計畫'],
+          description: '將複雜的課堂任務拆解成清晰的三步驟檢核清單，幫助孩子培養自我監控與時間管理的好習慣。',
+          coverPreset: 'cover-social',
+          customCover: '',
+          isPublic: true,
+          downloads: 245,
+          files: [
+            { name: '專注力小超人_自我檢核表.png', size: 'A4 列印版', dataUrl: '' }
+          ]
+        },
+        {
+          id: 'ws-starter-5',
+          title: '不一樣也沒關係・班級融合友善宣導單',
+          category: '🤗融合教育🤗',
+          age: '🟢全齡適用🟢',
+          tags: ['融合教育系列', '開學陪跑計畫'],
+          description: '適合用於班級融合宣導活動，透過溫暖的小故事與討論提問，引導全班同學學會尊重差異、成為彼此的友善小幫手。',
+          coverPreset: 'cover-social',
+          customCover: '',
+          isPublic: true,
+          downloads: 198,
+          files: [
+            { name: '班級融合友善宣導_共讀學習單.png', size: 'A4 列印版', dataUrl: '' }
+          ]
+        }
+      ],
+      articles: [
+        {
+          id: 'art-starter-1',
+          title: '當孩子情緒爆炸時，我們可以先當他穩定的錨 ✌🏻',
+          category: '特教現場筆記',
+          date: '2026-11-18',
+          summary: '在情緒風暴的當下，講道理往往進不了孩子的耳朵。試著先降低語速、給予空間與情緒命名，陪他一起走過這陣浪潮。',
+          content: '在特教與融合教育現場，我們常遇到孩子因為挫折、感官過度刺激或不知如何表達而瞬間情緒潰堤。\n\n這時候，大人最溫柔也最有力量的一步，不是急著糾正行為，而是先穩住自己的呼吸，成為孩子身邊那座安靜又穩固的燈塔。\n\n等風浪慢慢平息後，再拿出情緒溫度計學習單，陪孩子一起回顧剛剛發生了什麼事、下次我們可以怎麼求救。每多一次練習，孩子就多一分力量 ✌🏻',
+          isPublic: true
+        },
+        {
+          id: 'art-starter-2',
+          title: '為什麼特教教材需要「視覺提示」與「適度留白」？',
+          category: '教材設計理念',
+          date: '2026-12-02',
+          summary: '一張好的學習單不是把題目塞滿，而是替孩子把抽象的步驟轉化為看得見的路標，減少工作記憶的負擔。',
+          content: '設計學習單時，靖YA樂師最在意兩件事：「視覺結構化」與「心理安全感」。\n\n當版面適度留白、重點步驟用柔和色塊框起來時，孩子一眼就能知道「我現在要從哪裡開始、做完到哪裡結束」，焦慮感自然會下降許多。\n\n希望這些帶著溫度的小設計，能讓每一個孩子在書寫與練習時，都能感受到「我可以試試看」的勇氣！',
+          isPublic: true
+        },
+        {
+          id: 'art-starter-3',
+          title: '寫給正在準備教甄或剛踏入現場的你：別忘了先照顧好自己',
+          category: '暖心陪伴日常',
+          date: '2026-12-10',
+          summary: '教育是一場馬拉松，不是百米衝刺。當你感到疲憊時，請允許自己按下暫停鍵，喝杯熱茶再出發。',
+          content: '無論你正在教甄陪跑的路上挑燈夜戰，還是在教室裡每天面對各式各樣的突發狀況，都想對你說一聲：「辛苦了，你真的已經做得很棒了！」\n\n我們總是把滿滿的耐心與愛分給孩子，卻常常忘記留一點給自己。今天下班或讀完書後，給自己一個大大的微笑與 ✌🏻，好好休息吧！',
+          isPublic: true
+        }
+      ]
+    };
+
+    let appState = JSON.parse(JSON.stringify(INITIAL_STATE));
+    let activeCatFilter = '全部';
+    let activeAgeFilter = '全部年齡';
+    let activeTagFilter = '全部標籤';
+    let activeBlogCat = '全部文章';
+    let currentModalWsId = null;
+    let isDownloadUnlocked = false;
+    let selectedCoverPreset = 'cover-emotion';
+    let uploadedCoverDataUrl = '';
+    let pendingWsFiles = [];
+    let wsFormIsPublic = true;
+    let inlineEditingTax = { key: null, idx: null };
+
+    // =========================================================================
+    // 2. MULTI-TIER PERSISTENCE LAYER (INDEXEDDB + LOCALSTORAGE + WINDOW.NAME)
+    // =========================================================================
+    const DB_NAME = 'JingYaMusicTeacherDB';
+    const DB_VERSION = 1;
+    const STORE_NAME = 'siteStateStore';
+    const LS_STATE_KEY = 'JingYaMusicTeacherState_v1';
+    const WIN_NAME_PREFIX = 'JINGYA_STATE:';
+
+    function openAppDB() {
+      return new Promise((resolve, reject) => {
+        if (!window.indexedDB) {
+          reject(new Error('IndexedDB unavailable'));
+          return;
+        }
+        let settled = false;
+        const timer = setTimeout(() => {
+          if (!settled) {
+            settled = true;
+            reject(new Error('IndexedDB timeout'));
+          }
+        }, 800);
+
+        try {
+          const req = indexedDB.open(DB_NAME, DB_VERSION);
+          req.onupgradeneeded = (e) => {
+            const db = e.target.result;
+            if (!db.objectStoreNames.contains(STORE_NAME)) {
+              db.createObjectStore(STORE_NAME);
+            }
+          };
+          req.onsuccess = () => {
+            if (!settled) {
+              settled = true;
+              clearTimeout(timer);
+              resolve(req.result);
+            }
+          };
+          req.onerror = () => {
+            if (!settled) {
+              settled = true;
+              clearTimeout(timer);
+              reject(req.error);
+            }
+          };
+        } catch (err) {
+          if (!settled) {
+            settled = true;
+            clearTimeout(timer);
+            reject(err);
+          }
+        }
+      });
+    }
+
+    function createLightweightStateCopy(stateObj) {
+      const clone = JSON.parse(JSON.stringify(stateObj));
+      if (clone.settings && clone.settings.customAvatarDataUrl && clone.settings.customAvatarDataUrl.length > 150000) {
+        clone.settings.customAvatarDataUrl = '';
+      }
+      if (Array.isArray(clone.worksheets)) {
+        clone.worksheets.forEach(ws => {
+          if (ws.customCover && ws.customCover.length > 150000) ws.customCover = '';
+          if (Array.isArray(ws.files)) {
+            ws.files.forEach(f => {
+              if (f.dataUrl && f.dataUrl.length > 200000) f.dataUrl = '';
+            });
+          }
+        });
+      }
+      return clone;
+    }
+
+    async function loadStateFromIDB() {
+      // Tier 1: Try IndexedDB
+      try {
+        const db = await openAppDB();
+        const idbData = await new Promise((resolve) => {
+          const tx = db.transaction(STORE_NAME, 'readonly');
+          const store = tx.objectStore(STORE_NAME);
+          const getReq = store.get('mainState');
+          getReq.onsuccess = () => resolve(getReq.result || null);
+          getReq.onerror = () => resolve(null);
+        });
+        if (idbData && idbData.settings) return idbData;
+      } catch (_) {}
+
+      // Tier 2: Try localStorage
+      try {
+        const rawLs = window.localStorage.getItem(LS_STATE_KEY);
+        if (rawLs) {
+          const parsed = JSON.parse(rawLs);
+          if (parsed && parsed.settings) return parsed;
+        }
+      } catch (_) {}
+
+      // Tier 3: Try window.name (survives iframe reloads even when storage APIs are blocked)
+      try {
+        if (typeof window.name === 'string' && window.name.startsWith(WIN_NAME_PREFIX)) {
+          const parsedWin = JSON.parse(window.name.slice(WIN_NAME_PREFIX.length));
+          if (parsedWin && parsedWin.settings) return parsedWin;
+        }
+      } catch (_) {}
+
+      // Tier 4: Check embedded state from an exported standalone HTML file
+      if (window.__EMBEDDED_JINGYA_STATE__ && window.__EMBEDDED_JINGYA_STATE__.settings) {
+        return window.__EMBEDDED_JINGYA_STATE__;
+      }
+
+      return null;
+    }
+
+    async function saveStateToIDB() {
+      const savedLayers = [];
+
+      // Tier 1: Save full state (including large files) to IndexedDB
+      try {
+        const db = await openAppDB();
+        await new Promise((resolve, reject) => {
+          const tx = db.transaction(STORE_NAME, 'readwrite');
+          const store = tx.objectStore(STORE_NAME);
+          const putReq = store.put(appState, 'mainState');
+          putReq.onsuccess = () => resolve();
+          putReq.onerror = () => reject(putReq.error);
+        });
+        savedLayers.push('IndexedDB');
+      } catch (_) {}
+
+      // Tier 2: Save to localStorage (fallback to lightweight copy if quota exceeded)
+      try {
+        window.localStorage.setItem(LS_STATE_KEY, JSON.stringify(appState));
+        savedLayers.push('LocalStorage');
+      } catch (_) {
+        try {
+          window.localStorage.setItem(LS_STATE_KEY, JSON.stringify(createLightweightStateCopy(appState)));
+          savedLayers.push('LocalStorage');
+        } catch (__) {}
+      }
+
+      // Tier 3: Save to window.name so sandboxed iframe refresh always retains edits
+      try {
+        window.name = WIN_NAME_PREFIX + JSON.stringify(appState);
+        savedLayers.push('SessionFrame');
+      } catch (_) {
+        try {
+          window.name = WIN_NAME_PREFIX + JSON.stringify(createLightweightStateCopy(appState));
+          savedLayers.push('SessionFrame');
+        } catch (__) {}
+      }
+
+      const statusEl = document.getElementById('admin-storage-status');
+      if (statusEl) {
+        statusEl.textContent = savedLayers.length
+          ? `✅ 已同步儲存至：${savedLayers.join(' + ')}（重新整理可保留，亦可匯出永久 HTML 檔）`
+          : '⚠️ 目前瀏覽器限制本機儲存，請使用右側「匯出永久網頁 (.html)」保存修改';
+      }
+    }
+
+    function isSecretAdminRoute() {
+      const hash = (window.location.hash || '').toLowerCase();
+      const params = new URLSearchParams(window.location.search || '');
+      return hash === '#admin' || params.get('admin') === '1';
+    }
+
+    function clearSecretAdminRoute() {
+      try {
+        if (window.location.hash === '#admin') {
+          history.replaceState(null, '', window.location.pathname + window.location.search);
+        }
+      } catch (_) {}
+    }
+
+    // =========================================================================
+    // 3. INITIALIZATION ON PAGE LOAD
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', async () => {
+      const baseState = window.__EMBEDDED_JINGYA_STATE__ || INITIAL_STATE;
+      const saved = await loadStateFromIDB();
+      if (saved && saved.settings) {
+        appState = {
+          ...JSON.parse(JSON.stringify(baseState)),
+          ...saved,
+          settings: { ...baseState.settings, ...(saved.settings || {}) },
+          taxonomy: { ...baseState.taxonomy, ...(saved.taxonomy || {}) },
+          stats: {
+            visits: saved.stats?.visits ?? baseState.stats.visits,
+            hearts: { ...baseState.stats.hearts, ...(saved.stats?.hearts || {}) }
+          }
+        };
+      }
+
+      // Increment visitor counter every time link/page is opened
+      appState.stats.visits = (Number(appState.stats.visits) || 0) + 1;
+      await saveStateToIDB();
+
+      // Render all UI components
+      applySiteSettingsToDOM();
+      randomizeEntranceQuote();
+      renderKawaiiHeartJar(false);
+      renderTop3Leaderboard();
+      renderWorksheetFilterPills();
+      renderWorksheetsGrid();
+      renderBlogArticles();
+      updateHeroAndFooterStats();
+
+      // If accessed via #admin or ?admin=1, open two-layer password modal directly
+      if (isSecretAdminRoute()) {
+        closeEntranceModal();
+        openAdminPasswordModal();
+      }
+    });
+
+    window.addEventListener('hashchange', () => {
+      if (isSecretAdminRoute()) {
+        closeEntranceModal();
+        openAdminPasswordModal();
+      }
+    });
+
+    // =========================================================================
+    // 4. SITE SETTINGS & FOOTER STATS RENDERING
+    // =========================================================================
+    function applySiteSettingsToDOM() {
+      const s = appState.settings;
+      const root = document.documentElement;
+      root.style.setProperty('--bg-cream', s.bgColor || '#FBF8F3');
+      root.style.setProperty('--color-terracotta', s.primaryColor || '#D97B4C');
+      root.style.setProperty('--color-sage', s.accentColor || '#7FA389');
+      root.style.setProperty('--site-font', s.fontFamily || "'Iansui', 'Noto Sans TC', sans-serif");
+      root.style.setProperty('--site-font-size', `${s.fontSize || 16}px`);
+
+      document.title = `${s.brandTitle}｜${s.brandSubtitle}`;
+
+      const navAvatar = document.getElementById('nav-brand-avatar');
+      const favicon = document.getElementById('dynamic-favicon');
+      if (s.customAvatarDataUrl) {
+        navAvatar.innerHTML = `<img src="${s.customAvatarDataUrl}" alt="${escapeAttr(s.brandTitle)}" class="w-full h-full object-cover" />`;
+        if (favicon) favicon.href = s.customAvatarDataUrl;
+      } else {
+        navAvatar.textContent = '✌🏻';
+        if (favicon) favicon.href = "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='85'>✌🏻</text></svg>";
+      }
+
+      document.getElementById('nav-site-title').textContent = s.brandTitle;
+      document.getElementById('nav-ig-badge').textContent = s.igHandle;
+      document.getElementById('nav-site-subtitle').textContent = s.brandSubtitle;
+      document.getElementById('hero-header-tag').textContent = s.heroTag;
+      document.getElementById('hero-main-title').textContent = s.heroTitle;
+      document.getElementById('hero-intro-text').textContent = s.heroIntro;
+      document.getElementById('hero-ig-anchor').href = s.igUrl || 'https://www.instagram.com/ging.ya/';
+      document.getElementById('hero-ig-label').textContent = s.igHandle;
+      document.getElementById('copyright-declaration-text').textContent = s.copyrightText;
+      document.getElementById('footer-site-name').textContent = s.brandTitle;
+      document.getElementById('footer-ig-link').href = s.igUrl || 'https://www.instagram.com/ging.ya/';
+      document.getElementById('footer-ig-handle').textContent = s.igHandle;
+    }
+
+    function updateHeroAndFooterStats() {
+      const hearts = appState.stats.hearts || {};
+      const totalHearts =
+        (hearts.yellow || 0) +
+        (hearts.pink || 0) +
+        (hearts.skyblue || 0) +
+        (hearts.purple || 0) +
+        (hearts.gray || 0);
+
+      const totalDownloads = (appState.worksheets || []).reduce(
+        (sum, ws) => sum + (Number(ws.downloads) || 0),
+        0
+      );
+
+      const visitEl = document.getElementById('footer-visit-count');
+      const dlEl = document.getElementById('footer-download-count');
+      const heartEl = document.getElementById('footer-heart-count');
+      if (visitEl) visitEl.textContent = (appState.stats.visits || 0).toLocaleString();
+      if (dlEl) dlEl.textContent = totalDownloads.toLocaleString();
+      if (heartEl) heartEl.textContent = totalHearts.toLocaleString();
+    }
+
+    // =========================================================================
+    // 5. ENTRANCE YA ✌🏻 ENCOURAGEMENT MODAL
+    // =========================================================================
+    let lastQuoteIdx = -1;
+    function randomizeEntranceQuote() {
+      const quotes = appState.quotes && appState.quotes.length ? appState.quotes : INITIAL_STATE.quotes;
+      let idx = Math.floor(Math.random() * quotes.length);
+      if (quotes.length > 1 && idx === lastQuoteIdx) {
+        idx = (idx + 1) % quotes.length;
+      }
+      lastQuoteIdx = idx;
+      const el = document.getElementById('entrance-quote-display');
+      if (el) {
+        el.style.opacity = '0';
+        setTimeout(() => {
+          el.textContent = `「${quotes[idx]}」`;
+          el.style.opacity = '1';
+        }, 120);
+      }
+    }
+
+    function closeEntranceModal() {
+      const modal = document.getElementById('entrance-ya-modal');
+      if (modal) modal.classList.add('hidden');
+    }
+
+    function openEntranceModal() {
+      randomizeEntranceQuote();
+      const modal = document.getElementById('entrance-ya-modal');
+      if (modal) modal.classList.remove('hidden');
+    }
+
+    // =========================================================================
+    // 6. TOP-RIGHT KAWAII ANIMATED HEART JAR
+    // =========================================================================
+    function toggleJarBreakdownPopover(forceState) {
+      const pop = document.getElementById('jar-breakdown-popover');
+      if (!pop) return;
+      if (typeof forceState === 'boolean') {
+        pop.classList.toggle('hidden', !forceState);
+      } else {
+        pop.classList.toggle('hidden');
+      }
+    }
+
+    function renderKawaiiHeartJar(celebrate = false) {
+      const h = appState.stats.hearts || {};
+      const total =
+        (h.yellow || 0) +
+        (h.pink || 0) +
+        (h.skyblue || 0) +
+        (h.purple || 0) +
+        (h.gray || 0);
+
+      document.getElementById('jar-pill-total-count').textContent = total.toLocaleString();
+      document.getElementById('jar-detail-yellow').textContent = `${h.yellow || 0} 顆`;
+      document.getElementById('jar-detail-pink').textContent = `${h.pink || 0} 顆`;
+      document.getElementById('jar-detail-skyblue').textContent = `${h.skyblue || 0} 顆`;
+      document.getElementById('jar-detail-purple').textContent = `${h.purple || 0} 顆`;
+      document.getElementById('jar-detail-gray').textContent = `${h.gray || 0} 顆`;
+
+      const layer = document.getElementById('jar-mini-hearts-layer');
+      if (layer) {
+        const palette = [
+          { fill: '#FFD93D' },
+          { fill: '#FF8FB1' },
+          { fill: '#7BD3EA' },
+          { fill: '#B799FF' },
+          { fill: '#B4B4B8' }
+        ];
+        const coords = [
+          { x: 32, y: 102, s: 0.72 },
+          { x: 46, y: 105, s: 0.78 },
+          { x: 60, y: 101, s: 0.72 },
+          { x: 38, y: 92, s: 0.68 },
+          { x: 54, y: 93, s: 0.7 },
+          { x: 31, y: 84, s: 0.62 },
+          { x: 63, y: 85, s: 0.64 },
+          { x: 47, y: 86, s: 0.6 }
+        ];
+        const visibleCount = Math.min(coords.length, Math.max(3, total));
+        let svgHearts = '';
+        for (let i = 0; i < visibleCount; i++) {
+          const c = coords[i];
+          const color = palette[i % palette.length].fill;
+          const delay = (i * 0.25).toFixed(2);
+          svgHearts += `
+            <g transform="translate(${c.x}, ${c.y}) scale(${c.s})" style="animation: heartFloatInside 2.4s ease-in-out ${delay}s infinite;">
+              <path d="M0 4 C-6 -2 -12 3 -6 10 L0 16 L6 10 C12 3 6 -2 0 4 Z" fill="${color}" opacity="0.92" />
+            </g>
+          `;
+        }
+        layer.innerHTML = svgHearts;
+      }
+
+      if (celebrate) {
+        const pillBtn = document.getElementById('heart-jar-pill-btn');
+        const cork = document.getElementById('jar-cork-group');
+        if (pillBtn) {
+          pillBtn.classList.remove('jar-pill-bounce');
+          void pillBtn.offsetWidth;
+          pillBtn.classList.add('jar-pill-bounce');
+        }
+        if (cork) {
+          cork.classList.remove('jar-cork-pop');
+          void cork.offsetWidth;
+          cork.classList.add('jar-cork-pop');
+        }
+      }
+    }
+
+    // =========================================================================
+    // 7. TOP 3 LEADERBOARD & WORKSHEETS FILTERING / GRID
+    // =========================================================================
+    function getWorksheetCoverHtml(ws) {
+      if (ws.customCover) {
+        return `<img src="${ws.customCover}" alt="${escapeAttr(ws.title)}" class="ws-card-cover-zoom w-full h-full object-cover" />`;
+      }
+      const preset = PRESET_COVERS.find(p => p.id === ws.coverPreset) || PRESET_COVERS[0];
+      return `<div class="ws-card-cover-zoom w-full h-full">${preset.svg}</div>`;
+    }
+
+    function renderTop3Leaderboard() {
+      const grid = document.getElementById('top3-leaderboard-grid');
+      if (!grid) return;
+
+      const publicWs = (appState.worksheets || [])
+        .filter(w => w.isPublic)
+        .sort((a, b) => (b.downloads || 0) - (a.downloads || 0))
+        .slice(0, 3);
+
+      const medals = [
+        { badge: '🥇 第 1 名', ring: 'border-[#E8C872] bg-[#FFFDF7]' },
+        { badge: '🥈 第 2 名', ring: 'border-[#D8C8B6] bg-white' },
+        { badge: '🥉 第 3 名', ring: 'border-[#E2C2A8] bg-white' }
+      ];
+
+      if (publicWs.length === 0) {
+        grid.innerHTML = `<div class="col-span-3 text-center text-sm text-[#7D6B5D] py-6">目前尚無公開學習單。</div>`;
+        return;
+      }
+
+      grid.innerHTML = publicWs.map((ws, idx) => {
+        const m = medals[idx];
+        return `
+          <div
+            onclick="openWorksheetModal('${ws.id}')"
+            class="group cursor-pointer warm-surface rounded-2xl p-4 border-2 ${m.ring} flex flex-col justify-between gap-3"
+          >
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2.5">
+                <span class="px-2.5 py-1 rounded-xl text-xs font-extrabold bg-[#FDF2C5] text-[#8E562E] border border-[#EED98B]">
+                  ${m.badge}
+                </span>
+                <span class="text-xs font-bold text-[#D97B4C]">
+                  📥 ${(ws.downloads || 0).toLocaleString()} 次下載
+                </span>
+              </div>
+
+              <div class="h-28 rounded-xl overflow-hidden border border-[#EFE5D8] mb-3">
+                ${getWorksheetCoverHtml(ws)}
+              </div>
+
+              <div class="flex flex-wrap gap-1 mb-1.5">
+                <span class="text-[0.7rem] font-bold px-2 py-0.5 rounded-lg bg-[#FBF8F3] border border-[#E5D9CA]">${escapeHtml(ws.category)}</span>
+                <span class="text-[0.7rem] font-bold px-2 py-0.5 rounded-lg bg-[#E3F1E8] text-[#2E6444]">${escapeHtml(ws.age)}</span>
+              </div>
+
+              <h3 class="font-bold text-base text-[#4A3B32] line-clamp-2 group-hover:text-[#D97B4C] transition">
+                ${escapeHtml(ws.title)}
+              </h3>
+            </div>
+
+            <div class="pt-2 border-t border-[#EFE5D8] flex items-center justify-between text-xs font-bold text-[#7D6B5D]">
+              <span>內含 ${(ws.files || []).length} 個檔案</span>
+              <span class="text-[#D97B4C] group-hover:translate-x-1 transition">前往下載 →</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderWorksheetFilterPills() {
+      const catBox = document.getElementById('filter-category-pills');
+      const ageBox = document.getElementById('filter-age-pills');
+      const tagBox = document.getElementById('filter-tag-pills');
+
+      const cats = ['全部', ...(appState.taxonomy.categories || [])];
+      catBox.innerHTML = cats.map(c => {
+        const active = activeCatFilter === c;
+        return `
+          <button
+            type="button"
+            onclick="activeCatFilter='${escapeAttr(c)}'; renderWorksheetFilterPills(); renderWorksheetsGrid();"
+            class="hover-wiggle-zoom px-3 py-1 rounded-full text-xs font-bold border transition cursor-pointer ${
+              active
+                ? 'btn-terracotta border-transparent'
+                : 'bg-[#FBF8F3] hover:bg-[#F3ECE1] text-[#5C4B3E] border-[#DFD1C0]'
+            }"
+          >
+            ${escapeHtml(c)}
+          </button>
+        `;
+      }).join('');
+
+      const ages = ['全部年齡', ...(appState.taxonomy.ages || [])];
+      ageBox.innerHTML = ages.map(a => {
+        const active = activeAgeFilter === a;
+        return `
+          <button
+            type="button"
+            onclick="activeAgeFilter='${escapeAttr(a)}'; renderWorksheetFilterPills(); renderWorksheetsGrid();"
+            class="hover-wiggle-zoom px-3 py-1 rounded-full text-xs font-bold border transition cursor-pointer ${
+              active
+                ? 'bg-[#7FA389] text-white border-[#7FA389]'
+                : 'bg-[#FBF8F3] hover:bg-[#F3ECE1] text-[#5C4B3E] border-[#DFD1C0]'
+            }"
+          >
+            ${escapeHtml(a)}
+          </button>
+        `;
+      }).join('');
+
+      const tags = ['全部標籤', ...(appState.taxonomy.tags || [])];
+      tagBox.innerHTML = tags.map(t => {
+        const active = activeTagFilter === t;
+        const label = t === '全部標籤' ? t : `#${t}`;
+        return `
+          <button
+            type="button"
+            onclick="activeTagFilter='${escapeAttr(t)}'; renderWorksheetFilterPills(); renderWorksheetsGrid();"
+            class="hover-wiggle-zoom px-2.5 py-1 rounded-full text-xs font-bold border transition cursor-pointer ${
+              active
+                ? 'bg-[#4A3B32] text-white border-[#4A3B32]'
+                : 'bg-white hover:bg-[#F3ECE1] text-[#7D6B5D] border-[#E5D9CA]'
+            }"
+          >
+            ${escapeHtml(label)}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderWorksheetsGrid() {
+      const grid = document.getElementById('worksheets-library-grid');
+      if (!grid) return;
+
+      const kw = (document.getElementById('ws-keyword-input')?.value || '').trim().toLowerCase();
+
+      const filtered = (appState.worksheets || []).filter(ws => {
+        if (!ws.isPublic) return false;
+        if (activeCatFilter !== '全部' && ws.category !== activeCatFilter) return false;
+        if (activeAgeFilter !== '全部年齡' && ws.age !== activeAgeFilter) return false;
+        if (activeTagFilter !== '全部標籤' && !(ws.tags || []).includes(activeTagFilter)) return false;
+        if (kw) {
+          const hay = `${ws.title} ${ws.description} ${ws.category} ${ws.age} ${(ws.tags || []).join(' ')}`.toLowerCase();
+          if (!hay.includes(kw)) return false;
+        }
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full warm-surface modal-card-steady rounded-3xl p-10 text-center space-y-2">
+            <div class="text-3xl">🔍</div>
+            <p class="font-bold text-[#4A3B32]">找不到符合條件的學習單喔！</p>
+            <p class="text-xs text-[#7D6B5D]">試著切換其他分類、適用年齡或清除搜尋關鍵字看看吧 ✌🏻</p>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(ws => `
+        <article
+          onclick="openWorksheetModal('${ws.id}')"
+          class="group cursor-pointer warm-surface rounded-3xl overflow-hidden flex flex-col justify-between"
+        >
+          <div>
+            <!-- Cover Illustration -->
+            <div class="relative h-44 overflow-hidden border-b border-[#EFE5D8] bg-[#FFFDF9]">
+              ${getWorksheetCoverHtml(ws)}
+              <div class="absolute top-3 left-3 flex flex-wrap gap-1.5">
+                <span class="px-2.5 py-1 rounded-xl text-xs font-bold bg-white/95 text-[#4A3B32] shadow-2xs border border-[#E5D9CA]">
+                  ${escapeHtml(ws.category)}
+                </span>
+              </div>
+              <div class="absolute bottom-2.5 right-2.5 px-2.5 py-0.5 rounded-full text-[0.72rem] font-bold bg-[#4A3B32]/85 text-white">
+                📥 ${(ws.downloads || 0).toLocaleString()} 次
+              </div>
+            </div>
+
+            <!-- Card Body -->
+            <div class="p-5 space-y-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="px-2.5 py-0.5 rounded-lg text-xs font-bold bg-[#E3F1E8] text-[#2E6444]">
+                  ${escapeHtml(ws.age)}
+                </span>
+                <span class="text-xs text-[#7D6B5D]">
+                  📎 ${(ws.files || []).length} 個檔案
+                </span>
+              </div>
+
+              <h3 class="text-lg font-bold text-[#4A3B32] leading-snug group-hover:text-[#D97B4C] transition">
+                ${escapeHtml(ws.title)}
+              </h3>
+
+              <p class="text-xs sm:text-sm text-[#7D6B5D] line-clamp-2 leading-relaxed">
+                ${escapeHtml(ws.description)}
+              </p>
+
+              <div class="flex flex-wrap gap-1.5 pt-1">
+                ${(ws.tags || []).map(t => `
+                  <span class="text-[0.7rem] font-bold px-2 py-0.5 rounded-lg bg-[#FBF8F3] text-[#7D6B5D] border border-[#E5D9CA]">
+                    #${escapeHtml(t)}
+                  </span>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+
+          <div class="px-5 pb-5 pt-2">
+            <button
+              type="button"
+              class="w-full btn-terracotta py-2.5 rounded-2xl text-xs sm:text-sm font-bold flex items-center justify-center gap-1.5 cursor-pointer"
+            >
+              <span>💖 送愛心並下載學習單</span>
+            </button>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    // =========================================================================
+    // 8. WORKSHEET DETAIL MODAL, HEART FLIGHT ANIMATION & FILE DOWNLOAD
+    // =========================================================================
+    function openWorksheetModal(wsId) {
+      const ws = (appState.worksheets || []).find(w => w.id === wsId);
+      if (!ws) return;
+
+      currentModalWsId = wsId;
+      isDownloadUnlocked = false;
+
+      document.getElementById('modal-ws-cat').textContent = ws.category;
+      document.getElementById('modal-ws-age').textContent = ws.age;
+      document.getElementById('modal-ws-cover').innerHTML = getWorksheetCoverHtml(ws);
+      document.getElementById('modal-ws-title').textContent = ws.title;
+      document.getElementById('modal-ws-downloads').textContent = (ws.downloads || 0).toLocaleString();
+      document.getElementById('modal-ws-desc').textContent = ws.description;
+      document.getElementById('modal-ws-cat-explain').textContent =
+        `分類歸屬：${ws.category} ｜ 建議適用對象：${ws.age}（老師與家長可依孩子個別化需求彈性調整難度與提示量）`;
+      document.getElementById('modal-ws-copyright-note').textContent = appState.settings.copyrightText;
+
+      document.getElementById('modal-ws-tags').innerHTML = (ws.tags || []).map(t => `
+        <span class="px-2.5 py-0.5 rounded-lg text-xs font-bold bg-[#FBF8F3] text-[#7D6B5D] border border-[#E5D9CA]">#${escapeHtml(t)}</span>
+      `).join('');
+
+      document.getElementById('modal-files-status-badge').textContent = '🔒 請先點選上方愛心解鎖';
+      document.getElementById('modal-files-status-badge').className = 'text-xs font-bold text-[#B85A2A]';
+
+      renderModalWorksheetFiles(ws);
+      document.getElementById('worksheet-detail-modal').classList.remove('hidden');
+    }
+
+    function closeWorksheetModal() {
+      document.getElementById('worksheet-detail-modal').classList.add('hidden');
+      currentModalWsId = null;
+    }
+
+    function renderModalWorksheetFiles(ws) {
+      const box = document.getElementById('modal-ws-files-list');
+      const files = ws.files || [];
+      if (files.length === 0) {
+        box.innerHTML = `<p class="text-xs text-[#7D6B5D]">此學習單尚未附加檔案。</p>`;
+        return;
+      }
+
+      box.innerHTML = files.map((f, idx) => `
+        <div class="flex items-center justify-between gap-3 bg-white px-4 py-3 rounded-2xl border border-[#E5D9CA]">
+          <div class="min-w-0">
+            <div class="text-xs sm:text-sm font-bold text-[#4A3B32] truncate">📄 ${escapeHtml(f.name)}</div>
+            <div class="text-[0.72rem] text-[#7D6B5D]">檔案大小：${escapeHtml(f.size || '標準列印版')}</div>
+          </div>
+          ${
+            isDownloadUnlocked
+              ? `<button
+                  type="button"
+                  onclick="downloadWorksheetFile('${ws.id}', ${idx})"
+                  class="hover-wiggle-zoom btn-terracotta px-4 py-2 rounded-xl text-xs font-bold shrink-0 cursor-pointer"
+                >
+                  ⬇️ 立即下載
+                </button>`
+              : `<span class="px-3 py-1.5 rounded-xl text-xs font-bold bg-[#F3ECE1] text-[#9A897A] shrink-0">
+                  🔒 待送愛心
+                </span>`
+          }
+        </div>
+      `).join('');
+    }
+
+    function launchFlyingHeartToJar(emoji, sourceEl) {
+      const jarEl = document.getElementById('heart-jar-pill-btn');
+      if (!jarEl || !sourceEl) return;
+
+      const startRect = sourceEl.getBoundingClientRect();
+      const endRect = jarEl.getBoundingClientRect();
+
+      const particle = document.createElement('div');
+      particle.className = 'flying-heart-particle';
+      particle.textContent = emoji;
+      particle.style.left = `${startRect.left + startRect.width / 2 - 16}px`;
+      particle.style.top = `${startRect.top + startRect.height / 2 - 16}px`;
+      particle.style.transform = 'scale(1)';
+      particle.style.opacity = '1';
+      document.body.appendChild(particle);
+
+      const dx = (endRect.left + 32) - (startRect.left + startRect.width / 2);
+      const dy = (endRect.top + 32) - (startRect.top + startRect.height / 2);
+
+      requestAnimationFrame(() => {
+        particle.style.transform = `translate(${dx}px, ${dy}px) scale(0.55) rotate(18deg)`;
+        particle.style.opacity = '0.25';
+      });
+
+      setTimeout(() => {
+        particle.remove();
+        renderKawaiiHeartJar(true);
+      }, 820);
+    }
+
+    async function giftHeartAndDownload(colorKey, emoji, btnEl) {
+      const ws = (appState.worksheets || []).find(w => w.id === currentModalWsId);
+      if (!ws) return;
+
+      launchFlyingHeartToJar(emoji, btnEl);
+
+      if (!appState.stats.hearts) {
+        appState.stats.hearts = { yellow: 0, pink: 0, skyblue: 0, purple: 0, gray: 0 };
+      }
+      appState.stats.hearts[colorKey] = (appState.stats.hearts[colorKey] || 0) + 1;
+
+      if (!isDownloadUnlocked) {
+        ws.downloads = (ws.downloads || 0) + 1;
+      }
+      isDownloadUnlocked = true;
+
+      await saveStateToIDB();
+
+      document.getElementById('modal-ws-downloads').textContent = (ws.downloads || 0).toLocaleString();
+      document.getElementById('modal-files-status-badge').textContent = `✨ 感謝你的 ${emoji} 愛心！已解鎖所有檔案`;
+      document.getElementById('modal-files-status-badge').className = 'text-xs font-bold text-[#2E6444]';
+
+      renderModalWorksheetFiles(ws);
+      renderTop3Leaderboard();
+      renderWorksheetsGrid();
+      updateHeroAndFooterStats();
+
+      showToast(`${emoji} 謝謝你的鼓勵！愛心已飛進靖Ya收納罐，開始下載學習單 ✌🏻`);
+
+      (ws.files || []).forEach((_, idx) => {
+        setTimeout(() => downloadWorksheetFile(ws.id, idx), idx * 350);
+      });
+    }
+
+    function downloadWorksheetFile(wsId, fileIdx) {
+      const ws = (appState.worksheets || []).find(w => w.id === wsId);
+      if (!ws || !ws.files || !ws.files[fileIdx]) return;
+      const fileObj = ws.files[fileIdx];
+
+      if (fileObj.dataUrl) {
+        triggerDownloadLink(fileObj.dataUrl, fileObj.name);
+        return;
+      }
+
+      const canvas = document.createElement('canvas');
+      canvas.width = 1240;
+      canvas.height = 1754;
+      const ctx = canvas.getContext('2d');
+
+      ctx.fillStyle = '#FBF8F3';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      ctx.strokeStyle = '#D97B4C';
+      ctx.lineWidth = 8;
+      ctx.strokeRect(48, 48, canvas.width - 96, canvas.height - 96);
+
+      ctx.fillStyle = '#4A3B32';
+      ctx.font = 'bold 48px sans-serif';
+      ctx.fillText(`靖YA樂師 原創學習單｜${ws.title}`, 96, 150);
+
+      ctx.fillStyle = '#7D6B5D';
+      ctx.font = '30px sans-serif';
+      ctx.fillText(`分類：${ws.category}   適用對象：${ws.age}   檔案：${fileObj.name}`, 96, 215);
+
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fillRect(96, 270, canvas.width - 192, 1280);
+      ctx.strokeStyle = '#E5D9CA';
+      ctx.lineWidth = 4;
+      ctx.strokeRect(96, 270, canvas.width - 192, 1280);
+
+      ctx.fillStyle = '#4A3B32';
+      ctx.font = '32px sans-serif';
+      const lines = (ws.description || '').match(/.{1,28}/g) || [ws.description];
+      lines.forEach((line, i) => {
+        ctx.fillText(line, 140, 360 + i * 54);
+      });
+
+      ctx.fillStyle = '#8E562E';
+      ctx.font = 'bold 28px sans-serif';
+      ctx.fillText('© 靖YA樂師 (@ging.ya) 教學非營利授權使用 ✌🏻', 96, 1640);
+
+      const url = canvas.toDataURL('image/png');
+      const dlName = fileObj.name.endsWith('.png') ? fileObj.name : `${fileObj.name}.png`;
+      triggerDownloadLink(url, dlName);
+    }
+
+    function triggerDownloadLink(url, filename) {
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename || '靖YA樂師學習單';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+    }
+
+    // =========================================================================
+    // 9. BLOG ARTICLES RENDERING & READER MODAL
+    // =========================================================================
+    function renderBlogArticles() {
+      const filterBox = document.getElementById('blog-filter-pills');
+      const grid = document.getElementById('blog-articles-grid');
+      if (!grid) return;
+
+      const publicArticles = (appState.articles || []).filter(a => a.isPublic);
+      const cats = ['全部文章', ...new Set(publicArticles.map(a => a.category))];
+
+      if (filterBox) {
+        filterBox.innerHTML = cats.map(c => {
+          const active = activeBlogCat === c;
+          return `
+            <button
+              type="button"
+              onclick="activeBlogCat='${escapeAttr(c)}'; renderBlogArticles();"
+              class="hover-wiggle-zoom px-3 py-1 rounded-full text-xs font-bold border transition cursor-pointer ${
+                active
+                  ? 'btn-terracotta border-transparent'
+                  : 'bg-white hover:bg-[#F3ECE1] text-[#5C4B3E] border-[#DFD1C0]'
+              }"
+            >
+              ${escapeHtml(c)}
+            </button>
+          `;
+        }).join('');
+      }
+
+      const list = activeBlogCat === '全部文章'
+        ? publicArticles
+        : publicArticles.filter(a => a.category === activeBlogCat);
+
+      if (list.length === 0) {
+        grid.innerHTML = `<div class="col-span-full text-center text-sm text-[#7D6B5D] py-8">目前尚無公開文章。</div>`;
+        return;
+      }
+
+      grid.innerHTML = list.map(art => `
+        <article
+          onclick="openArticleModal('${art.id}')"
+          class="group cursor-pointer warm-surface rounded-3xl p-6 flex flex-col justify-between gap-4"
+        >
+          <div class="space-y-3">
+            <div class="flex items-center justify-between text-xs">
+              <span class="px-2.5 py-0.5 rounded-full font-bold bg-[#FDF2C5] text-[#8E562E] border border-[#EED98B]">
+                ${escapeHtml(art.category)}
+              </span>
+              <span class="text-[#7D6B5D]">${escapeHtml(art.date)}</span>
+            </div>
+
+            <h3 class="text-lg font-bold text-[#4A3B32] leading-snug group-hover:text-[#D97B4C] transition">
+              ${escapeHtml(art.title)}
+            </h3>
+
+            <p class="text-xs sm:text-sm text-[#7D6B5D] leading-relaxed line-clamp-3">
+              ${escapeHtml(art.summary)}
+            </p>
+          </div>
+
+          <div class="pt-3 border-t border-[#EFE5D8] flex items-center justify-between text-xs font-bold text-[#D97B4C]">
+            <span>閱讀全文</span>
+            <span class="group-hover:translate-x-1 transition">→</span>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function openArticleModal(artId) {
+      const art = (appState.articles || []).find(a => a.id === artId);
+      if (!art) return;
+      document.getElementById('modal-art-cat').textContent = art.category;
+      document.getElementById('modal-art-date').textContent = art.date;
+      document.getElementById('modal-art-title').textContent = art.title;
+      document.getElementById('modal-art-body').textContent = art.content;
+      document.getElementById('article-reader-modal').classList.remove('hidden');
+    }
+
+    function closeArticleModal() {
+      document.getElementById('article-reader-modal').classList.add('hidden');
+    }
+
+    // =========================================================================
+    // 10. TWO-LAYER PASSWORD-PROTECTED ADMIN BACKEND (LAYER 1: 0303, LAYER 2: 黃色)
+    // =========================================================================
+    function resetAdminAuthToStep1() {
+      const iconEl = document.getElementById('admin-step-icon');
+      const badgeEl = document.getElementById('admin-step-badge');
+      const step1Box = document.getElementById('admin-step-1-box');
+      const step2Box = document.getElementById('admin-step-2-box');
+      const pwdInput = document.getElementById('admin-pwd-input');
+      const colorInput = document.getElementById('admin-color-input');
+      const pwdErr = document.getElementById('admin-pwd-error');
+      const colorErr = document.getElementById('admin-color-error');
+
+      if (iconEl) iconEl.textContent = '🔐';
+      if (badgeEl) badgeEl.textContent = '第一層驗證（1 / 2）';
+      if (step1Box) step1Box.classList.remove('hidden');
+      if (step2Box) step2Box.classList.add('hidden');
+      if (pwdInput) pwdInput.value = '';
+      if (colorInput) colorInput.value = '';
+      if (pwdErr) pwdErr.classList.add('hidden');
+      if (colorErr) colorErr.classList.add('hidden');
+
+      setTimeout(() => { if (pwdInput) pwdInput.focus(); }, 60);
+    }
+
+    function openAdminPasswordModal() {
+      const modal = document.getElementById('admin-password-modal');
+      resetAdminAuthToStep1();
+      if (modal) modal.classList.remove('hidden');
+    }
+
+    function closeAdminPasswordModal(clearUrl = false) {
+      const modal = document.getElementById('admin-password-modal');
+      if (modal) modal.classList.add('hidden');
+      resetAdminAuthToStep1();
+      if (clearUrl) clearSecretAdminRoute();
+    }
+
+    function normalizeDigits(str) {
+      return String(str || '')
+        .replace(/[０-９]/g, ch => String.fromCharCode(ch.charCodeAt(0) - 0xFEE0))
+        .trim();
+    }
+
+    function verifyAdminStep1(event) {
+      if (event && typeof event.preventDefault === 'function') event.preventDefault();
+      const inputEl = document.getElementById('admin-pwd-input');
+      const val = normalizeDigits(inputEl ? inputEl.value : '');
+      if (val === '0303') {
+        const pwdErr = document.getElementById('admin-pwd-error');
+        const iconEl = document.getElementById('admin-step-icon');
+        const badgeEl = document.getElementById('admin-step-badge');
+        const step1Box = document.getElementById('admin-step-1-box');
+        const step2Box = document.getElementById('admin-step-2-box');
+        const colorInput = document.getElementById('admin-color-input');
+        const colorErr = document.getElementById('admin-color-error');
+
+        if (pwdErr) pwdErr.classList.add('hidden');
+        if (colorErr) colorErr.classList.add('hidden');
+        if (iconEl) iconEl.textContent = '🎨';
+        if (badgeEl) badgeEl.textContent = '第二層驗證（2 / 2）';
+        if (step1Box) step1Box.classList.add('hidden');
+        if (step2Box) step2Box.classList.remove('hidden');
+        setTimeout(() => { if (colorInput) colorInput.focus(); }, 60);
+      } else {
+        const err = document.getElementById('admin-pwd-error');
+        if (err) err.classList.remove('hidden');
+        if (inputEl) {
+          inputEl.focus();
+          inputEl.select();
+        }
+      }
+    }
+
+    function verifyAdminStep2(event) {
+      if (event && typeof event.preventDefault === 'function') event.preventDefault();
+      const colorEl = document.getElementById('admin-color-input');
+      const answer = String(colorEl ? colorEl.value : '').trim();
+      if (answer === '黃色') {
+        closeAdminPasswordModal(false);
+        openAdminDashboard();
+        showToast('✨ 兩層驗證通過，歡迎回來靖YA樂師後台 ✌🏻');
+      } else {
+        const err = document.getElementById('admin-color-error');
+        if (err) err.classList.remove('hidden');
+        if (colorEl) {
+          colorEl.focus();
+          colorEl.select();
+        }
+      }
+    }
+
+    function getSecretAdminUrl() {
+      const base = window.location.href.split('#')[0].split('?')[0];
+      return `${base}#admin`;
+    }
+
+    function copySecretAdminUrl() {
+      const secretUrl = getSecretAdminUrl();
+      const temp = document.createElement('textarea');
+      temp.value = secretUrl;
+      temp.style.position = 'fixed';
+      temp.style.opacity = '0';
+      document.body.appendChild(temp);
+      temp.select();
+      try {
+        document.execCommand('copy');
+        showToast(`🔗 已複製專屬後台網址：${secretUrl}`);
+      } catch (_) {
+        showToast(`專屬後台網址為：${secretUrl}`);
+      }
+      temp.remove();
+    }
+
+    function openAdminDashboard() {
+      fillSettingsInputs();
+      resetWsEditorForm();
+      switchAdminTab('worksheets');
+      document.getElementById('admin-dashboard-modal').classList.remove('hidden');
+    }
+
+    function closeAdminDashboard() {
+      document.getElementById('admin-dashboard-modal').classList.add('hidden');
+      clearSecretAdminRoute();
+      renderTop3Leaderboard();
+      renderWorksheetFilterPills();
+      renderWorksheetsGrid();
+      renderBlogArticles();
+      updateHeroAndFooterStats();
+    }
+
+    function switchAdminTab(tab) {
+      document.querySelectorAll('.admin-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById(`admin-panel-${tab}`).classList.remove('hidden');
+
+      document.querySelectorAll('.admin-nav-tab').forEach(btn => {
+        const active = btn.id === `admin-tab-btn-${tab}`;
+        btn.className = `admin-nav-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer ${
+          active ? 'btn-terracotta' : 'bg-white/85 text-[#5C4B3E] hover:bg-white'
+        }`;
+      });
+
+      if (tab === 'worksheets') renderAdminWsList();
+      if (tab === 'taxonomy') renderAdminTaxonomyLists();
+      if (tab === 'articles') renderAdminArtList();
+      if (tab === 'quotes') renderAdminQuotesList();
+    }
+
+    // --- Admin Tab 1: Worksheets ---
+    function renderWsFormSelectors(selectedTags = []) {
+      document.getElementById('ws-form-category').innerHTML = appState.taxonomy.categories
+        .map(c => `<option value="${escapeAttr(c)}">${escapeHtml(c)}</option>`).join('');
+      document.getElementById('ws-form-age').innerHTML = appState.taxonomy.ages
+        .map(a => `<option value="${escapeAttr(a)}">${escapeHtml(a)}</option>`).join('');
+
+      document.getElementById('ws-form-tags-box').innerHTML = appState.taxonomy.tags.map(t => {
+        const checked = selectedTags.includes(t) ? 'checked' : '';
+        return `
+          <label class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-white border border-[#D8C8B6] text-xs font-bold cursor-pointer">
+            <input type="checkbox" name="ws-tag-chk" value="${escapeAttr(t)}" ${checked} class="accent-[#D97B4C]" />
+            <span>#${escapeHtml(t)}</span>
+          </label>
+        `;
+      }).join('');
+
+      document.getElementById('ws-form-preset-covers').innerHTML = PRESET_COVERS.map(p => {
+        const active = selectedCoverPreset === p.id && !uploadedCoverDataUrl;
+        return `
+          <button
+            type="button"
+            onclick="selectWsPresetCover('${p.id}')"
+            class="rounded-xl overflow-hidden border-2 transition cursor-pointer ${active ? 'border-[#D97B4C] scale-105' : 'border-transparent opacity-80 hover:opacity-100'}"
+            title="${p.label}"
+          >
+            <div class="h-10">${p.svg}</div>
+          </button>
+        `;
+      }).join('');
+
+      updateWsCoverPreview();
+    }
+
+    function selectWsPresetCover(id) {
+      selectedCoverPreset = id;
+      uploadedCoverDataUrl = '';
+      renderWsFormSelectors(getSelectedFormTags());
+    }
+
+    function onWsCustomCoverUpload(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        uploadedCoverDataUrl = ev.target.result;
+        updateWsCoverPreview();
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function clearWsCustomCover() {
+      uploadedCoverDataUrl = '';
+      document.getElementById('ws-form-cover-file').value = '';
+      updateWsCoverPreview();
+    }
+
+    function updateWsCoverPreview() {
+      const box = document.getElementById('ws-form-cover-preview');
+      if (uploadedCoverDataUrl) {
+        box.innerHTML = `<img src="${uploadedCoverDataUrl}" class="w-full h-full object-cover" />`;
+      } else {
+        const p = PRESET_COVERS.find(item => item.id === selectedCoverPreset) || PRESET_COVERS[0];
+        box.innerHTML = p.svg;
+      }
+    }
+
+    function onWsMultipleFilesUpload(e) {
+      const files = Array.from(e.target.files || []);
+      files.forEach(file => {
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const kb = Math.round(file.size / 1024);
+          const sizeStr = kb > 1024 ? `${(kb / 1024).toFixed(1)} MB` : `${Math.max(1, kb)} KB`;
+          pendingWsFiles.push({
+            name: file.name,
+            size: sizeStr,
+            dataUrl: ev.target.result
+          });
+          renderWsPendingFiles();
+        };
+        reader.readAsDataURL(file);
+      });
+      e.target.value = '';
+    }
+
+    function renderWsPendingFiles() {
+      const box = document.getElementById('ws-form-files-list');
+      if (pendingWsFiles.length === 0) {
+        box.innerHTML = `<p class="text-xs text-[#7D6B5D]">尚未附加檔案（可一次選取多個檔案）。</p>`;
+        return;
+      }
+      box.innerHTML = pendingWsFiles.map((f, idx) => `
+        <div class="flex items-center justify-between bg-white px-3 py-2 rounded-xl border border-[#D8C8B6] text-xs">
+          <span class="font-bold truncate">📄 ${escapeHtml(f.name)} <span class="font-normal text-[#7D6B5D]">(${escapeHtml(f.size)})</span></span>
+          <button type="button" onclick="pendingWsFiles.splice(${idx}, 1); renderWsPendingFiles();" class="text-[#C85A53] font-bold ml-2 cursor-pointer">移除 ✕</button>
+        </div>
+      `).join('');
+    }
+
+    function toggleFormPubKnob() {
+      wsFormIsPublic = !wsFormIsPublic;
+      const knob = document.getElementById('ws-form-pub-knob');
+      knob.classList.toggle('is-public', wsFormIsPublic);
+      knob.querySelector('.pub-knob-dial').textContent = wsFormIsPublic ? '✓' : '✕';
+      knob.querySelector('.pub-knob-text').textContent = wsFormIsPublic ? '公開' : '不公開';
+    }
+
+    function getSelectedFormTags() {
+      return Array.from(document.querySelectorAll('input[name="ws-tag-chk"]:checked')).map(el => el.value);
+    }
+
+    function resetWsEditorForm() {
+      document.getElementById('ws-form-id').value = '';
+      document.getElementById('ws-editor-title').textContent = '➕ 新增學習單（支援多檔案上傳與封面插圖）';
+      document.getElementById('ws-form-title').value = '';
+      document.getElementById('ws-form-desc').value = '';
+      pendingWsFiles = [];
+      selectedCoverPreset = 'cover-emotion';
+      uploadedCoverDataUrl = '';
+      wsFormIsPublic = true;
+      const knob = document.getElementById('ws-form-pub-knob');
+      knob.classList.add('is-public');
+      knob.querySelector('.pub-knob-dial').textContent = '✓';
+      knob.querySelector('.pub-knob-text').textContent = '公開';
+      renderWsFormSelectors([]);
+      renderWsPendingFiles();
+    }
+
+    async function handleSaveWorksheet(event) {
+      event.preventDefault();
+      const editId = document.getElementById('ws-form-id').value;
+      const title = document.getElementById('ws-form-title').value.trim();
+      const category = document.getElementById('ws-form-category').value;
+      const age = document.getElementById('ws-form-age').value;
+      const description = document.getElementById('ws-form-desc').value.trim();
+      const tags = getSelectedFormTags();
+
+      if (pendingWsFiles.length === 0) {
+        showToast('⚠️ 請至少上傳一個學習單檔案喔！');
+        return;
+      }
+
+      if (editId) {
+        const idx = appState.worksheets.findIndex(w => w.id === editId);
+        if (idx !== -1) {
+          appState.worksheets[idx] = {
+            ...appState.worksheets[idx],
+            title,
+            category,
+            age,
+            tags,
+            description,
+            coverPreset: selectedCoverPreset,
+            customCover: uploadedCoverDataUrl,
+            isPublic: wsFormIsPublic,
+            files: [...pendingWsFiles]
+          };
+        }
+        showToast('✅ 學習單已更新並保存！');
+      } else {
+        appState.worksheets.unshift({
+          id: 'ws-' + Date.now(),
+          title,
+          category,
+          age,
+          tags,
+          description,
+          coverPreset: selectedCoverPreset,
+          customCover: uploadedCoverDataUrl,
+          isPublic: wsFormIsPublic,
+          downloads: 0,
+          files: [...pendingWsFiles]
+        });
+        showToast('🎉 新學習單已新增成功！');
+      }
+
+      await saveStateToIDB();
+      resetWsEditorForm();
+      renderAdminWsList();
+      renderTop3Leaderboard();
+      renderWorksheetsGrid();
+      updateHeroAndFooterStats();
+    }
+
+    function editWsItem(id) {
+      const ws = appState.worksheets.find(w => w.id === id);
+      if (!ws) return;
+      document.getElementById('ws-form-id').value = ws.id;
+      document.getElementById('ws-editor-title').textContent = `✏️ 編輯學習單：${ws.title}`;
+      document.getElementById('ws-form-title').value = ws.title;
+      document.getElementById('ws-form-desc').value = ws.description;
+      selectedCoverPreset = ws.coverPreset || 'cover-emotion';
+      uploadedCoverDataUrl = ws.customCover || '';
+      pendingWsFiles = JSON.parse(JSON.stringify(ws.files || []));
+      wsFormIsPublic = !!ws.isPublic;
+
+      renderWsFormSelectors(ws.tags || []);
+      document.getElementById('ws-form-category').value = ws.category;
+      document.getElementById('ws-form-age').value = ws.age;
+      renderWsPendingFiles();
+
+      const knob = document.getElementById('ws-form-pub-knob');
+      knob.classList.toggle('is-public', wsFormIsPublic);
+      knob.querySelector('.pub-knob-dial').textContent = wsFormIsPublic ? '✓' : '✕';
+      knob.querySelector('.pub-knob-text').textContent = wsFormIsPublic ? '公開' : '不公開';
+
+      document.getElementById('ws-editor-form').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    async function toggleWsVisibility(id) {
+      const ws = appState.worksheets.find(w => w.id === id);
+      if (!ws) return;
+      ws.isPublic = !ws.isPublic;
+      await saveStateToIDB();
+      renderAdminWsList();
+      renderTop3Leaderboard();
+      renderWorksheetsGrid();
+      updateHeroAndFooterStats();
+      showToast(ws.isPublic ? `已設為「公開」` : `已設為「不公開」`);
+    }
+
+    async function deleteWsItem(id) {
+      appState.worksheets = appState.worksheets.filter(w => w.id !== id);
+      await saveStateToIDB();
+      renderAdminWsList();
+      renderTop3Leaderboard();
+      renderWorksheetsGrid();
+      updateHeroAndFooterStats();
+      showToast('已刪除學習單');
+    }
+
+    function renderAdminWsList() {
+      const box = document.getElementById('admin-ws-list');
+      box.innerHTML = appState.worksheets.map(ws => `
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-[#FBF8F3] p-3.5 rounded-2xl border border-[#E5D9CA]">
+          <div class="min-w-0">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="font-bold text-sm text-[#4A3B32]">${escapeHtml(ws.title)}</span>
+              <span class="px-2 py-0.5 rounded-lg text-[0.7rem] font-bold bg-white border border-[#D8C8B6]">${escapeHtml(ws.category)}</span>
+              <span class="px-2 py-0.5 rounded-lg text-[0.7rem] font-bold bg-[#E3F1E8] text-[#2E6444]">${escapeHtml(ws.age)}</span>
+            </div>
+            <div class="text-xs text-[#7D6B5D] mt-1">
+              附件數：${(ws.files || []).length} 個 ｜ 累計下載：<strong class="text-[#D97B4C]">${(ws.downloads || 0).toLocaleString()}</strong> 次
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2.5 shrink-0">
+            <div
+              onclick="toggleWsVisibility('${ws.id}')"
+              class="pub-knob-switch ${ws.isPublic ? 'is-public' : ''}"
+              title="切換公開／不公開"
+            >
+              <div class="pub-knob-dial">${ws.isPublic ? '✓' : '✕'}</div>
+              <span class="pub-knob-text">${ws.isPublic ? '公開' : '不公開'}</span>
+            </div>
+            <button type="button" onclick="editWsItem('${ws.id}')" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-white border border-[#D8C8B6] hover:border-[#4A3B32] cursor-pointer">編輯</button>
+            <button type="button" onclick="deleteWsItem('${ws.id}')" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-[#FDECEC] text-[#C85A53] cursor-pointer">刪除</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // --- Admin Tab 2: Three-Column Taxonomy Manager ---
+    function renderAdminTaxonomyLists() {
+      const renderCol = (key, elId) => {
+        document.getElementById(elId).innerHTML = appState.taxonomy[key].map((item, idx) => {
+          const isEditing = inlineEditingTax.key === key && inlineEditingTax.idx === idx;
+          if (isEditing) {
+            return `
+              <div class="flex items-center gap-1.5 bg-[#FFF9F2] px-3 py-2 rounded-xl border-2 border-[#D97B4C]">
+                <input
+                  id="tax-inline-input-${key}-${idx}"
+                  type="text"
+                  value="${escapeAttr(item)}"
+                  onkeydown="if(event.key==='Enter'){event.preventDefault(); commitTaxRename('${key}', ${idx});}"
+                  class="flex-1 min-w-0 px-2.5 py-1 rounded-lg bg-white border border-[#D8C8B6] text-sm font-bold text-[#4A3B32] focus:outline-none"
+                />
+                <button type="button" onclick="commitTaxRename('${key}', ${idx})" class="px-2.5 py-1 rounded-lg bg-[#7FA389] text-white text-xs font-bold shrink-0 cursor-pointer">儲存</button>
+                <button type="button" onclick="inlineEditingTax={key:null,idx:null}; renderAdminTaxonomyLists();" class="px-2 py-1 rounded-lg bg-[#E5D9CA] text-[#5C4B3E] text-xs font-bold shrink-0 cursor-pointer">取消</button>
+              </div>
+            `;
+          }
+          return `
+            <div class="flex items-center justify-between gap-2 bg-[#F8F3EC] hover:bg-[#F3ECE1] px-3.5 py-2.5 rounded-xl border border-[#E5D9CA] text-sm transition">
+              <span class="font-medium text-[#4A3B32] truncate">${escapeHtml(item)}</span>
+              <div class="flex items-center gap-3 shrink-0 text-xs font-bold">
+                <button type="button" onclick="beginTaxRename('${key}', ${idx})" class="text-[#7D6B5D] hover:text-[#4A3B32] cursor-pointer">修改</button>
+                <button type="button" onclick="deleteTaxItem('${key}', ${idx})" class="text-[#C85A53] hover:text-[#A63D37] cursor-pointer">刪除</button>
+              </div>
+            </div>
+          `;
+        }).join('');
+      };
+      renderCol('categories', 'tax-list-categories');
+      renderCol('ages', 'tax-list-ages');
+      renderCol('tags', 'tax-list-tags');
+    }
+
+    function beginTaxRename(key, idx) {
+      inlineEditingTax = { key, idx };
+      renderAdminTaxonomyLists();
+      setTimeout(() => {
+        const inp = document.getElementById(`tax-inline-input-${key}-${idx}`);
+        if (inp) { inp.focus(); inp.select(); }
+      }, 40);
+    }
+
+    async function commitTaxRename(key, idx) {
+      const inp = document.getElementById(`tax-inline-input-${key}-${idx}`);
+      if (!inp) return;
+      const nextVal = inp.value.trim();
+      const prevVal = appState.taxonomy[key][idx];
+      if (!nextVal) {
+        showToast('⚠️ 名稱不可為空白喔！');
+        return;
+      }
+      appState.taxonomy[key][idx] = nextVal;
+
+      if (prevVal !== nextVal) {
+        appState.worksheets.forEach(ws => {
+          if (key === 'categories' && ws.category === prevVal) ws.category = nextVal;
+          if (key === 'ages' && ws.age === prevVal) ws.age = nextVal;
+          if (key === 'tags' && Array.isArray(ws.tags)) {
+            ws.tags = ws.tags.map(t => (t === prevVal ? nextVal : t));
+          }
+        });
+        if (key === 'categories' && activeCatFilter === prevVal) activeCatFilter = nextVal;
+        if (key === 'ages' && activeAgeFilter === prevVal) activeAgeFilter = nextVal;
+        if (key === 'tags' && activeTagFilter === prevVal) activeTagFilter = nextVal;
+      }
+
+      inlineEditingTax = { key: null, idx: null };
+      await saveStateToIDB();
+      renderAdminTaxonomyLists();
+      renderWsFormSelectors(getSelectedFormTags());
+      renderAdminWsList();
+      renderWorksheetFilterPills();
+      renderWorksheetsGrid();
+      renderTop3Leaderboard();
+      showToast(`✅ 已改名為「${nextVal}」並同步更新！`);
+    }
+
+    async function addTaxItem(key, inputId) {
+      const inp = document.getElementById(inputId);
+      const val = inp.value.trim();
+      if (!val) return;
+      if (!appState.taxonomy[key].includes(val)) {
+        appState.taxonomy[key].push(val);
+        await saveStateToIDB();
+      }
+      inp.value = '';
+      renderAdminTaxonomyLists();
+      renderWsFormSelectors(getSelectedFormTags());
+      renderWorksheetFilterPills();
+      showToast(`已新增「${val}」`);
+    }
+
+    async function deleteTaxItem(key, idx) {
+      if (appState.taxonomy[key].length <= 1) {
+        showToast('⚠️ 至少需保留一個項目喔！');
+        return;
+      }
+      const removed = appState.taxonomy[key][idx];
+      appState.taxonomy[key].splice(idx, 1);
+      await saveStateToIDB();
+      renderAdminTaxonomyLists();
+      renderWsFormSelectors(getSelectedFormTags());
+      renderWorksheetFilterPills();
+      showToast(`已刪除「${removed}」`);
+    }
+
+    // --- Admin Tab 3: Articles ---
+    function renderAdminArtList() {
+      document.getElementById('admin-art-list').innerHTML = appState.articles.map(art => `
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-[#FBF8F3] p-3.5 rounded-2xl border border-[#E5D9CA]">
+          <div>
+            <div class="font-bold text-sm text-[#4A3B32]">${escapeHtml(art.title)}</div>
+            <div class="text-xs text-[#7D6B5D]">${escapeHtml(art.category)} ｜ ${escapeHtml(art.date)}</div>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <div onclick="toggleArtPub('${art.id}')" class="pub-knob-switch ${art.isPublic ? 'is-public' : ''}">
+              <div class="pub-knob-dial">${art.isPublic ? '✓' : '✕'}</div>
+              <span class="pub-knob-text">${art.isPublic ? '公開' : '不公開'}</span>
+            </div>
+            <button type="button" onclick="editArtItem('${art.id}')" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-white border border-[#D8C8B6] cursor-pointer">編輯</button>
+            <button type="button" onclick="deleteArtItem('${art.id}')" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-[#FDECEC] text-[#C85A53] cursor-pointer">刪除</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function resetArtEditorForm() {
+      document.getElementById('art-form-id').value = '';
+      document.getElementById('art-form-title').value = '';
+      document.getElementById('art-form-category').value = '特教現場筆記';
+      document.getElementById('art-form-summary').value = '';
+      document.getElementById('art-form-content').value = '';
+    }
+
+    async function handleSaveArticle(event) {
+      event.preventDefault();
+      const id = document.getElementById('art-form-id').value;
+      const title = document.getElementById('art-form-title').value.trim();
+      const category = document.getElementById('art-form-category').value.trim() || '特教現場筆記';
+      const summary = document.getElementById('art-form-summary').value.trim();
+      const content = document.getElementById('art-form-content').value.trim();
+
+      if (id) {
+        const idx = appState.articles.findIndex(a => a.id === id);
+        if (idx !== -1) appState.articles[idx] = { ...appState.articles[idx], title, category, summary, content };
+      } else {
+        appState.articles.unshift({
+          id: 'art-' + Date.now(),
+          title,
+          category,
+          summary,
+          content,
+          date: new Date().toISOString().slice(0, 10),
+          isPublic: true
+        });
+      }
+      await saveStateToIDB();
+      resetArtEditorForm();
+      renderAdminArtList();
+      renderBlogArticles();
+      updateHeroAndFooterStats();
+      showToast('📖 文章已儲存！');
+    }
+
+    function editArtItem(id) {
+      const art = appState.articles.find(a => a.id === id);
+      if (!art) return;
+      document.getElementById('art-form-id').value = art.id;
+      document.getElementById('art-form-title').value = art.title;
+      document.getElementById('art-form-category').value = art.category;
+      document.getElementById('art-form-summary').value = art.summary;
+      document.getElementById('art-form-content').value = art.content;
+    }
+
+    async function toggleArtPub(id) {
+      const art = appState.articles.find(a => a.id === id);
+      if (!art) return;
+      art.isPublic = !art.isPublic;
+      await saveStateToIDB();
+      renderAdminArtList();
+      renderBlogArticles();
+      updateHeroAndFooterStats();
+    }
+
+    async function deleteArtItem(id) {
+      appState.articles = appState.articles.filter(a => a.id !== id);
+      await saveStateToIDB();
+      renderAdminArtList();
+      renderBlogArticles();
+      updateHeroAndFooterStats();
+    }
+
+    // --- Admin Tab 4: Encouragement Quotes ---
+    function renderAdminQuotesList() {
+      document.getElementById('admin-quotes-list').innerHTML = appState.quotes.map((q, idx) => `
+        <div class="flex items-center justify-between gap-3 bg-[#FBF8F3] px-4 py-2.5 rounded-2xl border border-[#E5D9CA] text-sm">
+          <span>✌🏻 ${escapeHtml(q)}</span>
+          <button type="button" onclick="deleteQuoteItem(${idx})" class="text-xs font-bold text-[#C85A53] shrink-0 cursor-pointer">刪除</button>
+        </div>
+      `).join('');
+    }
+
+    async function addQuoteItem() {
+      const inp = document.getElementById('quote-add-input');
+      const val = inp.value.trim();
+      if (!val) return;
+      appState.quotes.unshift(val);
+      inp.value = '';
+      await saveStateToIDB();
+      renderAdminQuotesList();
+      showToast('已新增加油鼓勵語錄 ✌🏻');
+    }
+
+    async function deleteQuoteItem(idx) {
+      if (appState.quotes.length <= 1) {
+        showToast('⚠️ 至少需保留一句加油鼓勵語錄喔！');
+        return;
+      }
+      appState.quotes.splice(idx, 1);
+      await saveStateToIDB();
+      renderAdminQuotesList();
+    }
+
+    // --- Admin Tab 5: Settings & Backup ---
+    function fillSettingsInputs() {
+      const s = appState.settings;
+      document.getElementById('cfg-brand-title').value = s.brandTitle;
+      document.getElementById('cfg-brand-subtitle').value = s.brandSubtitle;
+      document.getElementById('cfg-hero-tag').value = s.heroTag;
+      document.getElementById('cfg-ig-handle').value = s.igHandle;
+      document.getElementById('cfg-ig-url').value = s.igUrl || 'https://www.instagram.com/ging.ya/';
+      document.getElementById('cfg-hero-title').value = s.heroTitle;
+      document.getElementById('cfg-hero-intro').value = s.heroIntro;
+      document.getElementById('cfg-copyright-text').value = s.copyrightText;
+      document.getElementById('cfg-bg-color').value = s.bgColor;
+      document.getElementById('cfg-primary-color').value = s.primaryColor;
+      document.getElementById('cfg-accent-color').value = s.accentColor;
+      document.getElementById('cfg-font-family').value = s.fontFamily;
+      document.getElementById('cfg-font-size-slider').value = s.fontSize || 16;
+      document.getElementById('cfg-font-size-val').textContent = (s.fontSize || 16) + 'px';
+    }
+
+    function onCustomAvatarUpload(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = async (ev) => {
+        appState.settings.customAvatarDataUrl = ev.target.result;
+        applySiteSettingsToDOM();
+        await saveStateToIDB();
+        showToast('已更換自訂頭像！');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    async function resetDefaultAvatar() {
+      appState.settings.customAvatarDataUrl = '';
+      applySiteSettingsToDOM();
+      await saveStateToIDB();
+      showToast('已恢復預設圖標 ✌🏻');
+    }
+
+    async function saveAllSiteSettings() {
+      const s = appState.settings;
+      s.brandTitle = document.getElementById('cfg-brand-title').value.trim() || '靖YA樂師';
+      s.brandSubtitle = document.getElementById('cfg-brand-subtitle').value.trim();
+      s.heroTag = document.getElementById('cfg-hero-tag').value.trim();
+      s.igHandle = document.getElementById('cfg-ig-handle').value.trim();
+      s.igUrl = document.getElementById('cfg-ig-url').value.trim() || 'https://www.instagram.com/ging.ya/';
+      s.heroTitle = document.getElementById('cfg-hero-title').value.trim();
+      s.heroIntro = document.getElementById('cfg-hero-intro').value.trim();
+      s.copyrightText = document.getElementById('cfg-copyright-text').value;
+      s.bgColor = document.getElementById('cfg-bg-color').value;
+      s.primaryColor = document.getElementById('cfg-primary-color').value;
+      s.accentColor = document.getElementById('cfg-accent-color').value;
+      s.fontFamily = document.getElementById('cfg-font-family').value;
+      s.fontSize = parseInt(document.getElementById('cfg-font-size-slider').value, 10) || 16;
+
+      applySiteSettingsToDOM();
+      await saveStateToIDB();
+      showToast('✨ 外觀配色、字體與表頭設定已儲存！');
+    }
+
+    function exportFullBackup() {
+      const blob = new Blob([JSON.stringify(appState, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      triggerDownloadLink(url, `靖YA樂師網站備份_${new Date().toISOString().slice(0, 10)}.json`);
+      setTimeout(() => URL.revokeObjectURL(url), 2000);
+      showToast('📤 已匯出完整網站備份檔！');
+    }
+
+    function importFullBackup(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = async (ev) => {
+        try {
+          const parsed = JSON.parse(ev.target.result);
+          if (!parsed.settings || !parsed.worksheets) {
+            showToast('⚠️ 備份檔格式不正確');
+            return;
+          }
+          appState = parsed;
+          await saveStateToIDB();
+          applySiteSettingsToDOM();
+          renderKawaiiHeartJar(false);
+          renderTop3Leaderboard();
+          renderWorksheetFilterPills();
+          renderWorksheetsGrid();
+          renderBlogArticles();
+          updateHeroAndFooterStats();
+          fillSettingsInputs();
+          showToast('🎉 已成功還原所有資料與學習單！');
+        } catch (_) {
+          showToast('⚠️ 讀取備份檔失敗');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function exportStandaloneHtml() {
+      try {
+        const cloneDoc = document.documentElement.cloneNode(true);
+
+        // Ensure modals are in clean initial states inside exported HTML
+        const entranceModal = cloneDoc.querySelector('#entrance-ya-modal');
+        if (entranceModal) entranceModal.classList.remove('hidden');
+
+        ['#admin-dashboard-modal', '#admin-password-modal', '#worksheet-detail-modal', '#article-reader-modal', '#toast-popup', '#jar-breakdown-popover'].forEach(sel => {
+          const el = cloneDoc.querySelector(sel);
+          if (el) el.classList.add('hidden');
+        });
+
+        // Remove any previous embedded state script
+        const oldScript = cloneDoc.querySelector('#embedded-jingya-state');
+        if (oldScript) oldScript.remove();
+
+        // Embed latest appState safely into <head>
+        const safeJson = JSON.stringify(appState).replace(/<\/script>/gi, '<\\/script>');
+        const stateScript = document.createElement('script');
+        stateScript.id = 'embedded-jingya-state';
+        stateScript.textContent = `window.__EMBEDDED_JINGYA_STATE__ = ${safeJson};`;
+        const headEl = cloneDoc.querySelector('head');
+        if (headEl) headEl.appendChild(stateScript);
+
+        const htmlOutput = '<!DOCTYPE html>\n' + cloneDoc.outerHTML;
+        const blob = new Blob([htmlOutput], { type: 'text/html;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        triggerDownloadLink(url, `靖YA樂師網站_${new Date().toISOString().slice(0, 10)}.html`);
+        setTimeout(() => URL.revokeObjectURL(url), 2500);
+        showToast('🌐 已下載包含最新修改的完整網頁 (.html)！');
+      } catch (_) {
+        showToast('⚠️ 匯出網頁時發生錯誤，請改用 JSON 備份');
+      }
+    }
+
+    // =========================================================================
+    // 11. SAFE HELPERS
+    // =========================================================================
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast-popup');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add('hidden'), 3200);
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function escapeAttr(str) {
+      return String(str ?? '').replace(/'/g, "\\'").replace(/"/g, '&quot;');
+    }
+  </script>
+</body>
+</html>
