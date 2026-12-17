@@ -684,6 +684,15 @@
         <span class="text-[#C7B6A5]">·</span>
         <span>愛心收納罐：<strong id="footer-heart-count" class="text-[#4A3B32] font-extrabold">17</strong> 顆</span>
         <span class="text-[#C7B6A5]">·</span>
+        <span
+          id="footer-sync-badge"
+          class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[0.72rem] font-bold bg-[#FDF2C5] text-[#8E562E] border border-[#EED98B]"
+          title="所有訪客的瀏覽、下載與愛心數量同步狀態"
+        >
+          <span class="inline-block w-1.5 h-1.5 rounded-full bg-[#D97B4C] animate-pulse"></span>
+          <span>同步連線中...</span>
+        </span>
+        <span class="text-[#C7B6A5]">·</span>
         <button
           type="button"
           id="footer-admin-entry-btn"
@@ -822,7 +831,7 @@
   </div>
 
   <!-- ===================================================================== -->
-  <!-- 11. TWO-LAYER ADMIN PASSWORD MODAL (LAYER 1: 0303, LAYER 2: 陳紹庭蘇靖文)     -->
+  <!-- 11. TWO-LAYER ADMIN PASSWORD MODAL (LAYER 1: 0303, LAYER 2: 黃色)     -->
   <!-- ===================================================================== -->
   <div
     id="admin-password-modal"
@@ -871,7 +880,7 @@
         </div>
       </div>
 
-      <!-- Layer 2: Security Question (最喜歡的顏色 -> 陳紹庭蘇靖文) -->
+      <!-- Layer 2: Security Question (最喜歡的顏色 -> 黃色) -->
       <div id="admin-step-2-box" class="hidden mt-2 space-y-3">
         <div class="bg-[#FFFDF7] border border-[#EED98B] rounded-2xl px-4 py-2.5">
           <p class="text-xs text-[#7D6B5D]">安全提問驗證</p>
@@ -923,7 +932,7 @@
           <span class="text-xl">🛠️</span>
           <div>
             <h2 class="text-base sm:text-lg font-bold">靖YA樂師・後台管理中心</h2>
-            <p id="admin-storage-status" class="text-[0.72rem] text-[#E5D9CA]">所有學習單附件、分類設定與統計數據皆自動啟用三層持久化儲存</p>
+            <p id="admin-storage-status" class="text-[0.72rem] text-[#E5D9CA]">正在連線雲端即時同步，瀏覽人次、下載次數與愛心數將即時分享給所有訪客</p>
           </div>
         </div>
         <div class="flex flex-wrap items-center gap-2">
@@ -1055,7 +1064,7 @@
                 <!-- Upload Input Area (Shown when "上傳附件" is selected) -->
                 <div id="ws-upload-files-area" class="space-y-2">
                   <p class="text-[0.75rem] text-[#7D6B5D]">
-                    支援一次選取或分批上傳多個檔案（如 PDF、圖片、Word 等）。
+                    支援一次選取或分批上傳多個檔案（如 PDF、圖片、Word 等）。為確保即時雲端同步順暢，單份學習單附件總大小建議在 600KB 以內。
                   </p>
                   <input
                     id="ws-form-files"
@@ -1331,7 +1340,7 @@
           <div class="warm-surface modal-card-steady rounded-2xl p-5 bg-[#FFF9F2] border-2 border-[#EED98B]">
             <h3 class="text-lg font-bold text-[#4A3B32] mb-1">💾 完整資料永久保存、匯出備份與還原</h3>
             <p class="text-xs text-[#7D6B5D] mb-4">
-              在預覽視窗重新整理可自動保留修改；若要將所有學習單附件、配色與文字永久寫入網頁檔，請點擊「下載已套用修改的完整網頁 (.html)」。
+              網站內容、進站人數、累計下載與愛心數已啟用即時雲端同步，所有打開網址的人都能看到最新數據；你也可以隨時匯出 JSON 備份或獨立網頁檔 (.html) 留存。
             </p>
             <div class="flex flex-wrap gap-3">
               <button type="button" onclick="exportStandaloneHtml()" class="px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-[#7FA389] text-white hover:brightness-105 cursor-pointer">
@@ -1602,162 +1611,134 @@
     let wsFormHasAttachment = true;
     let wsFormIsPublic = true;
     let inlineEditingTax = { key: null, idx: null };
+    let lastLocalHeartTimestamp = 0;
 
     // =========================================================================
-    // 2. MULTI-TIER PERSISTENCE LAYER (INDEXEDDB + LOCALSTORAGE + WINDOW.NAME)
+    // 2. CLOUD SYNC HELPERS & MEDIA COMPRESSION (NO LOCALSTORAGE)
     // =========================================================================
-    const DB_NAME = 'JingYaMusicTeacherDB';
-    const DB_VERSION = 1;
-    const STORE_NAME = 'siteStateStore';
-    const LS_STATE_KEY = 'JingYaMusicTeacherState_v1';
-    const WIN_NAME_PREFIX = 'JINGYA_STATE:';
+    function updateSyncBadgeUI(status, detailText) {
+      const badge = document.getElementById('footer-sync-badge');
+      const adminStatus = document.getElementById('admin-storage-status');
 
-    function openAppDB() {
-      return new Promise((resolve, reject) => {
-        if (!window.indexedDB) {
-          reject(new Error('IndexedDB unavailable'));
-          return;
+      if (badge) {
+        if (status === 'live') {
+          badge.className = 'inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[0.72rem] font-bold bg-[#E3F1E8] text-[#2E6444] border border-[#B8D8C2]';
+          badge.innerHTML = '<span class="inline-block w-1.5 h-1.5 rounded-full bg-[#2E6444] animate-pulse"></span><span>即時同步中</span>';
+        } else if (status === 'offline') {
+          badge.className = 'inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[0.72rem] font-bold bg-[#F3ECE1] text-[#7D6B5D] border border-[#D8C8B6]';
+          badge.innerHTML = '<span class="inline-block w-1.5 h-1.5 rounded-full bg-[#9A897A]"></span><span>本機預覽模式</span>';
+        } else if (status === 'error') {
+          badge.className = 'inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[0.72rem] font-bold bg-[#FDECEC] text-[#C85A53] border border-[#F2C3C0]';
+          badge.innerHTML = '<span class="inline-block w-1.5 h-1.5 rounded-full bg-[#C85A53]"></span><span>暫時無法同步</span>';
+        } else {
+          badge.className = 'inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[0.72rem] font-bold bg-[#FDF2C5] text-[#8E562E] border border-[#EED98B]';
+          badge.innerHTML = '<span class="inline-block w-1.5 h-1.5 rounded-full bg-[#D97B4C] animate-pulse"></span><span>同步連線中...</span>';
         }
-        let settled = false;
-        const timer = setTimeout(() => {
-          if (!settled) {
-            settled = true;
-            reject(new Error('IndexedDB timeout'));
-          }
-        }, 800);
+      }
 
-        try {
-          const req = indexedDB.open(DB_NAME, DB_VERSION);
-          req.onupgradeneeded = (e) => {
-            const db = e.target.result;
-            if (!db.objectStoreNames.contains(STORE_NAME)) {
-              db.createObjectStore(STORE_NAME);
-            }
-          };
-          req.onsuccess = () => {
-            if (!settled) {
-              settled = true;
-              clearTimeout(timer);
-              resolve(req.result);
-            }
-          };
-          req.onerror = () => {
-            if (!settled) {
-              settled = true;
-              clearTimeout(timer);
-              reject(req.error);
-            }
-          };
-        } catch (err) {
-          if (!settled) {
-            settled = true;
-            clearTimeout(timer);
-            reject(err);
+      if (adminStatus && detailText) {
+        adminStatus.textContent = detailText;
+      }
+    }
+
+    function getJsonByteSize(obj) {
+      try {
+        return new Blob([JSON.stringify(obj)]).size;
+      } catch (_) {
+        return JSON.stringify(obj).length * 2;
+      }
+    }
+
+    function compressImageDataUrl(dataUrl, maxWidth = 800, quality = 0.78) {
+      return new Promise((resolve) => {
+        const img = new Image();
+        img.onload = () => {
+          let w = img.width;
+          let h = img.height;
+          if (w > maxWidth) {
+            h = Math.round((h * maxWidth) / w);
+            w = maxWidth;
           }
-        }
+          const canvas = document.createElement('canvas');
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, w, h);
+          try {
+            resolve(canvas.toDataURL('image/jpeg', quality));
+          } catch (_) {
+            resolve(dataUrl);
+          }
+        };
+        img.onerror = () => resolve(dataUrl);
+        img.src = dataUrl;
       });
     }
 
-    function createLightweightStateCopy(stateObj) {
-      const clone = JSON.parse(JSON.stringify(stateObj));
-      if (clone.settings && clone.settings.customAvatarDataUrl && clone.settings.customAvatarDataUrl.length > 150000) {
-        clone.settings.customAvatarDataUrl = '';
-      }
-      if (Array.isArray(clone.worksheets)) {
-        clone.worksheets.forEach(ws => {
-          if (ws.customCover && ws.customCover.length > 150000) ws.customCover = '';
-          if (Array.isArray(ws.files)) {
-            ws.files.forEach(f => {
-              if (f.dataUrl && f.dataUrl.length > 200000) f.dataUrl = '';
-            });
-          }
-        });
-      }
-      return clone;
+    function isCloudReady() {
+      return Boolean(window.jingYaCloudSync && window.jingYaCloudSync.isReady());
     }
 
-    async function loadStateFromIDB() {
-      // Tier 1: Try IndexedDB
-      try {
-        const db = await openAppDB();
-        const idbData = await new Promise((resolve) => {
-          const tx = db.transaction(STORE_NAME, 'readonly');
-          const store = tx.objectStore(STORE_NAME);
-          const getReq = store.get('mainState');
-          getReq.onsuccess = () => resolve(getReq.result || null);
-          getReq.onerror = () => resolve(null);
+    async function persistConfig() {
+      if (isCloudReady()) {
+        return window.jingYaCloudSync.saveConfig({
+          settings: appState.settings,
+          taxonomy: appState.taxonomy,
+          quotes: appState.quotes
         });
-        if (idbData && idbData.settings) return idbData;
-      } catch (_) {}
-
-      // Tier 2: Try localStorage
-      try {
-        const rawLs = window.localStorage.getItem(LS_STATE_KEY);
-        if (rawLs) {
-          const parsed = JSON.parse(rawLs);
-          if (parsed && parsed.settings) return parsed;
-        }
-      } catch (_) {}
-
-      // Tier 3: Try window.name (survives iframe reloads even when storage APIs are blocked)
-      try {
-        if (typeof window.name === 'string' && window.name.startsWith(WIN_NAME_PREFIX)) {
-          const parsedWin = JSON.parse(window.name.slice(WIN_NAME_PREFIX.length));
-          if (parsedWin && parsedWin.settings) return parsedWin;
-        }
-      } catch (_) {}
-
-      // Tier 4: Check embedded state from an exported standalone HTML file
-      if (window.__EMBEDDED_JINGYA_STATE__ && window.__EMBEDDED_JINGYA_STATE__.settings) {
-        return window.__EMBEDDED_JINGYA_STATE__;
       }
-
-      return null;
+      return true;
     }
 
-    async function saveStateToIDB() {
-      const savedLayers = [];
-
-      // Tier 1: Save full state (including large files) to IndexedDB
-      try {
-        const db = await openAppDB();
-        await new Promise((resolve, reject) => {
-          const tx = db.transaction(STORE_NAME, 'readwrite');
-          const store = tx.objectStore(STORE_NAME);
-          const putReq = store.put(appState, 'mainState');
-          putReq.onsuccess = () => resolve();
-          putReq.onerror = () => reject(putReq.error);
-        });
-        savedLayers.push('IndexedDB');
-      } catch (_) {}
-
-      // Tier 2: Save to localStorage (fallback to lightweight copy if quota exceeded)
-      try {
-        window.localStorage.setItem(LS_STATE_KEY, JSON.stringify(appState));
-        savedLayers.push('LocalStorage');
-      } catch (_) {
-        try {
-          window.localStorage.setItem(LS_STATE_KEY, JSON.stringify(createLightweightStateCopy(appState)));
-          savedLayers.push('LocalStorage');
-        } catch (__) {}
+    async function persistWorksheet(ws) {
+      if (!ws) return false;
+      const { downloads, ...meta } = ws;
+      if (getJsonByteSize(meta) > 920000) {
+        showToast('⚠️ 此學習單附件總大小超過即時雲端同步上限（約 650KB），請壓縮檔案或分開上傳喔！');
+        return false;
       }
-
-      // Tier 3: Save to window.name so sandboxed iframe refresh always retains edits
-      try {
-        window.name = WIN_NAME_PREFIX + JSON.stringify(appState);
-        savedLayers.push('SessionFrame');
-      } catch (_) {
-        try {
-          window.name = WIN_NAME_PREFIX + JSON.stringify(createLightweightStateCopy(appState));
-          savedLayers.push('SessionFrame');
-        } catch (__) {}
+      if (isCloudReady()) {
+        return window.jingYaCloudSync.saveWorksheet(meta, typeof downloads === 'number' ? downloads : undefined);
       }
+      return true;
+    }
 
-      const statusEl = document.getElementById('admin-storage-status');
-      if (statusEl) {
-        statusEl.textContent = savedLayers.length
-          ? `✅ 已同步儲存至：${savedLayers.join(' + ')}（重新整理可保留，亦可匯出永久 HTML 檔）`
-          : '⚠️ 目前瀏覽器限制本機儲存，請使用右側「匯出永久網頁 (.html)」保存修改';
+    async function removeWorksheetFromCloud(wsId) {
+      if (isCloudReady()) {
+        return window.jingYaCloudSync.deleteWorksheet(wsId);
+      }
+      return true;
+    }
+
+    async function persistArticle(art) {
+      if (isCloudReady()) {
+        return window.jingYaCloudSync.saveArticle(art);
+      }
+      return true;
+    }
+
+    async function removeArticleFromCloud(artId) {
+      if (isCloudReady()) {
+        return window.jingYaCloudSync.deleteArticle(artId);
+      }
+      return true;
+    }
+
+    function updateOpenWorksheetModalStats() {
+      if (!currentModalWsId) return;
+      const ws = (appState.worksheets || []).find(w => w.id === currentModalWsId);
+      if (!ws) return;
+      const dlEl = document.getElementById('modal-ws-downloads');
+      if (dlEl) dlEl.textContent = (ws.downloads || 0).toLocaleString();
+    }
+
+    function refreshAdminListsIfOpen() {
+      const adminModal = document.getElementById('admin-dashboard-modal');
+      if (adminModal && !adminModal.classList.contains('hidden')) {
+        renderAdminWsList();
+        renderAdminArtList();
+        renderAdminQuotesList();
+        renderAdminTaxonomyLists();
       }
     }
 
@@ -1775,30 +1756,29 @@
       } catch (_) {}
     }
 
+    // Expose initial baseline state for first-time cloud seeding
+    window.JINGYA_INITIAL_SEED = JSON.parse(JSON.stringify(INITIAL_STATE));
+
     // =========================================================================
     // 3. INITIALIZATION ON PAGE LOAD
     // =========================================================================
-    window.addEventListener('DOMContentLoaded', async () => {
-      const baseState = window.__EMBEDDED_JINGYA_STATE__ || INITIAL_STATE;
-      const saved = await loadStateFromIDB();
-      if (saved && saved.settings) {
+    window.addEventListener('DOMContentLoaded', () => {
+      // Load embedded snapshot if opened as an exported standalone HTML file
+      if (window.__EMBEDDED_JINGYA_STATE__ && window.__EMBEDDED_JINGYA_STATE__.settings) {
+        const embedded = window.__EMBEDDED_JINGYA_STATE__;
         appState = {
-          ...JSON.parse(JSON.stringify(baseState)),
-          ...saved,
-          settings: { ...baseState.settings, ...(saved.settings || {}) },
-          taxonomy: { ...baseState.taxonomy, ...(saved.taxonomy || {}) },
+          ...JSON.parse(JSON.stringify(INITIAL_STATE)),
+          ...embedded,
+          settings: { ...INITIAL_STATE.settings, ...(embedded.settings || {}) },
+          taxonomy: { ...INITIAL_STATE.taxonomy, ...(embedded.taxonomy || {}) },
           stats: {
-            visits: saved.stats?.visits ?? baseState.stats.visits,
-            hearts: { ...baseState.stats.hearts, ...(saved.stats?.hearts || {}) }
+            visits: embedded.stats?.visits ?? INITIAL_STATE.stats.visits,
+            hearts: { ...INITIAL_STATE.stats.hearts, ...(embedded.stats?.hearts || {}) }
           }
         };
       }
 
-      // Increment visitor counter every time link/page is opened
-      appState.stats.visits = (Number(appState.stats.visits) || 0) + 1;
-      await saveStateToIDB();
-
-      // Render all UI components
+      // Render UI immediately so visitors never stare at a blank page
       applySiteSettingsToDOM();
       randomizeEntranceQuote();
       renderKawaiiHeartJar(false);
@@ -1807,6 +1787,11 @@
       renderWorksheetsGrid();
       renderBlogArticles();
       updateHeroAndFooterStats();
+
+      // Kick off real-time cloud sync once the module script is ready
+      if (window.jingYaCloudSync && typeof window.jingYaCloudSync.init === 'function') {
+        window.jingYaCloudSync.init();
+      }
 
       // If accessed via #admin or ?admin=1, open two-layer password modal directly
       if (isSecretAdminRoute()) {
@@ -2223,95 +2208,6 @@
       }).join('');
     }
 
-    function renderWorksheetsGrid() {
-      const grid = document.getElementById('worksheets-library-grid');
-      if (!grid) return;
-
-      const kw = (document.getElementById('ws-keyword-input')?.value || '').trim().toLowerCase();
-
-      const filtered = (appState.worksheets || []).filter(ws => {
-        if (!ws.isPublic) return false;
-        if (activeCatFilter !== '全部' && ws.category !== activeCatFilter) return false;
-        if (activeAgeFilter !== '全部年齡' && ws.age !== activeAgeFilter) return false;
-        if (activeTagFilter !== '全部標籤' && !(ws.tags || []).includes(activeTagFilter)) return false;
-        if (kw) {
-          const hay = `${ws.title} ${ws.description} ${ws.category} ${ws.age} ${(ws.tags || []).join(' ')}`.toLowerCase();
-          if (!hay.includes(kw)) return false;
-        }
-        return true;
-      });
-
-      if (filtered.length === 0) {
-        grid.innerHTML = `
-          <div class="col-span-full warm-surface modal-card-steady rounded-3xl p-10 text-center space-y-2">
-            <div class="text-3xl">🔍</div>
-            <p class="font-bold text-[#4A3B32]">找不到符合條件的學習單喔！</p>
-            <p class="text-xs text-[#7D6B5D]">試著切換其他分類、適用年齡或清除搜尋關鍵字看看吧 ✌🏻</p>
-          </div>
-        `;
-        return;
-      }
-
-      grid.innerHTML = filtered.map(ws => `
-        <article
-          onclick="openWorksheetModal('${ws.id}')"
-          class="group cursor-pointer warm-surface rounded-3xl overflow-hidden flex flex-col justify-between"
-        >
-          <div>
-            <!-- Cover Illustration -->
-            <div class="relative h-44 overflow-hidden border-b border-[#EFE5D8] bg-[#FFFDF9]">
-              ${getWorksheetCoverHtml(ws)}
-              <div class="absolute top-3 left-3 flex flex-wrap gap-1.5">
-                <span class="px-2.5 py-1 rounded-xl text-xs font-bold bg-white/95 text-[#4A3B32] shadow-2xs border border-[#E5D9CA]">
-                  ${escapeHtml(ws.category)}
-                </span>
-              </div>
-              <div class="absolute bottom-2.5 right-2.5 px-2.5 py-0.5 rounded-full text-[0.72rem] font-bold bg-[#4A3B32]/85 text-white">
-                📥 ${(ws.downloads || 0).toLocaleString()} 次
-              </div>
-            </div>
-
-            <!-- Card Body -->
-            <div class="p-5 space-y-2.5">
-              <div class="flex items-center justify-between gap-2">
-                <span class="px-2.5 py-0.5 rounded-lg text-xs font-bold bg-[#E3F1E8] text-[#2E6444]">
-                  ${escapeHtml(ws.age)}
-                </span>
-                <span class="text-xs text-[#7D6B5D]">
-                  📎 ${(ws.files || []).length} 個檔案
-                </span>
-              </div>
-
-              <h3 class="text-lg font-bold text-[#4A3B32] leading-snug group-hover:text-[#D97B4C] transition">
-                ${escapeHtml(ws.title)}
-              </h3>
-
-              <p class="text-xs sm:text-sm text-[#7D6B5D] line-clamp-2 leading-relaxed">
-                ${escapeHtml(ws.description)}
-              </p>
-
-              <div class="flex flex-wrap gap-1.5 pt-1">
-                ${(ws.tags || []).map(t => `
-                  <span class="text-[0.7rem] font-bold px-2 py-0.5 rounded-lg bg-[#FBF8F3] text-[#7D6B5D] border border-[#E5D9CA]">
-                    #${escapeHtml(t)}
-                  </span>
-                `).join('')}
-              </div>
-            </div>
-          </div>
-
-          <div class="px-5 pb-5 pt-2">
-            <button
-              type="button"
-              class="w-full btn-terracotta py-2.5 rounded-2xl text-xs sm:text-sm font-bold flex items-center justify-center gap-1.5 cursor-pointer"
-            >
-              <span>💖 送愛心並下載學習單</span>
-            </button>
-          </div>
-        </article>
-      `).join('');
-    }
-
     // =========================================================================
     // 8. WORKSHEET DETAIL MODAL, HEART FLIGHT ANIMATION & FILE DOWNLOAD
     // =========================================================================
@@ -2434,31 +2330,40 @@
       const ws = (appState.worksheets || []).find(w => w.id === currentModalWsId);
       if (!ws) return;
 
+      lastLocalHeartTimestamp = Date.now();
       launchFlyingHeartToJar(emoji, btnEl);
 
-      if (!appState.stats.hearts) {
-        appState.stats.hearts = { yellow: 0, pink: 0, skyblue: 0, purple: 0, gray: 0 };
-      }
-      appState.stats.hearts[colorKey] = (appState.stats.hearts[colorKey] || 0) + 1;
-
       const hasFiles = (ws.files || []).length > 0;
-      if (hasFiles && !isDownloadUnlocked) {
-        ws.downloads = (ws.downloads || 0) + 1;
-      }
+      const shouldIncrementDownload = hasFiles && !isDownloadUnlocked;
       isDownloadUnlocked = true;
 
-      await saveStateToIDB();
+      if (isCloudReady()) {
+        // Atomic cloud increments — Firestore real-time listener updates all UI counters automatically
+        await Promise.all([
+          window.jingYaCloudSync.incrementHeart(colorKey),
+          shouldIncrementDownload ? window.jingYaCloudSync.incrementDownload(ws.id) : Promise.resolve()
+        ]);
+      } else {
+        // Graceful local preview fallback when no cloud config is present
+        if (!appState.stats.hearts) {
+          appState.stats.hearts = { yellow: 0, pink: 0, skyblue: 0, purple: 0, gray: 0 };
+        }
+        appState.stats.hearts[colorKey] = (appState.stats.hearts[colorKey] || 0) + 1;
+        if (shouldIncrementDownload) {
+          ws.downloads = (ws.downloads || 0) + 1;
+        }
+        document.getElementById('modal-ws-downloads').textContent = (ws.downloads || 0).toLocaleString();
+        renderTop3Leaderboard();
+        renderWorksheetsGrid();
+        updateHeroAndFooterStats();
+      }
 
-      document.getElementById('modal-ws-downloads').textContent = (ws.downloads || 0).toLocaleString();
       document.getElementById('modal-files-status-badge').textContent = hasFiles
         ? `✨ 感謝你的 ${emoji} 愛心！已解鎖所有檔案`
         : `✨ 感謝你的 ${emoji} 愛心鼓勵！`;
       document.getElementById('modal-files-status-badge').className = 'text-xs font-bold text-[#2E6444]';
 
       renderModalWorksheetFiles(ws);
-      renderTop3Leaderboard();
-      renderWorksheetsGrid();
-      updateHeroAndFooterStats();
 
       if (hasFiles) {
         showToast(`${emoji} 謝謝你的鼓勵！愛心已飛進靖Ya收納罐，開始下載學習單 ✌🏻`);
@@ -2616,7 +2521,7 @@
     }
 
     // =========================================================================
-    // 10. TWO-LAYER ADMIN PASSWORD AUTH (LAYER 1: 0303, LAYER 2: 陳紹庭蘇靖文)
+    // 10. TWO-LAYER ADMIN PASSWORD AUTH (LAYER 1: 0303, LAYER 2: 黃色)
     // =========================================================================
     function normalizePasswordDigits(raw) {
       return String(raw ?? '')
@@ -2710,7 +2615,7 @@
       if (event && typeof event.preventDefault === 'function') event.preventDefault();
       const colorEl = document.getElementById('admin-color-input');
       const answer = String(colorEl ? colorEl.value : '').trim();
-      if (answer === '陳紹庭蘇靖文') {
+      if (answer === '黃色') {
         closeAdminPasswordModal(false);
         openAdminDashboard();
         showToast('✨ 兩層驗證通過，歡迎回來靖YA樂師後台 ✌🏻');
@@ -2862,11 +2767,11 @@
       const file = e.target.files && e.target.files[0];
       if (!file) return;
       const reader = new FileReader();
-      reader.onload = (ev) => {
-        uploadedCoverDataUrl = ev.target.result;
+      reader.onload = async (ev) => {
+        uploadedCoverDataUrl = await compressImageDataUrl(ev.target.result, 800, 0.78);
         renderWsCoverPresets();
         updateWsCoverPreviewUI();
-        showToast('已上傳自訂封面插圖！');
+        showToast('已上傳並最佳化自訂封面插圖！');
       };
       reader.readAsDataURL(file);
       e.target.value = '';
@@ -2987,11 +2892,13 @@
       }
 
       const finalFiles = wsFormHasAttachment ? [...pendingWsFiles] : [];
+      let targetWs = null;
+      let isNew = false;
 
       if (editId) {
         const idx = appState.worksheets.findIndex(w => w.id === editId);
         if (idx !== -1) {
-          appState.worksheets[idx] = {
+          targetWs = {
             ...appState.worksheets[idx],
             title,
             category,
@@ -3001,12 +2908,17 @@
             coverPreset: selectedCoverPreset,
             customCover: uploadedCoverDataUrl,
             isPublic: wsFormIsPublic,
-            files: finalFiles
+            files: finalFiles,
+            createdAt: appState.worksheets[idx].createdAt || Date.now()
           };
+          const ok = await persistWorksheet(targetWs);
+          if (!ok) return;
+          appState.worksheets[idx] = targetWs;
         }
-        showToast('✅ 學習單已更新並保存！');
+        showToast('✅ 學習單已更新並即時同步給所有訪客！');
       } else {
-        appState.worksheets.unshift({
+        isNew = true;
+        targetWs = {
           id: 'ws-' + Date.now(),
           title,
           category,
@@ -3017,12 +2929,15 @@
           customCover: uploadedCoverDataUrl,
           isPublic: wsFormIsPublic,
           downloads: 0,
-          files: finalFiles
-        });
-        showToast('🎉 新學習單已新增成功！');
+          files: finalFiles,
+          createdAt: Date.now()
+        };
+        const ok = await persistWorksheet(targetWs);
+        if (!ok) return;
+        appState.worksheets.unshift(targetWs);
+        showToast(isNew ? '🎉 新學習單已新增並同步！' : '✅ 已儲存！');
       }
 
-      await saveStateToIDB();
       resetWsEditorForm();
       renderAdminWsList();
       renderTop3Leaderboard();
@@ -3060,12 +2975,22 @@
       const ws = appState.worksheets.find(w => w.id === id);
       if (!ws) return;
       ws.isPublic = !ws.isPublic;
-      await saveStateToIDB();
+      await persistWorksheet(ws);
       renderAdminWsList();
       renderTop3Leaderboard();
       renderWorksheetsGrid();
       updateHeroAndFooterStats();
-      showToast(ws.isPublic ? `已設為「公開」` : `已設為「不公開」`);
+      showToast(ws.isPublic ? `已設為「公開」並同步` : `已設為「不公開」並同步`);
+    }
+
+    async function deleteWsItem(id) {
+      appState.worksheets = appState.worksheets.filter(w => w.id !== id);
+      await removeWorksheetFromCloud(id);
+      renderAdminWsList();
+      renderTop3Leaderboard();
+      renderWorksheetsGrid();
+      updateHeroAndFooterStats();
+      showToast('已刪除學習單並同步');
     }
 
     async function deleteWsItem(id) {
@@ -3167,13 +3092,17 @@
       }
       appState.taxonomy[key][idx] = nextVal;
 
+      const changedWorksheets = [];
       if (prevVal !== nextVal) {
         appState.worksheets.forEach(ws => {
-          if (key === 'categories' && ws.category === prevVal) ws.category = nextVal;
-          if (key === 'ages' && ws.age === prevVal) ws.age = nextVal;
-          if (key === 'tags' && Array.isArray(ws.tags)) {
+          let changed = false;
+          if (key === 'categories' && ws.category === prevVal) { ws.category = nextVal; changed = true; }
+          if (key === 'ages' && ws.age === prevVal) { ws.age = nextVal; changed = true; }
+          if (key === 'tags' && Array.isArray(ws.tags) && ws.tags.includes(prevVal)) {
             ws.tags = ws.tags.map(t => (t === prevVal ? nextVal : t));
+            changed = true;
           }
+          if (changed) changedWorksheets.push(ws);
         });
         if (key === 'categories' && activeCatFilter === prevVal) activeCatFilter = nextVal;
         if (key === 'ages' && activeAgeFilter === prevVal) activeAgeFilter = nextVal;
@@ -3181,14 +3110,17 @@
       }
 
       inlineEditingTax = { key: null, idx: null };
-      await saveStateToIDB();
+      await Promise.all([
+        persistConfig(),
+        ...changedWorksheets.map(ws => persistWorksheet(ws))
+      ]);
       renderAdminTaxonomyLists();
       renderWsFormSelectors(getSelectedFormTags());
       renderAdminWsList();
       renderWorksheetFilterPills();
       renderWorksheetsGrid();
       renderTop3Leaderboard();
-      showToast(`✅ 已改名為「${nextVal}」並同步更新！`);
+      showToast(`✅ 已改名為「${nextVal}」並即時同步！`);
     }
 
     async function addTaxItem(key, inputId) {
@@ -3197,7 +3129,7 @@
       if (!val) return;
       if (!appState.taxonomy[key].includes(val)) {
         appState.taxonomy[key].push(val);
-        await saveStateToIDB();
+        await persistConfig();
       }
       inp.value = '';
       renderAdminTaxonomyLists();
@@ -3213,7 +3145,7 @@
       }
       const removed = appState.taxonomy[key][idx];
       appState.taxonomy[key].splice(idx, 1);
-      await saveStateToIDB();
+      await persistConfig();
       renderAdminTaxonomyLists();
       renderWsFormSelectors(getSelectedFormTags());
       renderWorksheetFilterPills();
@@ -3256,26 +3188,32 @@
       const summary = document.getElementById('art-form-summary').value.trim();
       const content = document.getElementById('art-form-content').value.trim();
 
+      let targetArt = null;
       if (id) {
         const idx = appState.articles.findIndex(a => a.id === id);
-        if (idx !== -1) appState.articles[idx] = { ...appState.articles[idx], title, category, summary, content };
+        if (idx !== -1) {
+          targetArt = { ...appState.articles[idx], title, category, summary, content, createdAt: appState.articles[idx].createdAt || Date.now() };
+          appState.articles[idx] = targetArt;
+        }
       } else {
-        appState.articles.unshift({
+        targetArt = {
           id: 'art-' + Date.now(),
           title,
           category,
           summary,
           content,
           date: new Date().toISOString().slice(0, 10),
-          isPublic: true
-        });
+          isPublic: true,
+          createdAt: Date.now()
+        };
+        appState.articles.unshift(targetArt);
       }
-      await saveStateToIDB();
+      if (targetArt) await persistArticle(targetArt);
       resetArtEditorForm();
       renderAdminArtList();
       renderBlogArticles();
       updateHeroAndFooterStats();
-      showToast('📖 文章已儲存！');
+      showToast('📖 文章已儲存並即時同步！');
     }
 
     function editArtItem(id) {
@@ -3292,7 +3230,7 @@
       const art = appState.articles.find(a => a.id === id);
       if (!art) return;
       art.isPublic = !art.isPublic;
-      await saveStateToIDB();
+      await persistArticle(art);
       renderAdminArtList();
       renderBlogArticles();
       updateHeroAndFooterStats();
@@ -3300,7 +3238,7 @@
 
     async function deleteArtItem(id) {
       appState.articles = appState.articles.filter(a => a.id !== id);
-      await saveStateToIDB();
+      await removeArticleFromCloud(id);
       renderAdminArtList();
       renderBlogArticles();
       updateHeroAndFooterStats();
@@ -3322,7 +3260,7 @@
       if (!val) return;
       appState.quotes.unshift(val);
       inp.value = '';
-      await saveStateToIDB();
+      await persistConfig();
       renderAdminQuotesList();
       showToast('已新增加油鼓勵語錄 ✌🏻');
     }
@@ -3333,7 +3271,7 @@
         return;
       }
       appState.quotes.splice(idx, 1);
-      await saveStateToIDB();
+      await persistConfig();
       renderAdminQuotesList();
     }
 
@@ -3361,12 +3299,40 @@
       if (!file) return;
       const reader = new FileReader();
       reader.onload = async (ev) => {
-        appState.settings.customAvatarDataUrl = ev.target.result;
+        appState.settings.customAvatarDataUrl = await compressImageDataUrl(ev.target.result, 256, 0.85);
         applySiteSettingsToDOM();
-        await saveStateToIDB();
-        showToast('已更換自訂頭像！');
+        await persistConfig();
+        showToast('已更換並同步自訂頭像！');
       };
       reader.readAsDataURL(file);
+    }
+
+    async function resetDefaultAvatar() {
+      appState.settings.customAvatarDataUrl = '';
+      applySiteSettingsToDOM();
+      await persistConfig();
+      showToast('已恢復預設圖標 ✌🏻');
+    }
+
+    async function saveAllSiteSettings() {
+      const s = appState.settings;
+      s.brandTitle = document.getElementById('cfg-brand-title').value.trim() || '靖YA樂師';
+      s.brandSubtitle = document.getElementById('cfg-brand-subtitle').value.trim();
+      s.heroTag = document.getElementById('cfg-hero-tag').value.trim();
+      s.igHandle = document.getElementById('cfg-ig-handle').value.trim();
+      s.igUrl = document.getElementById('cfg-ig-url').value.trim() || 'https://www.instagram.com/ging.ya/';
+      s.heroTitle = document.getElementById('cfg-hero-title').value.trim();
+      s.heroIntro = document.getElementById('cfg-hero-intro').value.trim();
+      s.copyrightText = document.getElementById('cfg-copyright-text').value;
+      s.bgColor = document.getElementById('cfg-bg-color').value;
+      s.primaryColor = document.getElementById('cfg-primary-color').value;
+      s.accentColor = document.getElementById('cfg-accent-color').value;
+      s.fontFamily = document.getElementById('cfg-font-family').value;
+      s.fontSize = parseInt(document.getElementById('cfg-font-size-slider').value, 10) || 16;
+
+      applySiteSettingsToDOM();
+      await persistConfig();
+      showToast('✨ 外觀配色、字體與表頭設定已即時同步！');
     }
 
     async function resetDefaultAvatar() {
@@ -3417,7 +3383,9 @@
             return;
           }
           appState = parsed;
-          await saveStateToIDB();
+          if (isCloudReady()) {
+            await window.jingYaCloudSync.pushFullState(appState);
+          }
           applySiteSettingsToDOM();
           renderKawaiiHeartJar(false);
           renderTop3Leaderboard();
@@ -3426,7 +3394,7 @@
           renderBlogArticles();
           updateHeroAndFooterStats();
           fillSettingsInputs();
-          showToast('🎉 已成功還原所有資料與學習單！');
+          showToast('🎉 已成功還原並同步所有資料與學習單！');
         } catch (_) {
           showToast('⚠️ 讀取備份檔失敗');
         }
@@ -3493,6 +3461,454 @@
     function escapeAttr(str) {
       return String(str ?? '').replace(/'/g, "\\'").replace(/"/g, '&quot;');
     }
+  </script>
+
+  <!-- ===================================================================== -->
+  <!-- REAL-TIME SHARED CLOUD SYNC MODULE                                    -->
+  <!-- ===================================================================== -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import {
+      getFirestore,
+      doc,
+      getDoc,
+      setDoc,
+      deleteDoc,
+      onSnapshot,
+      collection,
+      increment,
+      runTransaction
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+    const rawConfig = typeof __firebase_config !== 'undefined' ? __firebase_config : null;
+    const firebaseConfig = rawConfig
+      ? (typeof rawConfig === 'string' ? JSON.parse(rawConfig) : rawConfig)
+      : null;
+
+    let app = null;
+    let auth = null;
+    let db = null;
+    let currentUser = null;
+    let initPromise = null;
+    let visitCounted = false;
+    let hasLoadedInitialStats = false;
+    const cloudDownloadsMap = {};
+
+    function getPublicDocRef(colName, docId) {
+      return doc(db, 'artifacts', appId, 'public', 'data', colName, docId);
+    }
+
+    function getPublicColRef(colName) {
+      return collection(db, 'artifacts', appId, 'public', 'data', colName);
+    }
+
+    async function authenticateUser() {
+      if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+        try {
+          const cred = await signInWithCustomToken(auth, __initial_auth_token);
+          return cred.user;
+        } catch (err) {
+          console.warn('Custom token sign-in failed, falling back to anonymous:', err);
+        }
+      }
+      const cred = await signInAnonymously(auth);
+      return cred.user;
+    }
+
+    async function seedAndCountVisit() {
+      if (!currentUser || visitCounted) return;
+      visitCounted = true;
+
+      const seed = window.JINGYA_INITIAL_SEED || appState;
+      const statsDocRef = getPublicDocRef('stats', 'global');
+      const configDocRef = getPublicDocRef('siteConfig', 'main');
+
+      // Atomically seed initial stats on first load or increment visit count by 1
+      await runTransaction(db, async (tx) => {
+        const snap = await tx.get(statsDocRef);
+        if (!snap.exists()) {
+          tx.set(statsDocRef, {
+            visits: (Number(seed.stats?.visits) || 0) + 1,
+            hearts: {
+              yellow: Number(seed.stats?.hearts?.yellow) || 0,
+              pink: Number(seed.stats?.hearts?.pink) || 0,
+              skyblue: Number(seed.stats?.hearts?.skyblue) || 0,
+              purple: Number(seed.stats?.hearts?.purple) || 0,
+              gray: Number(seed.stats?.hearts?.gray) || 0
+            },
+            updatedAt: Date.now()
+          });
+        } else {
+          tx.update(statsDocRef, {
+            visits: increment(1),
+            updatedAt: Date.now()
+          });
+        }
+      });
+
+      // Atomically decide whether to seed starter content (only once ever)
+      let shouldSeedContent = false;
+      await runTransaction(db, async (tx) => {
+        const cfgSnap = await tx.get(configDocRef);
+        if (!cfgSnap.exists()) {
+          shouldSeedContent = true;
+          tx.set(configDocRef, {
+            settings: seed.settings,
+            taxonomy: seed.taxonomy,
+            quotes: seed.quotes,
+            updatedAt: Date.now()
+          });
+        }
+      });
+
+      if (shouldSeedContent) {
+        const baseTime = Date.now();
+        await Promise.all([
+          ...(seed.worksheets || []).map((ws, idx) => {
+            const { downloads, ...meta } = ws;
+            return Promise.all([
+              setDoc(getPublicDocRef('worksheets', ws.id), { ...meta, createdAt: baseTime - idx * 1000 }),
+              setDoc(getPublicDocRef('worksheetDownloads', ws.id), { count: Number(downloads) || 0 })
+            ]);
+          }),
+          ...(seed.articles || []).map((art, idx) =>
+            setDoc(getPublicDocRef('articles', art.id), { ...art, createdAt: baseTime - idx * 1000 })
+          )
+        ]);
+      }
+    }
+
+    function applyCloudDownloadsToState() {
+      if (!Array.isArray(appState.worksheets)) return;
+      appState.worksheets.forEach((ws) => {
+        if (Object.prototype.hasOwnProperty.call(cloudDownloadsMap, ws.id)) {
+          ws.downloads = Number(cloudDownloadsMap[ws.id]) || 0;
+        }
+      });
+    }
+
+    function attachRealtimeListeners() {
+      if (!currentUser) return;
+
+      // 1. Real-time Visit Count & 5-Color Heart Jar Listener
+      onSnapshot(
+        getPublicDocRef('stats', 'global'),
+        (snap) => {
+          if (!snap.exists()) return;
+          const data = snap.data() || {};
+          const prevH = appState.stats?.hearts || {};
+          const prevTotal =
+            (prevH.yellow || 0) + (prevH.pink || 0) + (prevH.skyblue || 0) + (prevH.purple || 0) + (prevH.gray || 0);
+
+          const nextH = {
+            yellow: Number(data.hearts?.yellow) || 0,
+            pink: Number(data.hearts?.pink) || 0,
+            skyblue: Number(data.hearts?.skyblue) || 0,
+            purple: Number(data.hearts?.purple) || 0,
+            gray: Number(data.hearts?.gray) || 0
+          };
+          const nextTotal =
+            nextH.yellow + nextH.pink + nextH.skyblue + nextH.purple + nextH.gray;
+
+          appState.stats = {
+            visits: Number(data.visits) || 0,
+            hearts: nextH
+          };
+
+          const shouldRemoteCelebrate =
+            hasLoadedInitialStats &&
+            nextTotal > prevTotal &&
+            Date.now() - lastLocalHeartTimestamp > 1800;
+
+          hasLoadedInitialStats = true;
+          renderKawaiiHeartJar(shouldRemoteCelebrate);
+          updateHeroAndFooterStats();
+        },
+        (err) => {
+          console.error('Stats sync listener error:', err);
+          updateSyncBadgeUI('error', '⚠️ 統計數據即時同步暫時中斷，請稍後重新整理');
+        }
+      );
+
+      // 2. Real-time Per-Worksheet Download Counter Listener
+      onSnapshot(
+        getPublicColRef('worksheetDownloads'),
+        (snap) => {
+          snap.docChanges().forEach((change) => {
+            if (change.type === 'removed') {
+              delete cloudDownloadsMap[change.doc.id];
+            } else {
+              cloudDownloadsMap[change.doc.id] = Number(change.doc.data()?.count) || 0;
+            }
+          });
+          applyCloudDownloadsToState();
+          renderTop3Leaderboard();
+          renderWorksheetsGrid();
+          updateHeroAndFooterStats();
+          updateOpenWorksheetModalStats();
+          refreshAdminListsIfOpen();
+        },
+        (err) => {
+          console.error('Download counter listener error:', err);
+        }
+      );
+
+      // 3. Real-time Site Config Listener (Settings, Taxonomy, Quotes)
+      onSnapshot(
+        getPublicDocRef('siteConfig', 'main'),
+        (snap) => {
+          if (!snap.exists()) return;
+          const data = snap.data() || {};
+          if (data.settings) appState.settings = { ...appState.settings, ...data.settings };
+          if (data.taxonomy) appState.taxonomy = { ...appState.taxonomy, ...data.taxonomy };
+          if (Array.isArray(data.quotes)) appState.quotes = data.quotes;
+          applySiteSettingsToDOM();
+          renderWorksheetFilterPills();
+          refreshAdminListsIfOpen();
+        },
+        (err) => {
+          console.error('Site config listener error:', err);
+        }
+      );
+
+      // 4. Real-time Worksheets Metadata Listener (Sorted in JS, No orderBy)
+      onSnapshot(
+        getPublicColRef('worksheets'),
+        (snap) => {
+          const list = [];
+          snap.forEach((docSnap) => {
+            const data = docSnap.data() || {};
+            list.push({
+              ...data,
+              id: docSnap.id,
+              downloads: Object.prototype.hasOwnProperty.call(cloudDownloadsMap, docSnap.id)
+                ? Number(cloudDownloadsMap[docSnap.id]) || 0
+                : 0
+            });
+          });
+          list.sort((a, b) => (Number(b.createdAt) || 0) - (Number(a.createdAt) || 0));
+          appState.worksheets = list;
+          renderTop3Leaderboard();
+          renderWorksheetsGrid();
+          updateHeroAndFooterStats();
+          updateOpenWorksheetModalStats();
+          refreshAdminListsIfOpen();
+        },
+        (err) => {
+          console.error('Worksheets listener error:', err);
+        }
+      );
+
+      // 5. Real-time Articles Listener (Sorted in JS, No orderBy)
+      onSnapshot(
+        getPublicColRef('articles'),
+        (snap) => {
+          const list = [];
+          snap.forEach((docSnap) => {
+            list.push({ ...(docSnap.data() || {}), id: docSnap.id });
+          });
+          list.sort((a, b) => (Number(b.createdAt) || 0) - (Number(a.createdAt) || 0));
+          appState.articles = list;
+          renderBlogArticles();
+          refreshAdminListsIfOpen();
+        },
+        (err) => {
+          console.error('Articles listener error:', err);
+        }
+      );
+    }
+
+    const cloudSyncBridge = {
+      isReady() {
+        return Boolean(db && currentUser);
+      },
+
+      async init() {
+        if (initPromise) return initPromise;
+        initPromise = (async () => {
+          if (!firebaseConfig) {
+            updateSyncBadgeUI('offline', '目前為本機預覽模式（開啟正式分享網址後將自動啟用即時同步）');
+            return false;
+          }
+          try {
+            updateSyncBadgeUI('connecting', '正在連線至雲端即時同步...');
+            app = initializeApp(firebaseConfig);
+            auth = getAuth(app);
+            db = getFirestore(app);
+
+            // Mandatory: authenticate BEFORE any database query or listener
+            currentUser = await authenticateUser();
+            if (!currentUser) {
+              updateSyncBadgeUI('error', '⚠️ 無法建立匿名連線，暫以本機模式顯示');
+              return false;
+            }
+
+            await seedAndCountVisit();
+            attachRealtimeListeners();
+            updateSyncBadgeUI('live', '✅ 已連線即時雲端同步：所有訪客的瀏覽人次、下載次數與愛心數皆即時更新');
+            return true;
+          } catch (err) {
+            console.error('Cloud sync init error:', err);
+            updateSyncBadgeUI('error', '⚠️ 雲端同步連線失敗，暫時顯示預設資料');
+            return false;
+          }
+        })();
+        return initPromise;
+      },
+
+      async incrementHeart(colorKey) {
+        if (!currentUser) return false;
+        const allowed = ['yellow', 'pink', 'skyblue', 'purple', 'gray'];
+        if (!allowed.includes(colorKey)) return false;
+        try {
+          await setDoc(
+            getPublicDocRef('stats', 'global'),
+            { hearts: { [colorKey]: increment(1) }, updatedAt: Date.now() },
+            { merge: true }
+          );
+          return true;
+        } catch (err) {
+          console.error('Increment heart failed:', err);
+          return false;
+        }
+      },
+
+      async incrementDownload(wsId) {
+        if (!currentUser || !wsId) return false;
+        try {
+          await setDoc(
+            getPublicDocRef('worksheetDownloads', wsId),
+            { count: increment(1) },
+            { merge: true }
+          );
+          return true;
+        } catch (err) {
+          console.error('Increment download failed:', err);
+          return false;
+        }
+      },
+
+      async saveConfig(configObj) {
+        if (!currentUser) return false;
+        try {
+          await setDoc(
+            getPublicDocRef('siteConfig', 'main'),
+            { ...configObj, updatedAt: Date.now() },
+            { merge: true }
+          );
+          return true;
+        } catch (err) {
+          console.error('Save config failed:', err);
+          showToast('⚠️ 雲端儲存設定失敗，請稍後再試');
+          return false;
+        }
+      },
+
+      async saveWorksheet(wsMeta, initialDownloads) {
+        if (!currentUser || !wsMeta || !wsMeta.id) return false;
+        try {
+          await setDoc(getPublicDocRef('worksheets', wsMeta.id), wsMeta);
+          if (typeof initialDownloads === 'number') {
+            const dlRef = getPublicDocRef('worksheetDownloads', wsMeta.id);
+            const dlSnap = await getDoc(dlRef);
+            if (!dlSnap.exists()) {
+              await setDoc(dlRef, { count: initialDownloads });
+            }
+          }
+          return true;
+        } catch (err) {
+          console.error('Save worksheet failed:', err);
+          showToast('⚠️ 學習單同步失敗（請確認附件大小未超過 650KB）');
+          return false;
+        }
+      },
+
+      async deleteWorksheet(wsId) {
+        if (!currentUser || !wsId) return false;
+        try {
+          await Promise.all([
+            deleteDoc(getPublicDocRef('worksheets', wsId)),
+            deleteDoc(getPublicDocRef('worksheetDownloads', wsId))
+          ]);
+          return true;
+        } catch (err) {
+          console.error('Delete worksheet failed:', err);
+          return false;
+        }
+      },
+
+      async saveArticle(art) {
+        if (!currentUser || !art || !art.id) return false;
+        try {
+          await setDoc(getPublicDocRef('articles', art.id), art);
+          return true;
+        } catch (err) {
+          console.error('Save article failed:', err);
+          showToast('⚠️ 文章同步失敗，請稍後再試');
+          return false;
+        }
+      },
+
+      async deleteArticle(artId) {
+        if (!currentUser || !artId) return false;
+        try {
+          await deleteDoc(getPublicDocRef('articles', artId));
+          return true;
+        } catch (err) {
+          console.error('Delete article failed:', err);
+          return false;
+        }
+      },
+
+      async pushFullState(stateObj) {
+        if (!currentUser || !stateObj) return false;
+        try {
+          await setDoc(getPublicDocRef('siteConfig', 'main'), {
+            settings: stateObj.settings,
+            taxonomy: stateObj.taxonomy,
+            quotes: stateObj.quotes,
+            updatedAt: Date.now()
+          });
+          if (stateObj.stats) {
+            await setDoc(getPublicDocRef('stats', 'global'), {
+              visits: Number(stateObj.stats.visits) || 0,
+              hearts: {
+                yellow: Number(stateObj.stats.hearts?.yellow) || 0,
+                pink: Number(stateObj.stats.hearts?.pink) || 0,
+                skyblue: Number(stateObj.stats.hearts?.skyblue) || 0,
+                purple: Number(stateObj.stats.hearts?.purple) || 0,
+                gray: Number(stateObj.stats.hearts?.gray) || 0
+              },
+              updatedAt: Date.now()
+            });
+          }
+          const baseTime = Date.now();
+          await Promise.all([
+            ...(stateObj.worksheets || []).map((ws, idx) => {
+              const { downloads, ...meta } = ws;
+              if (getJsonByteSize(meta) > 920000) return Promise.resolve();
+              return Promise.all([
+                setDoc(getPublicDocRef('worksheets', ws.id), { ...meta, createdAt: meta.createdAt || (baseTime - idx * 1000) }),
+                setDoc(getPublicDocRef('worksheetDownloads', ws.id), { count: Number(downloads) || 0 })
+              ]);
+            }),
+            ...(stateObj.articles || []).map((art, idx) =>
+              setDoc(getPublicDocRef('articles', art.id), { ...art, createdAt: art.createdAt || (baseTime - idx * 1000) })
+            )
+          ]);
+          return true;
+        } catch (err) {
+          console.error('Push full state failed:', err);
+          showToast('⚠️ 還原備份至雲端時發生錯誤');
+          return false;
+        }
+      }
+    };
+
+    window.jingYaCloudSync = cloudSyncBridge;
+    cloudSyncBridge.init();
   </script>
 </body>
 </html>
