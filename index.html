@@ -822,7 +822,7 @@
   </div>
 
   <!-- ===================================================================== -->
-  <!-- 11. TWO-LAYER ADMIN PASSWORD MODAL (LAYER 1: 0303, LAYER 2: 黃色)     -->
+  <!-- 11. TWO-LAYER ADMIN PASSWORD MODAL (LAYER 1: 0303, LAYER 2: 陳紹庭蘇靖文)     -->
   <!-- ===================================================================== -->
   <div
     id="admin-password-modal"
@@ -871,7 +871,7 @@
         </div>
       </div>
 
-      <!-- Layer 2: Security Question (最喜歡的顏色 -> 黃色) -->
+      <!-- Layer 2: Security Question (最喜歡的顏色 -> 陳紹庭蘇靖文) -->
       <div id="admin-step-2-box" class="hidden mt-2 space-y-3">
         <div class="bg-[#FFFDF7] border border-[#EED98B] rounded-2xl px-4 py-2.5">
           <p class="text-xs text-[#7D6B5D]">安全提問驗證</p>
@@ -2616,7 +2616,7 @@
     }
 
     // =========================================================================
-    // 10. TWO-LAYER ADMIN PASSWORD AUTH (LAYER 1: 0303, LAYER 2: 黃色)
+    // 10. TWO-LAYER ADMIN PASSWORD AUTH (LAYER 1: 0303, LAYER 2: 陳紹庭蘇靖文)
     // =========================================================================
     function normalizePasswordDigits(raw) {
       return String(raw ?? '')
@@ -2710,7 +2710,7 @@
       if (event && typeof event.preventDefault === 'function') event.preventDefault();
       const colorEl = document.getElementById('admin-color-input');
       const answer = String(colorEl ? colorEl.value : '').trim();
-      if (answer === '黃色') {
+      if (answer === '陳紹庭蘇靖文') {
         closeAdminPasswordModal(false);
         openAdminDashboard();
         showToast('✨ 兩層驗證通過，歡迎回來靖YA樂師後台 ✌🏻');
