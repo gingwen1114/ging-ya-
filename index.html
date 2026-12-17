@@ -1014,7 +1014,7 @@
   </div>
 
   <!-- ===================================================================== -->
-  <!-- 11. TWO-LAYER ADMIN PASSWORD MODAL (LAYER 1: 0303, LAYER 2:蘇靖文)     -->
+  <!-- 11. TWO-LAYER ADMIN PASSWORD MODAL (LAYER 1: 0303, LAYER 2:陳紹庭蘇靖文)     -->
   <!-- ===================================================================== -->
   <div id="admin-password-modal" class="fixed inset-0 z-[9999] flex items-center justify-center p-4 bg-[#4A3B32]/60 backdrop-blur-xs hidden">
     <div class="modal-card-steady w-full max-w-sm warm-surface rounded-3xl p-6 sm:p-7 text-center border-2 border-[#E5D9CA] relative z-10">
@@ -1041,7 +1041,7 @@
         </div>
       </div>
 
-      <!-- Layer 2: Security Question (最喜歡的顏色 -> 蘇靖文) -->
+      <!-- Layer 2: Security Question (最喜歡的顏色 -> 陳紹庭蘇靖文) -->
       <div id="admin-step-2-box" class="mt-2 space-y-3 hidden">
         <div class="bg-[#FFFDF7] border border-[#EED98B] rounded-2xl px-4 py-2.5">
           <p class="text-xs text-[#7D6B5D]">安全提問驗證</p>
@@ -2868,7 +2868,7 @@
     }
 
     // =========================================================================
-    // 10. TWO-LAYER PASSWORD-PROTECTED ADMIN BACKEND (LAYER 1: 0303, LAYER 2: 蘇靖文)
+    // 10. TWO-LAYER PASSWORD-PROTECTED ADMIN BACKEND (LAYER 1: 0303, LAYER 2: 陳紹庭蘇靖文)
     // =========================================================================
     function resetAdminAuthToStep1() {
       const iconEl = document.getElementById('admin-step-icon');
@@ -2945,7 +2945,7 @@
       if (event && typeof event.preventDefault === 'function') event.preventDefault();
       const colorEl = document.getElementById('admin-color-input');
       const answer = String(colorEl ? colorEl.value : '').trim();
-      if (answer === '蘇靖文') {
+      if (answer === '陳紹庭蘇靖文') {
         closeAdminPasswordModal(false);
         openAdminDashboard();
         showToast('✨ 兩層驗證通過，歡迎回來靖YA樂師後台 ✌🏻');
