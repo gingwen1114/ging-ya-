@@ -1286,7 +1286,7 @@ https://drive.google.com/drive/folders/1oq59MgYSYNivgyaVm8ZuOjfKNM5rw2wR?usp=sha
         <!-- Step 1: Give 1 Heart to Unlock Download -->
         <div id="modal-heart-gate-box" class="rounded-2xl p-4 sm:p-5 bg-gradient-to-br from-[#FFFDF7] to-[#FDF2C5]/75 border-2 border-[#EED98B] text-center space-y-3">
           <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white text-xs font-bold text-[#B85A2A] border border-[#EED98B]">
-            💖 送一顆愛心給靖Ya樂師鼓勵，即可解鎖下載！
+            💖 送一顆愛心給靖Ya樂師鼓勵，即可解鎖下載或雲端連結！
           </div>
           <p class="text-xs sm:text-sm text-[#5C4B3E]">
             請點選一顆代表你今天心情的愛心，它會飛進右上角的「靖Ya愛心收納罐」喔 ✌🏻
@@ -1311,10 +1311,10 @@ https://drive.google.com/drive/folders/1oq59MgYSYNivgyaVm8ZuOjfKNM5rw2wR?usp=sha
           </div>
         </div>
 
-        <!-- Step 2: Files List (Unlocked after gifting a heart) -->
+        <!-- Step 2: Files / Cloud Links (Unlocked after gifting a heart) -->
         <div id="modal-files-section" class="space-y-2">
           <div class="flex items-center justify-between">
-            <span class="text-xs font-bold text-[#4A3B32]">📎 學習單可下載檔案清單</span>
+            <span id="modal-files-section-title" class="text-xs font-bold text-[#4A3B32]">📎 學習單可下載檔案清單</span>
             <span id="modal-files-status-badge" class="text-xs font-bold text-[#B85A2A]">🔒 請先點選上方愛心解鎖</span>
           </div>
           <div id="modal-ws-files-list" class="space-y-2"></div>
@@ -1605,7 +1605,8 @@ https://drive.google.com/drive/folders/1oq59MgYSYNivgyaVm8ZuOjfKNM5rw2wR?usp=sha
                   </label>
                   <select id="ws-form-attachment-mode" onchange="setWsAttachmentMode(this.value)" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#D8C8B6] text-sm font-bold text-[#4A3B32]">
                     <option value="upload">上傳附件（提供檔案下載）</option>
-                    <option value="none">不上傳附件（僅呈現封面與內容介紹）</option>
+                    <option value="link">不上傳附件，改用 Google 雲端／教學連結</option>
+                    <option value="none">不提供附件或連結（僅呈現內容介紹）</option>
                   </select>
                 </div>
 
@@ -1617,8 +1618,27 @@ https://drive.google.com/drive/folders/1oq59MgYSYNivgyaVm8ZuOjfKNM5rw2wR?usp=sha
                   <div id="ws-form-files-list" class="mt-3 space-y-1.5"><p class="text-xs text-[#7D6B5D]">尚未附加檔案（可一次選取多個檔案）。</p></div>
                 </div>
 
+                <div id="ws-cloud-link-panel" class="hidden space-y-3">
+                  <div>
+                    <label class="block text-xs font-bold text-[#4A3B32] mb-1">
+                      🔗 新增 Google 雲端或其他教學連結
+                    </label>
+                    <p class="text-[0.72rem] text-[#7D6B5D] leading-relaxed mb-2">
+                      可加入 Google Drive、Wordwall 或其他 https 網址；使用者送出一顆愛心後才會看到並開啟連結。
+                    </p>
+                    <div class="grid grid-cols-1 sm:grid-cols-[0.8fr_1.5fr_auto] gap-2">
+                      <input id="ws-link-label" type="text" placeholder="連結名稱，例如：教材下載連結" class="w-full px-3 py-2.5 rounded-xl bg-white border border-[#D8C8B6] text-xs focus:outline-none focus:border-[#D97B4C]">
+                      <input id="ws-link-url" type="url" inputmode="url" placeholder="https://drive.google.com/..." class="w-full px-3 py-2.5 rounded-xl bg-white border border-[#D8C8B6] text-xs focus:outline-none focus:border-[#D97B4C]">
+                      <button type="button" onclick="addWsCloudLink()" class="btn-terracotta px-4 py-2.5 rounded-xl text-xs font-bold cursor-pointer">＋ 新增連結</button>
+                    </div>
+                  </div>
+                  <div id="ws-form-links-list" class="space-y-1.5">
+                    <p class="text-xs text-[#7D6B5D]">尚未新增雲端或教學連結。</p>
+                  </div>
+                </div>
+
                 <div id="ws-no-attachment-note" class="hidden rounded-xl bg-white border border-[#E5D9CA] px-3.5 py-3 text-xs text-[#7D6B5D] leading-relaxed">
-                  📝 此學習單將只顯示封面、內容說明與標籤，不會顯示愛心解鎖或下載按鈕。若正在編輯既有項目，儲存後會移除原附件。
+                  📝 此學習單將只顯示封面、內容說明與標籤，不會顯示愛心解鎖、下載或連結按鈕。若正在編輯既有項目，儲存後會移除原附件與連結。
                 </div>
               </div>
 
@@ -2444,6 +2464,7 @@ https://drive.google.com/drive/folders/1oq59MgYSYNivgyaVm8ZuOjfKNM5rw2wR?usp=sha
     let selectedCoverPreset = 'cover-emotion';
     let uploadedCoverDataUrl = '';
     let pendingWsFiles = [];
+    let pendingWsLinks = [];
     let wsFormIsPublic = true;
     let wsFormAttachmentMode = 'upload';
     let inlineEditingTax = { key: null, idx: null };
@@ -2858,12 +2879,28 @@ https://drive.google.com/drive/folders/1oq59MgYSYNivgyaVm8ZuOjfKNM5rw2wR?usp=sha
       return `<div class="ws-card-cover-zoom w-full h-full">${preset.svg}</div>`;
     }
 
+    function getWorksheetResourceMeta(ws) {
+      const files = Array.isArray(ws.files) ? ws.files : [];
+      const links = Array.isArray(ws.links)
+        ? ws.links.filter(link => link && normalizeExternalUrl(link.url))
+        : [];
+      const hasFiles = files.length > 0;
+      const hasLinks = !hasFiles && links.length > 0;
+      return {
+        files,
+        links,
+        hasFiles,
+        hasLinks,
+        hasResource: hasFiles || hasLinks
+      };
+    }
+
     function renderTop3Leaderboard() {
       const grid = document.getElementById('top3-leaderboard-grid');
       if (!grid) return;
 
       const publicWs = (appState.worksheets || [])
-        .filter(w => w.isPublic && (w.files || []).length > 0)
+        .filter(w => w.isPublic && getWorksheetResourceMeta(w).hasResource)
         .sort((a, b) => (b.downloads || 0) - (a.downloads || 0))
         .slice(0, 3);
 
@@ -2880,6 +2917,7 @@ https://drive.google.com/drive/folders/1oq59MgYSYNivgyaVm8ZuOjfKNM5rw2wR?usp=sha
 
       grid.innerHTML = publicWs.map((ws, idx) => {
         const m = medals[idx];
+        const resource = getWorksheetResourceMeta(ws);
         return `
           <div
             onclick="openWorksheetModal('${ws.id}')"
@@ -2891,7 +2929,7 @@ https://drive.google.com/drive/folders/1oq59MgYSYNivgyaVm8ZuOjfKNM5rw2wR?usp=sha
                   ${m.badge}
                 </span>
                 <span class="text-xs font-bold text-[#D97B4C]">
-                  📥 ${(ws.downloads || 0).toLocaleString()} 次下載
+                  ${resource.hasFiles ? '📥' : '🔗'} ${(ws.downloads || 0).toLocaleString()} 次${resource.hasFiles ? '下載' : '取得'}
                 </span>
               </div>
 
@@ -2910,8 +2948,8 @@ https://drive.google.com/drive/folders/1oq59MgYSYNivgyaVm8ZuOjfKNM5rw2wR?usp=sha
             </div>
 
             <div class="pt-2 border-t border-[#EFE5D8] flex items-center justify-between text-xs font-bold text-[#7D6B5D]">
-              <span>內含 ${(ws.files || []).length} 個檔案</span>
-              <span class="text-[#D97B4C] group-hover:translate-x-1 transition">前往下載 →</span>
+              <span>${resource.hasFiles ? `內含 ${resource.files.length} 個檔案` : `內含 ${resource.links.length} 個雲端連結`}</span>
+              <span class="text-[#D97B4C] group-hover:translate-x-1 transition">${resource.hasFiles ? '前往下載 →' : '取得連結 →'}</span>
             </div>
           </div>
         `;
@@ -3008,7 +3046,9 @@ https://drive.google.com/drive/folders/1oq59MgYSYNivgyaVm8ZuOjfKNM5rw2wR?usp=sha
         return;
       }
 
-      grid.innerHTML = filtered.map(ws => `
+      grid.innerHTML = filtered.map(ws => {
+        const resource = getWorksheetResourceMeta(ws);
+        return `
         <article
           onclick="openWorksheetModal('${ws.id}')"
           class="group cursor-pointer warm-surface rounded-3xl overflow-hidden flex flex-col justify-between"
@@ -3023,7 +3063,7 @@ https://drive.google.com/drive/folders/1oq59MgYSYNivgyaVm8ZuOjfKNM5rw2wR?usp=sha
                 </span>
               </div>
               <div class="absolute bottom-2.5 right-2.5 px-2.5 py-0.5 rounded-full text-[0.72rem] font-bold bg-[#4A3B32]/85 text-white">
-                ${(ws.files || []).length > 0 ? `📥 ${(ws.downloads || 0).toLocaleString()} 次` : '📝 內容介紹'}
+                ${resource.hasResource ? `📥 ${(ws.downloads || 0).toLocaleString()} 次` : '📝 內容介紹'}
               </div>
             </div>
 
@@ -3034,7 +3074,7 @@ https://drive.google.com/drive/folders/1oq59MgYSYNivgyaVm8ZuOjfKNM5rw2wR?usp=sha
                   ${escapeHtml(ws.age)}
                 </span>
                 <span class="text-xs text-[#7D6B5D]">
-                  ${(ws.files || []).length > 0 ? `📎 ${(ws.files || []).length} 個檔案` : '📝 無附件'}
+                  ${resource.hasFiles ? `📎 ${resource.files.length} 個檔案` : resource.hasLinks ? `🔗 ${resource.links.length} 個雲端連結` : '📝 無附件或連結'}
                 </span>
               </div>
 
@@ -3061,11 +3101,12 @@ https://drive.google.com/drive/folders/1oq59MgYSYNivgyaVm8ZuOjfKNM5rw2wR?usp=sha
               type="button"
               class="w-full btn-terracotta py-2.5 rounded-2xl text-xs sm:text-sm font-bold flex items-center justify-center gap-1.5 cursor-pointer"
             >
-              <span>${(ws.files || []).length > 0 ? '💖 送愛心並下載學習單' : '📝 查看學習單介紹'}</span>
+              <span>${resource.hasFiles ? '💖 送愛心並下載學習單' : resource.hasLinks ? '💖 送愛心並取得連結' : '📝 查看學習單介紹'}</span>
             </button>
           </div>
         </article>
-      `).join('');
+      `;
+      }).join('');
     }
 
     // =========================================================================
@@ -3077,7 +3118,7 @@ https://drive.google.com/drive/folders/1oq59MgYSYNivgyaVm8ZuOjfKNM5rw2wR?usp=sha
 
       currentModalWsId = wsId;
       isDownloadUnlocked = false;
-      const hasFiles = (ws.files || []).length > 0;
+      const resource = getWorksheetResourceMeta(ws);
 
       document.getElementById('modal-ws-cat').textContent = ws.category;
       document.getElementById('modal-ws-age').textContent = ws.age;
@@ -3085,9 +3126,11 @@ https://drive.google.com/drive/folders/1oq59MgYSYNivgyaVm8ZuOjfKNM5rw2wR?usp=sha
       document.getElementById('modal-ws-title').textContent = ws.title;
       const downloadSummary = document.getElementById('modal-ws-download-summary');
       if (downloadSummary) {
-        downloadSummary.innerHTML = hasFiles
+        downloadSummary.innerHTML = resource.hasFiles
           ? `📥 累計已被下載 <strong id="modal-ws-downloads" class="text-[#D97B4C]">${(ws.downloads || 0).toLocaleString()}</strong> 次`
-          : '📝 此項目目前僅提供內容介紹，沒有下載附件';
+          : resource.hasLinks
+            ? `🔗 累計已取得連結 <strong id="modal-ws-downloads" class="text-[#D97B4C]">${(ws.downloads || 0).toLocaleString()}</strong> 次`
+            : '📝 此項目目前僅提供內容介紹，沒有附件或雲端連結';
       }
       document.getElementById('modal-ws-desc').textContent = ws.description;
       document.getElementById('modal-ws-cat-explain').textContent =
@@ -3100,12 +3143,20 @@ https://drive.google.com/drive/folders/1oq59MgYSYNivgyaVm8ZuOjfKNM5rw2wR?usp=sha
 
       const heartGate = document.getElementById('modal-heart-gate-box');
       const filesSection = document.getElementById('modal-files-section');
+      const filesSectionTitle = document.getElementById('modal-files-section-title');
       const statusBadge = document.getElementById('modal-files-status-badge');
-      if (heartGate) heartGate.classList.toggle('hidden', !hasFiles);
-      if (filesSection) filesSection.classList.toggle('hidden', !hasFiles);
+      if (heartGate) heartGate.classList.toggle('hidden', !resource.hasResource);
+      if (filesSection) filesSection.classList.toggle('hidden', !resource.hasResource);
+      if (filesSectionTitle) {
+        filesSectionTitle.textContent = resource.hasFiles
+          ? '📎 學習單可下載檔案清單'
+          : resource.hasLinks
+            ? '🔗 學習單雲端／教學連結'
+            : '📝 學習單內容介紹';
+      }
       if (statusBadge) {
-        statusBadge.textContent = hasFiles ? '🔒 請先點選上方愛心解鎖' : '📝 無附件';
-        statusBadge.className = hasFiles
+        statusBadge.textContent = resource.hasResource ? '🔒 請先點選上方愛心解鎖' : '📝 無附件或連結';
+        statusBadge.className = resource.hasResource
           ? 'text-xs font-bold text-[#B85A2A]'
           : 'text-xs font-bold text-[#7D6B5D]';
       }
@@ -3121,13 +3172,39 @@ https://drive.google.com/drive/folders/1oq59MgYSYNivgyaVm8ZuOjfKNM5rw2wR?usp=sha
 
     function renderModalWorksheetFiles(ws) {
       const box = document.getElementById('modal-ws-files-list');
-      const files = ws.files || [];
-      if (files.length === 0) {
+      const resource = getWorksheetResourceMeta(ws);
+      if (!resource.hasResource) {
         box.innerHTML = `<p class="text-xs text-[#7D6B5D]">此學習單選擇不提供附件，可直接閱讀上方內容介紹。</p>`;
         return;
       }
 
-      box.innerHTML = files.map((f, idx) => `
+      if (resource.hasLinks) {
+        box.innerHTML = resource.links.map(link => `
+          <div class="flex items-center justify-between gap-3 bg-white px-4 py-3 rounded-2xl border border-[#E5D9CA]">
+            <div class="min-w-0">
+              <div class="text-xs sm:text-sm font-bold text-[#4A3B32] truncate">🔗 ${escapeHtml(link.label || '開啟雲端連結')}</div>
+              <div class="text-[0.72rem] text-[#7D6B5D]">送出愛心後即可使用手機、平板或電腦開啟</div>
+            </div>
+            ${
+              isDownloadUnlocked
+                ? `<a
+                    href="${escapeAttr(normalizeExternalUrl(link.url))}"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="hover-wiggle-zoom btn-terracotta px-4 py-2 rounded-xl text-xs font-bold shrink-0 cursor-pointer"
+                  >
+                    🔗 開啟連結
+                  </a>`
+                : `<span class="px-3 py-1.5 rounded-xl text-xs font-bold bg-[#F3ECE1] text-[#9A897A] shrink-0">
+                    🔒 待送愛心
+                  </span>`
+            }
+          </div>
+        `).join('');
+        return;
+      }
+
+      box.innerHTML = resource.files.map((f, idx) => `
         <div class="flex items-center justify-between gap-3 bg-white px-4 py-3 rounded-2xl border border-[#E5D9CA]">
           <div class="min-w-0">
             <div class="text-xs sm:text-sm font-bold text-[#4A3B32] truncate">📄 ${escapeHtml(f.name)}</div>
@@ -3182,7 +3259,9 @@ https://drive.google.com/drive/folders/1oq59MgYSYNivgyaVm8ZuOjfKNM5rw2wR?usp=sha
 
     async function giftHeartAndDownload(colorKey, emoji, btnEl) {
       const ws = (appState.worksheets || []).find(w => w.id === currentModalWsId);
-      if (!ws || !(ws.files || []).length) return;
+      if (!ws) return;
+      const resource = getWorksheetResourceMeta(ws);
+      if (!resource.hasResource) return;
 
       launchFlyingHeartToJar(emoji, btnEl);
 
@@ -3204,8 +3283,11 @@ https://drive.google.com/drive/folders/1oq59MgYSYNivgyaVm8ZuOjfKNM5rw2wR?usp=sha
         window.JingYaSharedCounters.recordGiftAndDownload(colorKey);
       }
 
-      document.getElementById('modal-ws-downloads').textContent = (ws.downloads || 0).toLocaleString();
-      document.getElementById('modal-files-status-badge').textContent = `✨ 感謝你的 ${emoji} 愛心！已解鎖所有檔案`;
+      const modalDownloads = document.getElementById('modal-ws-downloads');
+      if (modalDownloads) modalDownloads.textContent = (ws.downloads || 0).toLocaleString();
+      document.getElementById('modal-files-status-badge').textContent = resource.hasFiles
+        ? `✨ 感謝你的 ${emoji} 愛心！已解鎖所有檔案`
+        : `✨ 感謝你的 ${emoji} 愛心！已解鎖所有連結`;
       document.getElementById('modal-files-status-badge').className = 'text-xs font-bold text-[#2E6444]';
 
       renderModalWorksheetFiles(ws);
@@ -3213,11 +3295,14 @@ https://drive.google.com/drive/folders/1oq59MgYSYNivgyaVm8ZuOjfKNM5rw2wR?usp=sha
       renderWorksheetsGrid();
       updateHeroAndFooterStats();
 
-      showToast(`${emoji} 謝謝你的鼓勵！愛心已飛進靖Ya收納罐，開始下載學習單 ✌🏻`);
-
-      (ws.files || []).forEach((_, idx) => {
-        setTimeout(() => downloadWorksheetFile(ws.id, idx), idx * 350);
-      });
+      if (resource.hasFiles) {
+        showToast(`${emoji} 謝謝你的鼓勵！愛心已飛進靖Ya收納罐，開始下載學習單 ✌🏻`);
+        resource.files.forEach((_, idx) => {
+          setTimeout(() => downloadWorksheetFile(ws.id, idx), idx * 350);
+        });
+      } else {
+        showToast(`${emoji} 謝謝你的鼓勵！雲端連結已解鎖，請點下方按鈕開啟 ✌🏻`);
+      }
     }
 
     function downloadWorksheetFile(wsId, fileIdx) {
@@ -3599,14 +3684,66 @@ https://drive.google.com/drive/folders/1oq59MgYSYNivgyaVm8ZuOjfKNM5rw2wR?usp=sha
     }
 
     function setWsAttachmentMode(mode) {
-      wsFormAttachmentMode = mode === 'none' ? 'none' : 'upload';
+      wsFormAttachmentMode = ['upload', 'link', 'none'].includes(mode) ? mode : 'upload';
       const modeSelect = document.getElementById('ws-form-attachment-mode');
       const uploadPanel = document.getElementById('ws-attachment-upload-panel');
+      const cloudLinkPanel = document.getElementById('ws-cloud-link-panel');
       const noAttachmentNote = document.getElementById('ws-no-attachment-note');
 
       if (modeSelect) modeSelect.value = wsFormAttachmentMode;
-      if (uploadPanel) uploadPanel.classList.toggle('hidden', wsFormAttachmentMode === 'none');
+      if (uploadPanel) uploadPanel.classList.toggle('hidden', wsFormAttachmentMode !== 'upload');
+      if (cloudLinkPanel) cloudLinkPanel.classList.toggle('hidden', wsFormAttachmentMode !== 'link');
       if (noAttachmentNote) noAttachmentNote.classList.toggle('hidden', wsFormAttachmentMode !== 'none');
+    }
+
+    function normalizeExternalUrl(rawUrl) {
+      try {
+        const parsed = new URL(String(rawUrl || '').trim());
+        return ['http:', 'https:'].includes(parsed.protocol) ? parsed.href : '';
+      } catch (_) {
+        return '';
+      }
+    }
+
+    function addWsCloudLink() {
+      const labelEl = document.getElementById('ws-link-label');
+      const urlEl = document.getElementById('ws-link-url');
+      const label = (labelEl?.value || '').trim();
+      const url = normalizeExternalUrl(urlEl?.value || '');
+
+      if (!label) {
+        showToast('⚠️ 請先填寫連結名稱喔！');
+        labelEl?.focus();
+        return;
+      }
+      if (!url) {
+        showToast('⚠️ 請輸入完整的 http:// 或 https:// 網址喔！');
+        urlEl?.focus();
+        return;
+      }
+
+      pendingWsLinks.push({ label, url });
+      if (labelEl) labelEl.value = '';
+      if (urlEl) urlEl.value = '';
+      renderWsPendingLinks();
+    }
+
+    function renderWsPendingLinks() {
+      const box = document.getElementById('ws-form-links-list');
+      if (!box) return;
+      if (pendingWsLinks.length === 0) {
+        box.innerHTML = `<p class="text-xs text-[#7D6B5D]">尚未新增雲端或教學連結。</p>`;
+        return;
+      }
+      box.innerHTML = pendingWsLinks.map((link, idx) => `
+        <div class="flex items-center justify-between gap-3 bg-white px-3 py-2 rounded-xl border border-[#D8C8B6] text-xs">
+          <div class="min-w-0">
+            <div class="font-bold text-[#4A3B32] truncate">🔗 ${escapeHtml(link.label)}</div>
+            <div class="text-[0.7rem] text-[#7D6B5D] truncate">${escapeHtml(link.url)}</div>
+          </div>
+          <button type="button" onclick="pendingWsLinks.splice(${idx}, 1); renderWsPendingLinks();" class="text-[#C85A53] font-bold ml-2 shrink-0 cursor-pointer">移除 ✕</button>
+        </div>
+      `).join('');
     }
 
     function renderWsPendingFiles() {
@@ -3641,6 +3778,7 @@ https://drive.google.com/drive/folders/1oq59MgYSYNivgyaVm8ZuOjfKNM5rw2wR?usp=sha
       document.getElementById('ws-form-title').value = '';
       document.getElementById('ws-form-desc').value = '';
       pendingWsFiles = [];
+      pendingWsLinks = [];
       selectedCoverPreset = 'cover-emotion';
       uploadedCoverDataUrl = '';
       wsFormIsPublic = true;
@@ -3651,6 +3789,11 @@ https://drive.google.com/drive/folders/1oq59MgYSYNivgyaVm8ZuOjfKNM5rw2wR?usp=sha
       knob.querySelector('.pub-knob-text').textContent = '公開';
       renderWsFormSelectors([]);
       renderWsPendingFiles();
+      renderWsPendingLinks();
+      const linkLabel = document.getElementById('ws-link-label');
+      const linkUrl = document.getElementById('ws-link-url');
+      if (linkLabel) linkLabel.value = '';
+      if (linkUrl) linkUrl.value = '';
       setWsAttachmentMode('upload');
     }
 
@@ -3667,9 +3810,16 @@ https://drive.google.com/drive/folders/1oq59MgYSYNivgyaVm8ZuOjfKNM5rw2wR?usp=sha
         showToast('⚠️ 請至少上傳一個學習單檔案喔！');
         return;
       }
+      if (wsFormAttachmentMode === 'link' && pendingWsLinks.length === 0) {
+        showToast('⚠️ 請至少新增一個 Google 雲端或教學連結喔！');
+        return;
+      }
 
       const filesToSave = wsFormAttachmentMode === 'upload'
         ? [...pendingWsFiles]
+        : [];
+      const linksToSave = wsFormAttachmentMode === 'link'
+        ? pendingWsLinks.map(link => ({ label: link.label, url: normalizeExternalUrl(link.url) })).filter(link => link.url)
         : [];
 
       if (editId) {
@@ -3685,7 +3835,8 @@ https://drive.google.com/drive/folders/1oq59MgYSYNivgyaVm8ZuOjfKNM5rw2wR?usp=sha
             coverPreset: selectedCoverPreset,
             customCover: uploadedCoverDataUrl,
             isPublic: wsFormIsPublic,
-            files: filesToSave
+            files: filesToSave,
+            links: linksToSave
           };
         }
         showToast('✅ 學習單已更新並保存！');
@@ -3701,7 +3852,8 @@ https://drive.google.com/drive/folders/1oq59MgYSYNivgyaVm8ZuOjfKNM5rw2wR?usp=sha
           customCover: uploadedCoverDataUrl,
           isPublic: wsFormIsPublic,
           downloads: 0,
-          files: filesToSave
+          files: filesToSave,
+          links: linksToSave
         });
         showToast('🎉 新學習單已新增成功！');
       }
@@ -3724,13 +3876,19 @@ https://drive.google.com/drive/folders/1oq59MgYSYNivgyaVm8ZuOjfKNM5rw2wR?usp=sha
       selectedCoverPreset = ws.coverPreset || 'cover-emotion';
       uploadedCoverDataUrl = ws.customCover || '';
       pendingWsFiles = JSON.parse(JSON.stringify(ws.files || []));
-      wsFormAttachmentMode = pendingWsFiles.length > 0 ? 'upload' : 'none';
+      pendingWsLinks = JSON.parse(JSON.stringify(ws.links || []));
+      wsFormAttachmentMode = pendingWsFiles.length > 0
+        ? 'upload'
+        : pendingWsLinks.length > 0
+          ? 'link'
+          : 'none';
       wsFormIsPublic = !!ws.isPublic;
 
       renderWsFormSelectors(ws.tags || []);
       document.getElementById('ws-form-category').value = ws.category;
       document.getElementById('ws-form-age').value = ws.age;
       renderWsPendingFiles();
+      renderWsPendingLinks();
       setWsAttachmentMode(wsFormAttachmentMode);
 
       const knob = document.getElementById('ws-form-pub-knob');
@@ -3765,7 +3923,9 @@ https://drive.google.com/drive/folders/1oq59MgYSYNivgyaVm8ZuOjfKNM5rw2wR?usp=sha
 
     function renderAdminWsList() {
       const box = document.getElementById('admin-ws-list');
-      box.innerHTML = appState.worksheets.map(ws => `
+      box.innerHTML = appState.worksheets.map(ws => {
+        const resource = getWorksheetResourceMeta(ws);
+        return `
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-[#FBF8F3] p-3.5 rounded-2xl border border-[#E5D9CA]">
           <div class="min-w-0">
             <div class="flex flex-wrap items-center gap-2">
@@ -3774,7 +3934,7 @@ https://drive.google.com/drive/folders/1oq59MgYSYNivgyaVm8ZuOjfKNM5rw2wR?usp=sha
               <span class="px-2 py-0.5 rounded-lg text-[0.7rem] font-bold bg-[#E3F1E8] text-[#2E6444]">${escapeHtml(ws.age)}</span>
             </div>
             <div class="text-xs text-[#7D6B5D] mt-1">
-              附件數：${(ws.files || []).length} 個 ｜ 累計下載：<strong class="text-[#D97B4C]">${(ws.downloads || 0).toLocaleString()}</strong> 次
+              ${resource.hasFiles ? `附件數：${resource.files.length} 個` : resource.hasLinks ? `雲端連結：${resource.links.length} 個` : '未提供附件或連結'} ｜ 累計${resource.hasLinks ? '取得' : '下載'}：<strong class="text-[#D97B4C]">${(ws.downloads || 0).toLocaleString()}</strong> 次
             </div>
           </div>
 
@@ -3791,7 +3951,8 @@ https://drive.google.com/drive/folders/1oq59MgYSYNivgyaVm8ZuOjfKNM5rw2wR?usp=sha
             <button type="button" onclick="deleteWsItem('${ws.id}')" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-[#FDECEC] text-[#C85A53] cursor-pointer">刪除</button>
           </div>
         </div>
-      `).join('');
+      `;
+      }).join('');
     }
 
     // --- Admin Tab 2: Three-Column Taxonomy Manager ---
