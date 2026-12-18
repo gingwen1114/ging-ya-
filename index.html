@@ -4180,9 +4180,9 @@ https://drive.google.com/drive/folders/1oq59MgYSYNivgyaVm8ZuOjfKNM5rw2wR?usp=sha
 
 <script>
 (function() {
-  const API_ROOT = 'https://counterapi.com/api';
+  const API_ROOT = 'https://abacus.jasoncameron.dev';
   // 固定命名空間：即使從不同網址、裝置或瀏覽器進入，仍讀寫同一組共用數據。
-  const NAMESPACE = 'jingya-shared-stats-20261218-d9c84a27';
+  const NAMESPACE = 'jingya-shared-stats-20261218-abacus-e7c1f4a9';
   const REFRESH_MS = 5000;
 
   // 網路資料載入前及服務暫時離線時的畫面備援值。
@@ -4203,10 +4203,10 @@ https://drive.google.com/drive/folders/1oq59MgYSYNivgyaVm8ZuOjfKNM5rw2wR?usp=sha
   };
 
   function counterUrl(def, readOnly) {
-    const path = [NAMESPACE, def.action, def.key].map(encodeURIComponent).join('/');
-    const params = new URLSearchParams({ startNumber: String(def.start) });
-    if (readOnly) params.set('readOnly', 'true');
-    return `${API_ROOT}/${path}?${params.toString()}`;
+    const operation = readOnly ? 'get' : 'hit';
+    const counterKey = `${def.action}-${def.key}`;
+    const path = [operation, NAMESPACE, counterKey].map(encodeURIComponent).join('/');
+    return `${API_ROOT}/${path}`;
   }
 
   async function requestCounter(def, readOnly = true) {
@@ -4215,13 +4215,16 @@ https://drive.google.com/drive/folders/1oq59MgYSYNivgyaVm8ZuOjfKNM5rw2wR?usp=sha
     try {
       const response = await fetch(counterUrl(def, readOnly), {
         method: 'GET',
+        mode: 'cors',
         cache: 'no-store',
         signal: controller.signal
       });
+      // 尚未有人觸發過的計數器，讀取時以設定的起始值顯示。
+      if (readOnly && response.status === 404) return def.start;
       if (!response.ok) throw new Error(`Counter HTTP ${response.status}`);
       const data = await response.json();
       const value = Number(data.value);
-      return Number.isFinite(value) ? value : null;
+      return Number.isFinite(value) ? value + def.start : null;
     } catch (error) {
       console.warn('[靖YA共用計數] 暫時無法連線，保留本機顯示。', error);
       return null;
@@ -4286,6 +4289,17 @@ https://drive.google.com/drive/folders/1oq59MgYSYNivgyaVm8ZuOjfKNM5rw2wR?usp=sha
     return values;
   }
 
+  async function readHeartBreakdown() {
+    const heartNames = ['yellow', 'pink', 'skyblue', 'purple', 'gray'];
+    const results = await Promise.all(heartNames.map(name => requestCounter(COUNTERS[name], true)));
+    const values = {};
+    heartNames.forEach((name, index) => {
+      if (Number.isFinite(results[index])) values[name] = results[index];
+    });
+    applySharedStats(values, false);
+    return values;
+  }
+
   async function countVisit() {
     const visits = await requestCounter(COUNTERS.visits, false);
     if (Number.isFinite(visits)) applySharedStats({ visits });
@@ -4308,12 +4322,13 @@ https://drive.google.com/drive/folders/1oq59MgYSYNivgyaVm8ZuOjfKNM5rw2wR?usp=sha
 
     // 先套用剛新增的數字，再讀回五色完整統計，避免不同訪客同時點擊時漏顯示。
     applySharedStats(values, true);
-    await readAllSharedStats(false);
+    await readHeartBreakdown();
   }
 
   window.JingYaSharedCounters = {
     refresh: readAllSharedStats,
     refreshSummary: readSummarySharedStats,
+    refreshHearts: readHeartBreakdown,
     recordGiftAndDownload
   };
 
@@ -4324,18 +4339,15 @@ https://drive.google.com/drive/folders/1oq59MgYSYNivgyaVm8ZuOjfKNM5rw2wR?usp=sha
 
     setTimeout(async function() {
       await countVisit();
-      await readAllSharedStats(false);
+      await readSummarySharedStats();
     }, 200);
 
-    let refreshTick = 0;
-    setInterval(() => {
-      refreshTick += 1;
-      if (refreshTick % 6 === 0) {
-        readAllSharedStats(false);
-      } else {
-        readSummarySharedStats();
-      }
-    }, REFRESH_MS);
+    setInterval(() => readSummarySharedStats(), REFRESH_MS);
+
+    const jarButton = document.getElementById('heart-jar-pill-btn');
+    if (jarButton) {
+      jarButton.addEventListener('click', () => readHeartBreakdown());
+    }
   }
 
   if (document.readyState === 'loading') {
@@ -4345,7 +4357,7 @@ https://drive.google.com/drive/folders/1oq59MgYSYNivgyaVm8ZuOjfKNM5rw2wR?usp=sha
   }
 
   document.addEventListener('visibilitychange', function() {
-    if (!document.hidden) readAllSharedStats(false);
+    if (!document.hidden) readSummarySharedStats();
   });
 })();
 </script>
